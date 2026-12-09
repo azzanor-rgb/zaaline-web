@@ -54,7 +54,7 @@
             z-index: 100;
             background: var(--yellow);
             border-bottom: var(--border);
-            padding: 0.9rem 4%;
+            padding: 0.75rem 3.5%;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -64,23 +64,21 @@
         .brand-wrap {
             display: flex;
             align-items: center;
-            gap: 0.45rem;
-            min-width: 0;
+            gap: 0.4rem;
+            flex-shrink: 0;
         }
 
         .brand-logo {
-            font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+            font-size: 1.15rem;
             font-weight: 700;
             background: var(--white);
-            padding: 0.4rem 0.85rem;
+            padding: 0.42rem 0.85rem;
             border: var(--border);
             box-shadow: var(--shadow-sm);
             text-decoration: none;
             color: var(--ink);
             cursor: pointer;
             white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
         }
 
         .btn-edit-brand {
@@ -88,9 +86,9 @@
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow-sm);
-            padding: 0.42rem 0.58rem;
+            padding: 0.42rem 0.55rem;
             font-weight: 800;
-            font-size: 0.85rem;
+            font-size: 0.82rem;
             color: var(--ink);
             flex-shrink: 0;
         }
@@ -101,8 +99,9 @@
 
         .nav-links {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.6rem;
+            align-items: center;
+            flex-wrap: nowrap;
+            gap: 0.45rem;
         }
 
         .nav-item {
@@ -110,11 +109,12 @@
             color: var(--ink);
             font-family: inherit;
             font-weight: 800;
-            font-size: 0.88rem;
-            padding: 0.52rem 0.9rem;
+            font-size: 0.84rem;
+            padding: 0.48rem 0.8rem;
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow-sm);
+            white-space: nowrap;
             transition: transform 0.1s ease, box-shadow 0.1s ease;
         }
 
@@ -126,9 +126,51 @@
 
         .admin-controls {
             display: flex;
-            flex-wrap: wrap;
-            gap: 0.45rem;
             align-items: center;
+            flex-wrap: nowrap;
+            gap: 0.45rem;
+            flex-shrink: 0;
+        }
+
+        .admin-dropdown-wrap {
+            position: relative;
+        }
+
+        .admin-dropdown-menu {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            width: 265px;
+            background: var(--bg-main);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 0.75rem;
+            z-index: 300;
+            flex-direction: column;
+            gap: 0.45rem;
+        }
+
+        .admin-dropdown-menu.open {
+            display: flex;
+            animation: popIn 0.14s ease-out;
+        }
+
+        .admin-dropdown-header {
+            background: var(--yellow);
+            border: 2px solid var(--ink);
+            padding: 0.45rem 0.65rem;
+            font-size: 0.78rem;
+            font-weight: 800;
+            margin-bottom: 0.2rem;
+            word-break: break-word;
+        }
+
+        .admin-dropdown-menu .btn-nb {
+            width: 100%;
+            justify-content: flex-start;
+            font-size: 0.83rem;
+            padding: 0.5rem 0.75rem;
         }
 
         .mobile-menu-btn {
@@ -207,7 +249,7 @@
             padding: 0.65rem 0.9rem;
         }
 
-        @media (max-width: 960px) {
+        @media (max-width: 1060px) {
             .nav-links,
             .admin-controls {
                 display: none !important;
@@ -1946,26 +1988,66 @@
 
             if (isAdmin()) {
                 quickEditTitleBtn.style.display = 'inline-flex';
-                const adminButtonsHTML = `
+                const currentUser = escapeHTML(getLoggedAdminUser());
+
+                desktopBox.innerHTML = `
+                    <button type="button" class="btn-nb btn-mint" style="white-space:nowrap;" onclick="openUploadModal()">+ Foto</button>
+                    <div class="admin-dropdown-wrap">
+                        <button type="button" class="btn-nb btn-yellow" style="white-space:nowrap;" onclick="toggleAdminDropdown(event)">
+                            ⚙️ Admin ▾
+                        </button>
+                        <div class="admin-dropdown-menu" id="adminDropdownMenu">
+                            <div class="admin-dropdown-header">
+                                👤 Login: ${currentUser}
+                            </div>
+                            <button type="button" class="btn-nb btn-mint" onclick="closeAdminDropdown(); openUploadModal();">📸 Input Foto ke Album</button>
+                            <button type="button" class="btn-nb btn-purple" onclick="closeAdminDropdown(); openEditProfileModal();">✏️ Profil & Identitas Web</button>
+                            <button type="button" class="btn-nb" onclick="closeAdminDropdown(); openSiteTitleModal();">🏷️ Ubah Judul Website</button>
+                            <button type="button" class="btn-nb btn-yellow" onclick="closeAdminDropdown(); openManageAdminModal();">👥 Kelola Akun Admin</button>
+                            <button type="button" class="btn-nb" onclick="closeAdminDropdown(); openModal('backupModal');">💾 Backup & Restore JSON</button>
+                            <hr style="border:none; border-top:2px dashed #999; margin:0.2rem 0;">
+                            <button type="button" class="btn-nb btn-coral" onclick="closeAdminDropdown(); handleLogout();">🚪 Logout</button>
+                        </div>
+                    </div>
+                `;
+
+                mobileBox.innerHTML = `
                     <button type="button" class="btn-nb btn-mint" onclick="openUploadModal(); closeMobileDrawer();">+ Input Foto</button>
                     <button type="button" class="btn-nb btn-purple" onclick="openEditProfileModal(); closeMobileDrawer();">✏️ Profil & Web</button>
-                    <button type="button" class="btn-nb btn-yellow" onclick="openManageAdminModal(); closeMobileDrawer();">👤 Akun (${escapeHTML(getLoggedAdminUser())})</button>
+                    <button type="button" class="btn-nb" onclick="openSiteTitleModal(); closeMobileDrawer();">🏷️ Ubah Judul Web</button>
+                    <button type="button" class="btn-nb btn-yellow" onclick="openManageAdminModal(); closeMobileDrawer();">👤 Akun (${currentUser})</button>
                     <button type="button" class="btn-nb" onclick="openModal('backupModal'); closeMobileDrawer();">💾 Backup JSON</button>
                     <button type="button" class="btn-nb btn-coral" onclick="handleLogout(); closeMobileDrawer();">Logout</button>
                 `;
-                desktopBox.innerHTML = adminButtonsHTML;
-                mobileBox.innerHTML = adminButtonsHTML;
             } else {
                 quickEditTitleBtn.style.display = 'none';
                 const adminList = Object.values(state.admins || {});
                 const btnText = adminList.length === 0 ? '✨ Buat Akun Admin' : '🔐 Admin Login';
                 const loginBtnHTML = `
-                    <button type="button" class="btn-nb btn-coral" onclick="openAuthModal(); closeMobileDrawer();">${btnText}</button>
+                    <button type="button" class="btn-nb btn-coral" style="white-space:nowrap;" onclick="openAuthModal(); closeMobileDrawer();">${btnText}</button>
                 `;
                 desktopBox.innerHTML = loginBtnHTML;
                 mobileBox.innerHTML = loginBtnHTML;
             }
         }
+
+        function toggleAdminDropdown(event) {
+            event.stopPropagation();
+            const menu = document.getElementById('adminDropdownMenu');
+            if (menu) menu.classList.toggle('open');
+        }
+
+        function closeAdminDropdown() {
+            const menu = document.getElementById('adminDropdownMenu');
+            if (menu) menu.classList.remove('open');
+        }
+
+        document.addEventListener('click', function(event) {
+            const wrap = document.querySelector('.admin-dropdown-wrap');
+            if (wrap && !wrap.contains(event.target)) {
+                closeAdminDropdown();
+            }
+        });
 
         function openMobileDrawer() {
             document.getElementById('mobileDrawerBackdrop').classList.add('open');
@@ -2136,6 +2218,7 @@
         }
 
         function switchPage(pageName) {
+            closeAdminDropdown();
             document.querySelectorAll('.page-section').forEach(sec => sec.classList.remove('active'));
             document.querySelectorAll(`.nav-item[data-nav]`).forEach(btn => {
                 btn.classList.toggle('active', btn.getAttribute('data-nav') === pageName);
@@ -3140,7 +3223,7 @@
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.1-cloudinary-hd-delete',
+                version: '8.2-cloudinary-compact-admin',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
@@ -3247,6 +3330,7 @@
            10. UTILITIES & STARTUP
            ========================================================= */
         function openModal(id) {
+            closeAdminDropdown();
             const el = document.getElementById(id);
             if (el) el.classList.add('open');
         }
@@ -3278,6 +3362,8 @@
         }
 
         window.switchPage = switchPage;
+        window.toggleAdminDropdown = toggleAdminDropdown;
+        window.closeAdminDropdown = closeAdminDropdown;
         window.openMobileDrawer = openMobileDrawer;
         window.closeMobileDrawer = closeMobileDrawer;
         window.openModal = openModal;
