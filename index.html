@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -42,18 +41,13 @@
             flex-direction: column;
         }
 
-        h1,
-        h2,
-        h3,
-        .brand-logo {
+        h1, h2, h3, .brand-logo {
             font-family: 'Space Grotesk', sans-serif;
             text-transform: uppercase;
             letter-spacing: -0.02em;
         }
 
-        /* =========================================================
-           HEADER DESKTOP & MOBILE SIDE DRAWER
-           ========================================================= */
+        /* HEADER DESKTOP & MOBILE SIDE DRAWER */
         .nb-header {
             position: sticky;
             top: 0;
@@ -124,8 +118,7 @@
             transition: transform 0.1s ease, box-shadow 0.1s ease;
         }
 
-        .nav-item:hover,
-        .nav-item.active {
+        .nav-item:hover, .nav-item.active {
             background: var(--mint);
             transform: translate(-2px, -2px);
             box-shadow: 6px 6px 0px var(--ink);
@@ -138,7 +131,6 @@
             align-items: center;
         }
 
-        /* Tombol Hamburger Khusus HP */
         .mobile-menu-btn {
             display: none;
             cursor: pointer;
@@ -160,7 +152,6 @@
             box-shadow: 1px 1px 0px var(--ink);
         }
 
-        /* Drawer Samping untuk Layar HP */
         .mobile-drawer-backdrop {
             display: none;
             position: fixed;
@@ -189,13 +180,8 @@
         }
 
         @keyframes slideLeft {
-            from {
-                transform: translateX(100%);
-            }
-
-            to {
-                transform: translateX(0);
-            }
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
         }
 
         .drawer-section-title {
@@ -222,12 +208,10 @@
         }
 
         @media (max-width: 960px) {
-
             .nav-links,
             .admin-controls {
                 display: none !important;
             }
-
             .mobile-menu-btn {
                 display: inline-flex;
             }
@@ -261,25 +245,11 @@
             cursor: not-allowed;
         }
 
-        .btn-coral {
-            background: var(--coral);
-        }
-
-        .btn-mint {
-            background: var(--mint);
-        }
-
-        .btn-yellow {
-            background: var(--yellow);
-        }
-
-        .btn-purple {
-            background: var(--purple);
-        }
-
-        .btn-orange {
-            background: var(--orange);
-        }
+        .btn-coral { background: var(--coral); }
+        .btn-mint { background: var(--mint); }
+        .btn-yellow { background: var(--yellow); }
+        .btn-purple { background: var(--purple); }
+        .btn-orange { background: var(--orange); }
 
         /* CONTAINER & VIEWS */
         .container {
@@ -300,15 +270,8 @@
         }
 
         @keyframes popIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .nb-card {
@@ -368,14 +331,8 @@
             align-items: center;
             gap: 0.75rem;
         }
-
-        .alert-success {
-            background: var(--mint);
-        }
-
-        .alert-error {
-            background: var(--coral);
-        }
+        .alert-success { background: var(--mint); }
+        .alert-error { background: var(--coral); }
 
         /* PAGE 1: COUPLE PROFILES & ANNIVERSARY COUNTER */
         .hero-banner {
@@ -397,7 +354,6 @@
             margin-bottom: 0.85rem;
         }
 
-        /* ANNIVERSARY WIDGET */
         .anniversary-board {
             background: var(--yellow);
             border: var(--border);
@@ -480,13 +436,8 @@
             padding: 1.75rem;
         }
 
-        .profile-card.him {
-            border-top: 14px solid var(--mint);
-        }
-
-        .profile-card.her {
-            border-top: 14px solid var(--coral);
-        }
+        .profile-card.him { border-top: 14px solid var(--mint); }
+        .profile-card.her { border-top: 14px solid var(--coral); }
 
         .profile-top {
             display: flex;
@@ -891,19 +842,14 @@
         }
     </style>
 </head>
-
 <body>
 
-    <!-- =========================================================
-         HEADER UTAMA (DESKTOP BAR + TOMBOL MENU DRAWER UNTUK HP)
-         ========================================================= -->
     <header class="nb-header">
         <div class="brand-wrap">
             <button type="button" class="brand-logo" id="headerBrandLogo" onclick="switchPage('about')">⚡ KITA.LOG // 2026</button>
             <button type="button" class="btn-edit-brand" id="quickEditSiteTitleBtn" style="display:none;" title="Ubah Judul Website" onclick="openSiteTitleModal()">✏️</button>
         </div>
 
-        <!-- Navigasi Desktop -->
         <nav class="nav-links">
             <button type="button" class="nav-item active" data-nav="about" onclick="switchPage('about')">
                 01. Tentang Kita
@@ -916,18 +862,13 @@
             </button>
         </nav>
 
-        <!-- Kontrol Admin Desktop -->
         <div class="admin-controls" id="adminHeaderControls"></div>
 
-        <!-- Tombol Buka Sidebar Kanan di Layar HP -->
         <button type="button" class="mobile-menu-btn" onclick="openMobileDrawer()">
             ☰ MENU
         </button>
     </header>
 
-    <!-- =========================================================
-         SIDEBAR DRAWER KHUSUS HP (MUNCUL DARI SAMPING KANAN)
-         ========================================================= -->
     <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" onclick="if(event.target===this) closeMobileDrawer()">
         <aside class="mobile-drawer">
             <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:0.85rem; border-bottom:3px solid var(--ink);">
@@ -959,15 +900,11 @@
 
     <main class="container">
 
-        <!-- BAR STATUS KONEKSI FIREBASE + CLOUDINARY -->
         <div id="firebaseSyncBar" class="sync-banner" style="background: var(--yellow);">
             <span id="firebaseSyncStatusText">⏳ Menghubungkan ke Firebase Realtime Database...</span>
             <span id="cloudinaryStatusText" style="font-size:0.78rem;">☁️ Cloudinary HD Storage</span>
         </div>
 
-        <!-- =========================================================
-             HALAMAN 1: TENTANG KEDUA PASANGAN, ANNIVERSARY, & TIMELINE
-             ========================================================= -->
         <section id="page-about" class="page-section active">
             <div class="hero-banner">
                 <div style="max-width: 720px;">
@@ -980,7 +917,6 @@
                 <div id="aboutAdminAction"></div>
             </div>
 
-            <!-- WIDGET HITUNG MUNDUR & LAMA HARI JADIAN (ANNIVERSARY COUNTER) -->
             <div class="anniversary-board">
                 <div class="anniv-header">
                     <div>
@@ -1010,7 +946,6 @@
 
             <div class="couple-grid" id="coupleCardsContainer"></div>
 
-            <!-- JEJAK WAKTU KITA -->
             <div class="nb-card">
                 <div class="timeline-header-row">
                     <div>
@@ -1023,9 +958,6 @@
             </div>
         </section>
 
-        <!-- =========================================================
-             HALAMAN 2: 5 ALBUM FOTO (TAMPILAN CARD + POP-UP GALERI)
-             ========================================================= -->
         <section id="page-albums" class="page-section">
             <div class="album-header-box" style="background: var(--mint);">
                 <div>
@@ -1039,9 +971,6 @@
             <div class="album-cards-grid" id="albumCardsContainer"></div>
         </section>
 
-        <!-- =========================================================
-             HALAMAN 3: TUJUAN PASANGAN (CEKLIS & PERSENTASE OTOMATIS)
-             ========================================================= -->
         <section id="page-goals" class="page-section">
             <div class="hero-banner" style="background: var(--coral);">
                 <div style="max-width: 720px;">
@@ -1059,12 +988,9 @@
 
     </main>
 
-    <!-- TOAST NOTIFIKASI -->
     <div id="toastBox"></div>
 
-    <!-- =========================================================
-         MODAL EDIT JEJAK WAKTU / TIMELINE PERJALANAN (ADMIN)
-         ========================================================= -->
+    <!-- MODAL EDIT JEJAK WAKTU -->
     <div id="editTimelineModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('editTimelineModal')">
         <div class="modal-box modal-wide">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1085,9 +1011,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL UBAH JUDUL UTAMA WEBSITE DI HEADER (ADMIN)
-         ========================================================= -->
+    <!-- MODAL UBAH JUDUL WEBSITE -->
     <div id="siteTitleModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('siteTitleModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1106,9 +1030,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL EDIT NAMA, DESKRIPSI, & WARNA KE-5 ALBUM (ADMIN)
-         ========================================================= -->
+    <!-- MODAL EDIT NAMA & DESKRIPSI 5 ALBUM -->
     <div id="editAlbumsModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('editAlbumsModal')">
         <div class="modal-box modal-wide">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1124,9 +1046,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         POP-UP MODAL ALBUM (BEBERAPA FOTO + TOMBOL LIHAT SEMUA)
-         ========================================================= -->
+    <!-- MODAL DETAIL ALBUM -->
     <div id="albumDetailModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('albumDetailModal')">
         <div class="modal-box modal-xl">
             <div id="albumModalHeader" style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-start; gap:1rem; padding-bottom:1rem; margin-bottom:1.25rem; border-bottom:3px solid var(--ink);">
@@ -1135,9 +1055,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL ATUR TANGGAL JADIAN (KHUSUS ADMIN)
-         ========================================================= -->
+    <!-- MODAL ATUR TANGGAL JADIAN -->
     <div id="annivModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('annivModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1160,9 +1078,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 1: ADMIN AUTH (BUAT AKUN SENDIRI & LOGIN)
-         ========================================================= -->
+    <!-- MODAL ADMIN AUTH -->
     <div id="authModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('authModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1214,9 +1130,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 1B: KELOLA / BUAT AKUN ADMIN BARU
-         ========================================================= -->
+    <!-- MODAL KELOLA AKUN ADMIN -->
     <div id="manageAdminModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('manageAdminModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1251,9 +1165,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 2: ADMIN MULTI-UPLOAD FOTO KE CLOUDINARY + FIREBASE
-         ========================================================= -->
+    <!-- MODAL UPLOAD FOTO -->
     <div id="uploadModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('uploadModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1294,9 +1206,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 3: ADMIN EDIT PROFIL KEDUA PASANGAN & JUDUL WEB
-         ========================================================= -->
+    <!-- MODAL EDIT PROFIL -->
     <div id="editProfileModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('editProfileModal')">
         <div class="modal-box modal-wide">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1330,7 +1240,6 @@
                 </div>
 
                 <div class="edit-split-grid">
-                    <!-- FORM COWO -->
                     <div class="edit-subcard" style="border-top: 10px solid var(--mint); margin-bottom:0;">
                         <span class="badge-tag" style="background: var(--mint);">THE GUY // PLAYER 01</span>
                         <div class="form-group">
@@ -1366,7 +1275,6 @@
                         </div>
                     </div>
 
-                    <!-- FORM CEWE -->
                     <div class="edit-subcard" style="border-top: 10px solid var(--coral); margin-bottom:0;">
                         <span class="badge-tag" style="background: var(--coral);">THE GIRL // PLAYER 02</span>
                         <div class="form-group">
@@ -1410,9 +1318,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 4: ADMIN TAMBAH TUJUAN PASANGAN BARU
-         ========================================================= -->
+    <!-- MODAL TAMBAH TUJUAN -->
     <div id="addGoalModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('addGoalModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1449,9 +1355,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 5: ADMIN EXPORT / IMPORT BACKUP JSON
-         ========================================================= -->
+    <!-- MODAL BACKUP JSON -->
     <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('backupModal')">
         <div class="modal-box">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
@@ -1494,9 +1398,7 @@
         </div>
     </div>
 
-    <!-- =========================================================
-         MODAL 6: LIGHTBOX PREVIEW FOTO + TOMBOL DOWNLOAD HD
-         ========================================================= -->
+    <!-- MODAL LIGHTBOX PREVIEW + DOWNLOAD HD -->
     <div id="lightboxModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('lightboxModal')">
         <div class="modal-box" style="max-width: 680px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
@@ -1519,13 +1421,8 @@
         DIBUAT DENGAN PENUH NIAT // KITA.LOG CLOUDINARY + FIREBASE ENGINE © 2026
     </footer>
 
-    <!-- =========================================================
-         CLOUDINARY + FIREBASE REALTIME DATABASE MODULE ENGINE
-         ========================================================= -->
     <script type="module">
-        import {
-            initializeApp
-        } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
         import {
             getDatabase,
             ref,
@@ -1538,29 +1435,25 @@
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
         /* =========================================================
-           1A. KONFIGURASI FIREBASE ANDA (UNTUK DATA TEKS & URL FOTO)
+           1A. KONFIGURASI FIREBASE (SUDAH TERISI)
            ========================================================= */
-        const firebaseConfig = {
+        const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCvxQTtVOpv2_AhSN04ik_xREhwhT-gFZQ",
             authDomain: "web-couple-75400.firebaseapp.com",
             databaseURL: "https://web-couple-75400-default-rtdb.asia-southeast1.firebasedatabase.app",
             projectId: "web-couple-75400",
             storageBucket: "web-couple-75400.firebasestorage.app",
             messagingSenderId: "70995371120",
-            appId: "1:70995371120:web:8ea322e4345677c49000b5",
-            measurementId: "G-H8YHPVZTB5"
+            appId: "1:70995371120:web:8ea322e4345677c49000b5"
         };
 
-
         /* =========================================================
-           1B. KONFIGURASI CLOUDINARY ANDA (PENYIMPANAN & HAPUS GAMBAR)
+           1B. KONFIGURASI CLOUDINARY (SUDAH TERISI)
            ========================================================= */
         const CLOUDINARY_CONFIG = {
             cloudName: "xliystbf",
             uploadPreset: "zaalinee-unsigned",
             folder: "couple-web",
-            // Opsional: Isi API Key & API Secret dari Dashboard Cloudinary agar penghapusan
-            // file otomatis di Cloudinary juga bekerja untuk foto lama (> 10 menit).
             apiKey: "",
             apiSecret: ""
         };
@@ -1614,9 +1507,7 @@
                         ctx.drawImage(img, 0, 0, width, height);
                         canvas.toBlob((blob) => {
                             if (!blob) return reject(new Error('Gagal memproses file besar'));
-                            resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), {
-                                type: 'image/jpeg'
-                            }));
+                            resolve(new File([blob], file.name.replace(/\.[^.]+$/, '.jpg'), { type: 'image/jpeg' }));
                         }, 'image/jpeg', 0.9);
                     };
                     img.onerror = reject;
@@ -1671,7 +1562,6 @@
             if (!isCloudinaryConfigured || !photo) return false;
             const cloudName = encodeURIComponent(CLOUDINARY_CONFIG.cloudName);
 
-            // Jalur 1: Hapus via delete_token (berlaku < 10 menit setelah upload jika diaktifkan di preset)
             if (photo.delete_token) {
                 try {
                     const tokenForm = new FormData();
@@ -1681,12 +1571,9 @@
                         body: tokenForm
                     });
                     if (res.ok) return true;
-                } catch (_) {
-                    // Lanjut ke jalur tanda tangan (signature) jika token sudah kedaluwarsa
-                }
+                } catch (_) {}
             }
 
-            // Jalur 2: Hapus via Signed Destroy API menggunakan public_id + apiKey + apiSecret
             const apiKey = (CLOUDINARY_CONFIG.apiKey || '').trim();
             const apiSecret = (CLOUDINARY_CONFIG.apiSecret || '').trim();
             if (photo.public_id && apiKey && apiSecret && !apiKey.includes('GANTI_DENGAN')) {
@@ -1719,62 +1606,21 @@
         /* =========================================================
            3. DATA MASTER DEFAULT
            ========================================================= */
-        const DEFAULT_ALBUMS = [{
-                id: 1,
-                nama: '01. Awal Ketemu & First Date',
-                deskripsi: 'Jejak langkah pertama kali kita saling mengenal dan canggung bareng.',
-                color: '#FFDE59'
-            },
-            {
-                id: 2,
-                nama: '02. Kulineran & Coffee Date',
-                deskripsi: 'Eksplorasi tempat makan favorit, kopi pinggir jalan, sampai kuliner malam.',
-                color: '#FF6B6B'
-            },
-            {
-                id: 3,
-                nama: '03. Jalan-Jalan & Liburan',
-                deskripsi: 'Perjalanan jauh, motoran sore, dan destinasi yang kita kunjungi berdua.',
-                color: '#4ECDC4'
-            },
-            {
-                id: 4,
-                nama: '04. Momen Spesial & Perayaan',
-                deskripsi: 'Ulang tahun, anniversary, pencapaian, dan hari-hari bersejarah kita.',
-                color: '#C084FC'
-            },
-            {
-                id: 5,
-                nama: '05. Random & Daily Chaos',
-                deskripsi: 'Foto candid, muka bantal, dan keseharian absurd yang paling berharga.',
-                color: '#FB923C'
-            }
+        const DEFAULT_ALBUMS = [
+            { id: 1, nama: '01. Awal Ketemu & First Date', deskripsi: 'Jejak langkah pertama kali kita saling mengenal dan canggung bareng.', color: '#FFDE59' },
+            { id: 2, nama: '02. Kulineran & Coffee Date', deskripsi: 'Eksplorasi tempat makan favorit, kopi pinggir jalan, sampai kuliner malam.', color: '#FF6B6B' },
+            { id: 3, nama: '03. Jalan-Jalan & Liburan', deskripsi: 'Perjalanan jauh, motoran sore, dan destinasi yang kita kunjungi berdua.', color: '#4ECDC4' },
+            { id: 4, nama: '04. Momen Spesial & Perayaan', deskripsi: 'Ulang tahun, anniversary, pencapaian, dan hari-hari bersejarah kita.', color: '#C084FC' },
+            { id: 5, nama: '05. Random & Daily Chaos', deskripsi: 'Foto candid, muka bantal, dan keseharian absurd yang paling berharga.', color: '#FB923C' }
         ];
 
-        const ALBUM_COLOR_OPTIONS = [{
-                value: '#FFDE59',
-                label: 'Kuning Cerah (#FFDE59)'
-            },
-            {
-                value: '#FF6B6B',
-                label: 'Coral Merah (#FF6B6B)'
-            },
-            {
-                value: '#4ECDC4',
-                label: 'Mint Tosca (#4ECDC4)'
-            },
-            {
-                value: '#C084FC',
-                label: 'Ungu Pastel (#C084FC)'
-            },
-            {
-                value: '#FB923C',
-                label: 'Oranye (#FB923C)'
-            },
-            {
-                value: '#60A5FA',
-                label: 'Biru Langit (#60A5FA)'
-            }
+        const ALBUM_COLOR_OPTIONS = [
+            { value: '#FFDE59', label: 'Kuning Cerah (#FFDE59)' },
+            { value: '#FF6B6B', label: 'Coral Merah (#FF6B6B)' },
+            { value: '#4ECDC4', label: 'Mint Tosca (#4ECDC4)' },
+            { value: '#C084FC', label: 'Ungu Pastel (#C084FC)' },
+            { value: '#FB923C', label: 'Oranye (#FB923C)' },
+            { value: '#60A5FA', label: 'Biru Langit (#60A5FA)' }
         ];
 
         const DEFAULT_PROFILES = {
@@ -1783,18 +1629,10 @@
             heroSubtitle: 'Selamat datang di arsip digital perjalanan kita. Tempat menyimpan memori terbaik, tawa paling lepas, dan rencana masa depan yang sedang kita bangun pelan-pelan.',
             anniversaryDate: '2025-02-14',
             anniversaryLabel: 'Resmi Jadian & Memulai Cerita',
-            timeline: [{
-                    phase: 'FASE 01 — PERTEMUAN',
-                    text: 'Berawal dari obrolan singkat yang ternyata nyambung ke mana-mana.'
-                },
-                {
-                    phase: 'FASE 02 — KOMITMEN',
-                    text: 'Memutuskan berjalan beriringan, saling mendukung kesibukan dan studi masing-masing.'
-                },
-                {
-                    phase: 'FASE 03 — BERTUMBUH',
-                    text: 'Belajar dewasa bareng, menyusun target masa depan, dan mengabadikan tiap momen.'
-                }
+            timeline: [
+                { phase: 'FASE 01 — PERTEMUAN', text: 'Berawal dari obrolan singkat yang ternyata nyambung ke mana-mana.' },
+                { phase: 'FASE 02 — KOMITMEN', text: 'Memutuskan berjalan beriringan, saling mendukung kesibukan dan studi masing-masing.' },
+                { phase: 'FASE 03 — BERTUMBUH', text: 'Belajar dewasa bareng, menyusun target masa depan, dan mengabadikan tiap momen.' }
             ],
             him: {
                 name: 'Raka Pratama',
@@ -1818,31 +1656,17 @@
             }
         };
 
-        const DEFAULT_GOALS = [{
+        const DEFAULT_GOALS = [
+            {
                 badge: 'TARGET 01 // PENDIDIKAN & KARIER',
                 badgeColor: '#4ECDC4',
                 title: 'Lulus Kuliah Tepat Waktu & Karier Stabil',
                 description: 'Saling mendukung penyelesaian tugas akhir, riset, dan membangun fondasi karier masing-masing.',
-                checklists: [{
-                        id: 'g1_c1',
-                        text: 'Menyelesaikan seluruh mata kuliah wajib tanpa mengulang',
-                        done: true
-                    },
-                    {
-                        id: 'g1_c2',
-                        text: 'Menyusun proposal & penelitian tugas akhir tepat waktu',
-                        done: true
-                    },
-                    {
-                        id: 'g1_c3',
-                        text: 'Sidang kelulusan & wisuda bareng',
-                        done: true
-                    },
-                    {
-                        id: 'g1_c4',
-                        text: 'Mendapatkan pekerjaan tetap / penghasilan stabil',
-                        done: false
-                    }
+                checklists: [
+                    { id: 'g1_c1', text: 'Menyelesaikan seluruh mata kuliah wajib tanpa mengulang', done: true },
+                    { id: 'g1_c2', text: 'Menyusun proposal & penelitian tugas akhir tepat waktu', done: true },
+                    { id: 'g1_c3', text: 'Sidang kelulusan & wisuda bareng', done: true },
+                    { id: 'g1_c4', text: 'Mendapatkan pekerjaan tetap / penghasilan stabil', done: false }
                 ]
             },
             {
@@ -1850,26 +1674,11 @@
                 badgeColor: '#FFDE59',
                 title: 'Tabungan Masa Depan & Cincin Komitmen',
                 description: 'Disiplin menyisihkan pemasukan rutin sebagai simbol keseriusan hubungan menuju jenjang berikutnya.',
-                checklists: [{
-                        id: 'g2_c1',
-                        text: 'Membuka rekening tabungan bersama',
-                        done: true
-                    },
-                    {
-                        id: 'g2_c2',
-                        text: 'Mencapai target dana darurat tahap pertama',
-                        done: true
-                    },
-                    {
-                        id: 'g2_c3',
-                        text: 'Membeli cincin komitmen berdua',
-                        done: false
-                    },
-                    {
-                        id: 'g2_c4',
-                        text: 'Tabungan persiapan acara lamaran keluarga',
-                        done: false
-                    }
+                checklists: [
+                    { id: 'g2_c1', text: 'Membuka rekening tabungan bersama', done: true },
+                    { id: 'g2_c2', text: 'Mencapai target dana darurat tahap pertama', done: true },
+                    { id: 'g2_c3', text: 'Membeli cincin komitmen berdua', done: false },
+                    { id: 'g2_c4', text: 'Tabungan persiapan acara lamaran keluarga', done: false }
                 ]
             },
             {
@@ -1877,21 +1686,10 @@
                 badgeColor: '#C084FC',
                 title: 'Roadtrip & Liburan Impian Berdua',
                 description: 'Menjelajahi kota-kota impian, mencicipi kuliner lokal, dan mengisi penuh ke-5 album foto di website ini.',
-                checklists: [{
-                        id: 'g3_c1',
-                        text: 'Sunset ride & kulineran pantai berdua',
-                        done: true
-                    },
-                    {
-                        id: 'g3_c2',
-                        text: 'Liburan luar kota minimal 3 hari 2 malam',
-                        done: false
-                    },
-                    {
-                        id: 'g3_c3',
-                        text: 'Mengisi minimal 10 foto di setiap album KITA.LOG',
-                        done: false
-                    }
+                checklists: [
+                    { id: 'g3_c1', text: 'Sunset ride & kulineran pantai berdua', done: true },
+                    { id: 'g3_c2', text: 'Liburan luar kota minimal 3 hari 2 malam', done: false },
+                    { id: 'g3_c3', text: 'Mengisi minimal 10 foto di setiap album KITA.LOG', done: false }
                 ]
             },
             {
@@ -1899,39 +1697,24 @@
                 badgeColor: '#FB923C',
                 title: 'Membangun Rumah Tangga Sendiri',
                 description: 'Menyatukan dua keluarga besar, memiliki hunian nyaman hasil kerja keras berdua, dan menua bersama.',
-                checklists: [{
-                        id: 'g4_c1',
-                        text: 'Silaturahmi & perkenalan resmi dua keluarga besar',
-                        done: true
-                    },
-                    {
-                        id: 'g4_c2',
-                        text: 'Menentukan konsep & tanggal pernikahan',
-                        done: false
-                    },
-                    {
-                        id: 'g4_c3',
-                        text: 'Menyiapkan hunian pertama yang nyaman',
-                        done: false
-                    },
-                    {
-                        id: 'g4_c4',
-                        text: 'Menikah & memulai lembaran hidup baru',
-                        done: false
-                    }
+                checklists: [
+                    { id: 'g4_c1', text: 'Silaturahmi & perkenalan resmi dua keluarga besar', done: true },
+                    { id: 'g4_c2', text: 'Menentukan konsep & tanggal pernikahan', done: false },
+                    { id: 'g4_c3', text: 'Menyiapkan hunian pertama yang nyaman', done: false },
+                    { id: 'g4_c4', text: 'Menikah & memulai lembaran hidup baru', done: false }
                 ]
             }
         ];
 
         /* =========================================================
-           4. REACTIVE STATE (TERHUBUNG LANGSUNG KE FIREBASE ONVALUE)
+           4. REACTIVE STATE & SINKRONISASI FIREBASE NON-BLOCKING
            ========================================================= */
         const state = {
             admins: {},
             profiles: structuredClone(DEFAULT_PROFILES),
             albums: structuredClone(DEFAULT_ALBUMS),
             photos: [],
-            goals: []
+            goals: structuredClone(DEFAULT_GOALS).map((g, i) => ({ ...g, id: 'default_' + i }))
         };
 
         const ALBUM_PREVIEW_LIMIT = 4;
@@ -1939,6 +1722,8 @@
         let currentModalShowAll = false;
         let currentLightboxPhoto = null;
         let annivTickerInterval = null;
+        let seedAttempted = false;
+        let firebaseConnectTimer = null;
 
         function encodeFirebaseKey(str) {
             return String(str).replace(/[.#$\[\]\/]/g, '_');
@@ -1958,7 +1743,8 @@
         }
 
         async function seedFirebaseIfEmpty() {
-            if (!db) return;
+            if (!db || seedAttempted) return;
+            seedAttempted = true;
             try {
                 const initSnap = await get(ref(db, 'kitalog/initialized'));
                 if (initSnap.exists()) return;
@@ -1966,12 +1752,11 @@
                 await set(ref(db, 'kitalog/profiles'), DEFAULT_PROFILES);
 
                 const albumsObj = {};
-                DEFAULT_ALBUMS.forEach(a => {
-                    albumsObj[a.id] = a;
-                });
+                DEFAULT_ALBUMS.forEach(a => { albumsObj[a.id] = a; });
                 await set(ref(db, 'kitalog/albums'), albumsObj);
 
-                const samplePhotos = [{
+                const samplePhotos = [
+                    {
                         album_id: 1,
                         judul: 'Obrolan Pertama yang Nggak Sengaja',
                         tanggal_momen: '2025-02-14',
@@ -2005,21 +1790,29 @@
             const syncText = document.getElementById('firebaseSyncStatusText');
             const cloudText = document.getElementById('cloudinaryStatusText');
 
-            cloudText.textContent = isCloudinaryConfigured ?
-                `☁️ Cloudinary Ready (${CLOUDINARY_CONFIG.cloudName})` :
-                '⚠️ Cloudinary Belum Diisi';
+            cloudText.textContent = isCloudinaryConfigured
+                ? `☁️ Cloudinary Ready (${CLOUDINARY_CONFIG.cloudName})`
+                : '⚠️ Cloudinary Belum Diisi';
 
             if (!isFirebaseConfigured || !db) {
                 syncBar.style.background = 'var(--coral)';
                 syncText.textContent = '⚠️ FIREBASE BELUM DIKONFIGURASI — Buka kode index.html dan isi FIREBASE_CONFIG.';
-                refreshAllViews();
                 return;
             }
 
+            firebaseConnectTimer = setTimeout(() => {
+                if (syncText.textContent.includes('Menghubungkan')) {
+                    syncBar.style.background = 'var(--coral)';
+                    syncText.textContent = '⚠️ Firebase belum merespons. Pastikan Realtime Database sudah di-Enable & Rules sudah di-Publish.';
+                }
+            }, 8000);
+
             onValue(ref(db, '.info/connected'), (snap) => {
                 if (snap.val() === true) {
+                    if (firebaseConnectTimer) clearTimeout(firebaseConnectTimer);
                     syncBar.style.background = isCloudinaryConfigured ? 'var(--mint)' : 'var(--yellow)';
                     syncText.textContent = '🟢 LIVE SYNC AKTIF — Firebase Realtime DB Terhubung';
+                    seedFirebaseIfEmpty();
                 } else {
                     syncBar.style.background = 'var(--yellow)';
                     syncText.textContent = '🟠 Menghubungkan ke server Firebase...';
@@ -2030,8 +1823,9 @@
                 state.admins = snap.val() || {};
                 renderHeaderControls();
             }, () => {
+                if (firebaseConnectTimer) clearTimeout(firebaseConnectTimer);
                 syncBar.style.background = 'var(--coral)';
-                syncText.textContent = '❌ Gagal membaca Firebase (Periksa Rules Realtime Database Anda).';
+                syncText.textContent = '❌ Akses Firebase ditolak — Ubah Rules Realtime Database menjadi .read: true & .write: true.';
             });
 
             onValue(ref(db, 'kitalog/profiles'), (snap) => {
@@ -2042,14 +1836,8 @@
                         ...base,
                         ...val,
                         timeline: Array.isArray(val.timeline) && val.timeline.length > 0 ? val.timeline : base.timeline,
-                        him: {
-                            ...base.him,
-                            ...(val.him || {})
-                        },
-                        her: {
-                            ...base.her,
-                            ...(val.her || {})
-                        }
+                        him: { ...base.him, ...(val.him || {}) },
+                        her: { ...base.her, ...(val.her || {}) }
                     };
                 } else {
                     state.profiles = base;
@@ -2063,11 +1851,7 @@
                 if (val) {
                     state.albums = DEFAULT_ALBUMS.map(def => {
                         const item = val[def.id] || val[String(def.id)];
-                        return item ? {
-                            ...def,
-                            ...item,
-                            id: def.id
-                        } : structuredClone(def);
+                        return item ? { ...def, ...item, id: def.id } : structuredClone(def);
                     });
                 } else {
                     state.albums = structuredClone(DEFAULT_ALBUMS);
@@ -2082,10 +1866,7 @@
                 const val = snap.val();
                 if (val) {
                     state.photos = Object.entries(val)
-                        .map(([key, item]) => ({
-                            ...item,
-                            id: key
-                        }))
+                        .map(([key, item]) => ({ ...item, id: key }))
                         .reverse();
                 } else {
                     state.photos = [];
@@ -2104,8 +1885,6 @@
                         id: key,
                         checklists: Array.isArray(item.checklists) ? item.checklists : []
                     }));
-                } else {
-                    state.goals = [];
                 }
                 renderGoalsPage();
             });
@@ -2124,7 +1903,7 @@
         }
 
         /* =========================================================
-           5. SISTEM AKUN ADMIN & HEADER RESPONSIF (DESKTOP + MOBILE DRAWER)
+           5. SISTEM AKUN ADMIN & HEADER RESPONSIF
            ========================================================= */
         async function hashPassword(plainText) {
             const salted = 'KITALOG_SALT_2026::' + plainText;
@@ -2134,8 +1913,7 @@
                 const hashArray = Array.from(new Uint8Array(hashBuffer));
                 return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
             }
-            let h1 = 0xdeadbeef,
-                h2 = 0x41c6ce57;
+            let h1 = 0xdeadbeef, h2 = 0x41c6ce57;
             for (let i = 0; i < salted.length; i++) {
                 const ch = salted.charCodeAt(i);
                 h1 = Math.imul(h1 ^ ch, 2654435761);
@@ -2210,9 +1988,7 @@
             const newTitle = document.getElementById('inputSiteTitle').value.trim();
             if (!newTitle) return;
 
-            await update(ref(db, 'kitalog/profiles'), {
-                siteTitle: newTitle
-            });
+            await update(ref(db, 'kitalog/profiles'), { siteTitle: newTitle });
             closeModal('siteTitleModal');
             showToast('Judul website berhasil diperbarui & disinkronkan!', 'success');
         });
@@ -2386,10 +2162,7 @@
             const now = new Date();
 
             const formattedStart = start.toLocaleDateString('id-ID', {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long',
-                year: 'numeric'
+                weekday: 'long', day: 'numeric', month: 'long', year: 'numeric'
             });
             document.getElementById('annivHeadingTitle').textContent =
                 `${formattedStart} — ${labelStr || 'Hari Jadian'}`;
@@ -2467,9 +2240,7 @@
                 `;
 
                 const formattedNext = nextAnniv.toLocaleDateString('id-ID', {
-                    day: 'numeric',
-                    month: 'long',
-                    year: 'numeric'
+                    day: 'numeric', month: 'long', year: 'numeric'
                 });
                 nextDateText.textContent = `Menuju perayaan pada ${formattedNext}.`;
             }
@@ -2491,13 +2262,13 @@
 
             const adminLogged = isAdmin();
 
-            document.getElementById('aboutAdminAction').innerHTML = adminLogged ?
-                `<button type="button" class="btn-nb btn-yellow" onclick="openEditProfileModal()">✏️ Edit Biodata & Profil</button>` :
-                '';
+            document.getElementById('aboutAdminAction').innerHTML = adminLogged
+                ? `<button type="button" class="btn-nb btn-yellow" onclick="openEditProfileModal()">✏️ Edit Biodata & Profil</button>`
+                : '';
 
-            document.getElementById('annivAdminBtnBox').innerHTML = adminLogged ?
-                `<button type="button" class="btn-nb btn-mint" onclick="openAnnivModal()">📅 Atur Tanggal Jadian</button>` :
-                '';
+            document.getElementById('annivAdminBtnBox').innerHTML = adminLogged
+                ? `<button type="button" class="btn-nb btn-mint" onclick="openAnnivModal()">📅 Atur Tanggal Jadian</button>`
+                : '';
 
             updateAnniversaryCounters(data.anniversaryDate, data.anniversaryLabel);
             if (annivTickerInterval) clearInterval(annivTickerInterval);
@@ -2505,21 +2276,21 @@
                 updateAnniversaryCounters(state.profiles.anniversaryDate, state.profiles.anniversaryLabel);
             }, 1000);
 
-            const himAvatarHTML = data.him.avatar ?
-                `<img src="${data.him.avatar}" alt="${escapeHTML(data.him.name)}" class="profile-avatar">` :
-                `<div class="profile-avatar" style="background: var(--mint);">${escapeHTML(getInitials(data.him.name))}</div>`;
+            const himAvatarHTML = data.him.avatar
+                ? `<img src="${data.him.avatar}" alt="${escapeHTML(data.him.name)}" class="profile-avatar">`
+                : `<div class="profile-avatar" style="background: var(--mint);">${escapeHTML(getInitials(data.him.name))}</div>`;
 
-            const herAvatarHTML = data.her.avatar ?
-                `<img src="${data.her.avatar}" alt="${escapeHTML(data.her.name)}" class="profile-avatar">` :
-                `<div class="profile-avatar" style="background: var(--coral);">${escapeHTML(getInitials(data.her.name))}</div>`;
+            const herAvatarHTML = data.her.avatar
+                ? `<img src="${data.her.avatar}" alt="${escapeHTML(data.her.name)}" class="profile-avatar">`
+                : `<div class="profile-avatar" style="background: var(--coral);">${escapeHTML(getInitials(data.her.name))}</div>`;
 
-            const himUploadBtn = adminLogged ?
-                `<button type="button" id="quickHimAvatarBtn" class="btn-nb btn-mint" style="font-size:0.76rem; padding:0.35rem 0.65rem;" onclick="document.getElementById('quickHimAvatarInput').click()">📷 Upload Foto</button>` :
-                '';
+            const himUploadBtn = adminLogged
+                ? `<button type="button" id="quickHimAvatarBtn" class="btn-nb btn-mint" style="font-size:0.76rem; padding:0.35rem 0.65rem;" onclick="document.getElementById('quickHimAvatarInput').click()">📷 Upload Foto</button>`
+                : '';
 
-            const herUploadBtn = adminLogged ?
-                `<button type="button" id="quickHerAvatarBtn" class="btn-nb btn-coral" style="font-size:0.76rem; padding:0.35rem 0.65rem;" onclick="document.getElementById('quickHerAvatarInput').click()">📷 Upload Foto</button>` :
-                '';
+            const herUploadBtn = adminLogged
+                ? `<button type="button" id="quickHerAvatarBtn" class="btn-nb btn-coral" style="font-size:0.76rem; padding:0.35rem 0.65rem;" onclick="document.getElementById('quickHerAvatarInput').click()">📷 Upload Foto</button>`
+                : '';
 
             document.getElementById('coupleCardsContainer').innerHTML = `
                 <article class="profile-card him">
@@ -2563,9 +2334,9 @@
                 </article>
             `;
 
-            document.getElementById('timelineAdminAction').innerHTML = adminLogged ?
-                `<button type="button" class="btn-nb btn-purple" onclick="openEditTimelineModal()">✏️ Edit Jejak Waktu</button>` :
-                '';
+            document.getElementById('timelineAdminAction').innerHTML = adminLogged
+                ? `<button type="button" class="btn-nb btn-purple" onclick="openEditTimelineModal()">✏️ Edit Jejak Waktu</button>`
+                : '';
 
             const timelineList = Array.isArray(data.timeline) ? data.timeline : DEFAULT_PROFILES.timeline;
             document.getElementById('timelineGridContainer').innerHTML = timelineList.map(item => `
@@ -2642,9 +2413,7 @@
                 return;
             }
 
-            await update(ref(db, 'kitalog/profiles'), {
-                timeline: updatedTimeline
-            });
+            await update(ref(db, 'kitalog/profiles'), { timeline: updatedTimeline });
             closeModal('editTimelineModal');
             showToast('Jejak Waktu Kita berhasil diperbarui di Firebase!', 'success');
         });
@@ -2754,20 +2523,14 @@
 
                 if (document.getElementById('himClearAvatar').checked) {
                     if (himPublicId) {
-                        await deleteImageFromCloudinary({
-                            public_id: himPublicId,
-                            delete_token: himDeleteToken
-                        });
+                        await deleteImageFromCloudinary({ public_id: himPublicId, delete_token: himDeleteToken });
                     }
                     himAvatar = '';
                     himPublicId = '';
                     himDeleteToken = '';
                 } else if (himFile) {
                     if (himPublicId) {
-                        await deleteImageFromCloudinary({
-                            public_id: himPublicId,
-                            delete_token: himDeleteToken
-                        });
+                        await deleteImageFromCloudinary({ public_id: himPublicId, delete_token: himDeleteToken });
                     }
                     const up = await uploadImageToCloudinary(himFile, 'avatars');
                     himAvatar = up.secureUrl;
@@ -2781,20 +2544,14 @@
 
                 if (document.getElementById('herClearAvatar').checked) {
                     if (herPublicId) {
-                        await deleteImageFromCloudinary({
-                            public_id: herPublicId,
-                            delete_token: herDeleteToken
-                        });
+                        await deleteImageFromCloudinary({ public_id: herPublicId, delete_token: herDeleteToken });
                     }
                     herAvatar = '';
                     herPublicId = '';
                     herDeleteToken = '';
                 } else if (herFile) {
                     if (herPublicId) {
-                        await deleteImageFromCloudinary({
-                            public_id: herPublicId,
-                            delete_token: herDeleteToken
-                        });
+                        await deleteImageFromCloudinary({ public_id: herPublicId, delete_token: herDeleteToken });
                     }
                     const up = await uploadImageToCloudinary(herFile, 'avatars');
                     herAvatar = up.secureUrl;
@@ -2845,7 +2602,7 @@
         });
 
         /* =========================================================
-           7. HALAMAN 2: 5 ALBUM CARDS + POP-UP GALERI + EDIT ALBUM
+           7. HALAMAN 2: 5 ALBUM CARDS + POP-UP GALERI + DOWNLOAD HD
            ========================================================= */
         function renderAlbumsPage() {
             const albums = state.albums;
@@ -2855,12 +2612,12 @@
             document.getElementById('photoCounterText').textContent =
                 `Total ${allPhotos.length} foto tersimpan HD di Cloudinary & tersinkron online di 5 album.`;
 
-            document.getElementById('albumBannerAction').innerHTML = adminLogged ?
-                `
+            document.getElementById('albumBannerAction').innerHTML = adminLogged
+                ? `
                     <button type="button" class="btn-nb btn-purple" onclick="openEditAlbumsModal()">✏️ Edit Nama & Deskripsi Album</button>
                     <button type="button" class="btn-nb btn-yellow" onclick="openUploadModal()">📸 Upload Foto ke Album</button>
-                  ` :
-                `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Input Foto</button>`;
+                  `
+                : `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Input Foto</button>`;
 
             const container = document.getElementById('albumCardsContainer');
             container.innerHTML = albums.map(alb => {
@@ -2868,9 +2625,9 @@
                 const coverPhoto = albumPhotos[0];
                 const coverUrl = coverPhoto ? (coverPhoto.image_url || coverPhoto.image_data) : '';
 
-                const coverHTML = coverUrl ?
-                    `<img src="${coverUrl}" alt="${escapeHTML(alb.nama)}" loading="lazy">` :
-                    `<div class="album-empty-cover" style="background:${escapeHTML(alb.color)};">
+                const coverHTML = coverUrl
+                    ? `<img src="${coverUrl}" alt="${escapeHTML(alb.nama)}" loading="lazy">`
+                    : `<div class="album-empty-cover" style="background:${escapeHTML(alb.color)};">
                            <span style="font-size:2rem; margin-bottom:0.35rem;">📁</span>
                            <span>BELUM ADA FOTO</span>
                        </div>`;
@@ -3007,9 +2764,7 @@
             displayedPhotos.forEach(photo => {
                 const imgSrc = photo.image_url || photo.image_data;
                 const formattedDate = new Date(photo.tanggal_momen).toLocaleDateString('id-ID', {
-                    day: '2-digit',
-                    month: 'short',
-                    year: 'numeric'
+                    day: '2-digit', month: 'short', year: 'numeric'
                 });
 
                 gridHTML += `
@@ -3173,10 +2928,7 @@
                 .replace(/^_+|_+$/g, '');
 
             try {
-                // Fetch blob agar browser HP langsung mengunduh file asli ke folder Download / Galeri
-                const response = await fetch(imgUrl, {
-                    mode: 'cors'
-                });
+                const response = await fetch(imgUrl, { mode: 'cors' });
                 if (!response.ok) throw new Error('Fetch gagal');
 
                 const blob = await response.blob();
@@ -3193,10 +2945,9 @@
                 setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
                 showToast('Foto HD berhasil diunduh ke perangkat!', 'success');
             } catch (_) {
-                // Fallback jika terjadi pembatasan CORS: gunakan parameter fl_attachment Cloudinary
-                const attachmentUrl = imgUrl.includes('/upload/') ?
-                    imgUrl.replace('/upload/', '/upload/fl_attachment/') :
-                    imgUrl;
+                const attachmentUrl = imgUrl.includes('/upload/')
+                    ? imgUrl.replace('/upload/', '/upload/fl_attachment/')
+                    : imgUrl;
 
                 const fallbackLink = document.createElement('a');
                 fallbackLink.href = attachmentUrl;
@@ -3213,15 +2964,15 @@
         }
 
         /* =========================================================
-           8. HALAMAN 3: TUJUAN PASANGAN (CEKLIS & PERSENTASE DINAMIS)
+           8. HALAMAN 3: TUJUAN PASANGAN
            ========================================================= */
         function renderGoalsPage() {
             const goals = state.goals;
             const adminLogged = isAdmin();
 
-            document.getElementById('goalsAdminAction').innerHTML = adminLogged ?
-                `<button type="button" class="btn-nb btn-yellow" onclick="openModal('addGoalModal')">+ Tambah Tujuan Baru</button>` :
-                `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Kelola Ceklis</button>`;
+            document.getElementById('goalsAdminAction').innerHTML = adminLogged
+                ? `<button type="button" class="btn-nb btn-yellow" onclick="openModal('addGoalModal')">+ Tambah Tujuan Baru</button>`
+                : `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Kelola Ceklis</button>`;
 
             const container = document.getElementById('goalsGridContainer');
             if (goals.length === 0) {
@@ -3306,9 +3057,7 @@
             const updatedChecklists = structuredClone(goal.checklists);
             updatedChecklists[itemIndex].done = !updatedChecklists[itemIndex].done;
 
-            await update(ref(db, `kitalog/goals/${goalId}`), {
-                checklists: updatedChecklists
-            });
+            await update(ref(db, `kitalog/goals/${goalId}`), { checklists: updatedChecklists });
         }
 
         async function addGoalChecklistItem(event, goalId) {
@@ -3329,9 +3078,7 @@
                 done: false
             });
 
-            await update(ref(db, `kitalog/goals/${goalId}`), {
-                checklists: updatedChecklists
-            });
+            await update(ref(db, `kitalog/goals/${goalId}`), { checklists: updatedChecklists });
             showToast('Item ceklis ditambahkan & tersinkron!', 'success');
         }
 
@@ -3343,9 +3090,7 @@
             const updatedChecklists = structuredClone(goal.checklists || []);
             updatedChecklists.splice(itemIndex, 1);
 
-            await update(ref(db, `kitalog/goals/${goalId}`), {
-                checklists: updatedChecklists
-            });
+            await update(ref(db, `kitalog/goals/${goalId}`), { checklists: updatedChecklists });
             showToast('Item ceklis dihapus.', 'success');
         }
 
@@ -3395,7 +3140,7 @@
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.0-cloudinary-hd-delete',
+                version: '8.1-cloudinary-hd-delete',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
@@ -3404,9 +3149,7 @@
             };
 
             const jsonStr = JSON.stringify(backupPayload, null, 2);
-            const blob = new Blob([jsonStr], {
-                type: 'application/json'
-            });
+            const blob = new Blob([jsonStr], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
 
             const dateStamp = new Date().toISOString().split('T')[0];
@@ -3455,9 +3198,7 @@
 
                     if (Array.isArray(parsed.albums) && parsed.albums.length > 0) {
                         const albumsObj = {};
-                        parsed.albums.forEach(a => {
-                            albumsObj[a.id] = a;
-                        });
+                        parsed.albums.forEach(a => { albumsObj[a.id] = a; });
                         await set(ref(db, 'kitalog/albums'), albumsObj);
                     }
 
@@ -3503,7 +3244,7 @@
         });
 
         /* =========================================================
-           10. UTILITIES & GLOBAL WINDOW EXPORTS
+           10. UTILITIES & STARTUP
            ========================================================= */
         function openModal(id) {
             const el = document.getElementById(id);
@@ -3565,11 +3306,8 @@
         window.deleteGoal = deleteGoal;
         window.exportBackupJSON = exportBackupJSON;
 
-        (async function bootstrap() {
-            await seedFirebaseIfEmpty();
-            startFirebaseRealtimeListeners();
-        })();
+        refreshAllViews();
+        startFirebaseRealtimeListeners();
     </script>
 </body>
-
 </html>
