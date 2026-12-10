@@ -29,6 +29,11 @@
             padding: 0;
         }
 
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
+        }
+
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background-color: var(--bg-main);
@@ -45,6 +50,7 @@
             font-family: 'Space Grotesk', sans-serif;
             text-transform: uppercase;
             letter-spacing: -0.02em;
+            word-wrap: break-word;
         }
 
         /* HEADER DESKTOP & MOBILE SIDE DRAWER */
@@ -58,14 +64,15 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.65rem;
         }
 
         .brand-wrap {
             display: flex;
             align-items: center;
             gap: 0.4rem;
-            flex-shrink: 0;
+            min-width: 0;
+            flex: 0 1 auto;
         }
 
         .brand-logo {
@@ -79,6 +86,9 @@
             color: var(--ink);
             cursor: pointer;
             white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 100%;
         }
 
         .btn-edit-brand {
@@ -178,15 +188,16 @@
             cursor: pointer;
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
-            font-size: 0.95rem;
-            padding: 0.48rem 0.85rem;
+            font-size: 0.92rem;
+            padding: 0.46rem 0.8rem;
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow-sm);
             color: var(--ink);
             align-items: center;
-            gap: 0.4rem;
+            gap: 0.35rem;
             flex-shrink: 0;
+            white-space: nowrap;
         }
 
         .mobile-menu-btn:active {
@@ -208,12 +219,12 @@
         }
 
         .mobile-drawer {
-            width: 82%;
+            width: 84%;
             max-width: 320px;
             height: 100%;
             background: var(--bg-main);
             border-left: 4px solid var(--ink);
-            padding: 1.35rem;
+            padding: 1.25rem;
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
@@ -249,16 +260,6 @@
             padding: 0.65rem 0.9rem;
         }
 
-        @media (max-width: 1060px) {
-            .nav-links,
-            .admin-controls {
-                display: none !important;
-            }
-            .mobile-menu-btn {
-                display: inline-flex;
-            }
-        }
-
         /* BUTTONS */
         .btn-nb {
             cursor: pointer;
@@ -275,6 +276,7 @@
             align-items: center;
             gap: 0.4rem;
             text-decoration: none;
+            max-width: 100%;
         }
 
         .btn-nb:active {
@@ -297,13 +299,14 @@
         .container {
             max-width: 1180px;
             width: 100%;
-            margin: 2rem auto;
-            padding: 0 1.25rem;
+            margin: 1.75rem auto;
+            padding: 0 1.15rem;
             flex: 1;
         }
 
         .page-section {
             display: none;
+            width: 100%;
         }
 
         .page-section.active {
@@ -320,41 +323,27 @@
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 1.75rem;
+            padding: 1.65rem;
             margin-bottom: 2rem;
+            min-width: 0;
         }
 
         .badge-tag {
             display: inline-block;
-            padding: 0.25rem 0.75rem;
+            padding: 0.25rem 0.72rem;
             font-weight: 800;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             border: 2px solid var(--ink);
             background: var(--yellow);
-            margin-bottom: 0.75rem;
-        }
-
-        /* SYNC STATUS BAR */
-        .sync-banner {
-            background: var(--white);
-            border: var(--border);
-            box-shadow: var(--shadow-sm);
-            padding: 0.65rem 1rem;
-            margin-bottom: 1.5rem;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.84rem;
-            font-weight: 800;
+            margin-bottom: 0.7rem;
+            max-width: 100%;
         }
 
         /* TOAST ALERT */
         #toastBox {
             position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
+            bottom: 1.25rem;
+            right: 1.25rem;
             z-index: 1300;
             display: flex;
             flex-direction: column;
@@ -363,11 +352,11 @@
         }
 
         .alert-nb {
-            padding: 0.9rem 1.15rem;
+            padding: 0.85rem 1.1rem;
             border: var(--border);
             box-shadow: var(--shadow);
             font-weight: 800;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -381,27 +370,29 @@
             background: var(--purple);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 2rem;
+            padding: 1.85rem;
             margin-bottom: 2rem;
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 1.25rem;
+            gap: 1.15rem;
+            min-width: 0;
         }
 
         .hero-banner h1 {
-            font-size: clamp(1.75rem, 4vw, 2.9rem);
-            line-height: 1.12;
-            margin-bottom: 0.85rem;
+            font-size: clamp(1.55rem, 4vw, 2.85rem);
+            line-height: 1.15;
+            margin-bottom: 0.8rem;
         }
 
         .anniversary-board {
             background: var(--yellow);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 1.6rem;
+            padding: 1.5rem;
             margin-bottom: 2.25rem;
+            min-width: 0;
         }
 
         .anniv-header {
@@ -409,27 +400,28 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.25rem;
+            gap: 0.85rem;
+            margin-bottom: 1.2rem;
             padding-bottom: 0.85rem;
             border-bottom: 3px solid var(--ink);
         }
 
         .anniv-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+            gap: 1.15rem;
         }
 
         .anniv-box {
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow-sm);
-            padding: 1.25rem;
+            padding: 1.15rem;
+            min-width: 0;
         }
 
         .anniv-box-label {
-            font-size: 0.82rem;
+            font-size: 0.8rem;
             font-weight: 800;
             text-transform: uppercase;
             color: #444;
@@ -439,43 +431,45 @@
         .counter-pills {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.55rem;
+            gap: 0.5rem;
             margin-top: 0.55rem;
         }
 
         .counter-pill {
             background: var(--bg-main);
             border: 2px solid var(--ink);
-            padding: 0.45rem 0.72rem;
+            padding: 0.42rem 0.65rem;
             text-align: center;
-            min-width: 68px;
+            min-width: 62px;
+            flex: 1 1 auto;
         }
 
         .counter-pill strong {
             display: block;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.3rem;
+            font-size: 1.22rem;
             line-height: 1.1;
         }
 
         .counter-pill span {
-            font-size: 0.7rem;
+            font-size: 0.68rem;
             font-weight: 800;
             text-transform: uppercase;
         }
 
         .couple-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-            margin-bottom: 2.5rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.75rem;
+            margin-bottom: 2.25rem;
         }
 
         .profile-card {
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 1.75rem;
+            padding: 1.65rem;
+            min-width: 0;
         }
 
         .profile-card.him { border-top: 14px solid var(--mint); }
@@ -485,7 +479,7 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 1.25rem;
+            gap: 1.1rem;
             margin-bottom: 1rem;
         }
 
@@ -493,13 +487,13 @@
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex-shrink: 0;
         }
 
         .profile-avatar {
-            width: 112px;
-            height: 112px;
+            width: 104px;
+            height: 104px;
             border: var(--border);
             box-shadow: var(--shadow-sm);
             object-fit: cover;
@@ -507,7 +501,7 @@
             align-items: center;
             justify-content: center;
             font-family: 'Space Grotesk', sans-serif;
-            font-size: 2.1rem;
+            font-size: 2rem;
             font-weight: 700;
             background: var(--bg-main);
         }
@@ -521,6 +515,7 @@
             padding: 0.55rem 0;
             border-bottom: 2px dashed #ccc;
             font-weight: 600;
+            word-wrap: break-word;
         }
 
         .timeline-header-row {
@@ -528,24 +523,25 @@
             flex-wrap: wrap;
             justify-content: space-between;
             align-items: flex-start;
-            gap: 1rem;
+            gap: 0.85rem;
         }
 
         .timeline-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.25rem;
-            margin-top: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+            gap: 1.15rem;
+            margin-top: 1.2rem;
         }
 
         .timeline-box {
             background: var(--bg-main);
             border: var(--border);
-            padding: 1.2rem;
+            padding: 1.15rem;
             box-shadow: var(--shadow-sm);
+            min-width: 0;
         }
 
-        /* PAGE 2: 5 ALBUM CARDS & POP-UP GALLERY */
+        /* PAGE 2: ALBUM CARDS & POP-UP GALLERY */
         .album-header-box {
             border: var(--border);
             box-shadow: var(--shadow);
@@ -556,12 +552,13 @@
             justify-content: space-between;
             align-items: center;
             gap: 1rem;
+            min-width: 0;
         }
 
         .album-cards-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 1.85rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 285px), 1fr));
+            gap: 1.65rem;
         }
 
         .album-folder-card {
@@ -573,6 +570,7 @@
             overflow: hidden;
             cursor: pointer;
             transition: transform 0.14s ease, box-shadow 0.14s ease;
+            min-width: 0;
         }
 
         .album-folder-card:hover {
@@ -582,7 +580,7 @@
 
         .album-cover-wrap {
             position: relative;
-            height: 215px;
+            height: 205px;
             border-bottom: var(--border);
             overflow: hidden;
             display: flex;
@@ -605,25 +603,25 @@
             justify-content: center;
             font-family: 'Space Grotesk', sans-serif;
             font-weight: 700;
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             text-align: center;
             padding: 1rem;
         }
 
         .album-count-pill {
             position: absolute;
-            top: 0.85rem;
-            right: 0.85rem;
+            top: 0.8rem;
+            right: 0.8rem;
             background: var(--ink);
             color: var(--yellow);
             border: 2px solid var(--white);
             padding: 0.25rem 0.65rem;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.78rem;
         }
 
         .album-folder-body {
-            padding: 1.35rem;
+            padding: 1.25rem;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -633,8 +631,8 @@
 
         .photo-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fill, minmax(min(100%, 215px), 1fr));
+            gap: 1.15rem;
         }
 
         .photo-card {
@@ -644,11 +642,12 @@
             display: flex;
             flex-direction: column;
             overflow: hidden;
+            min-width: 0;
         }
 
         .photo-card img {
             width: 100%;
-            height: 195px;
+            height: 190px;
             object-fit: cover;
             border-bottom: var(--border);
             cursor: pointer;
@@ -656,7 +655,7 @@
         }
 
         .photo-body {
-            padding: 1rem;
+            padding: 0.95rem;
             flex: 1;
             display: flex;
             flex-direction: column;
@@ -673,18 +672,19 @@
         /* PAGE 3: COUPLE GOALS + INTERACTIVE CHECKLIST */
         .goals-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
-            gap: 1.75rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+            gap: 1.65rem;
         }
 
         .goal-card {
             background: var(--white);
             border: var(--border);
             box-shadow: var(--shadow);
-            padding: 1.5rem;
+            padding: 1.45rem;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            min-width: 0;
         }
 
         .goal-top-row {
@@ -715,7 +715,7 @@
             justify-content: space-between;
             align-items: center;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             margin-bottom: 1rem;
         }
 
@@ -737,7 +737,8 @@
             border: 2px solid var(--ink);
             padding: 0.5rem 0.7rem;
             font-weight: 700;
-            font-size: 0.88rem;
+            font-size: 0.86rem;
+            min-width: 0;
         }
 
         .checklist-item.done {
@@ -751,7 +752,9 @@
             align-items: center;
             gap: 0.55rem;
             flex: 1;
+            min-width: 0;
             cursor: pointer;
+            word-break: break-word;
         }
 
         .checklist-label.readonly {
@@ -770,10 +773,13 @@
             display: flex;
             gap: 0.45rem;
             margin-top: 0.85rem;
+            min-width: 0;
         }
 
         .add-check-row input {
             flex: 1;
+            min-width: 0;
+            width: 100%;
             padding: 0.48rem 0.65rem;
             border: 2px solid var(--ink);
             font-family: inherit;
@@ -787,7 +793,7 @@
             background: #FFF9DB;
         }
 
-        /* MODALS */
+        /* MODALS (PERBAIKAN RESPONSIF MOBILE) */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -796,7 +802,7 @@
             z-index: 999;
             align-items: center;
             justify-content: center;
-            padding: 1rem;
+            padding: 0.9rem;
         }
 
         .modal-backdrop.open {
@@ -810,12 +816,13 @@
         .modal-box {
             background: var(--bg-main);
             border: var(--border);
-            box-shadow: 10px 10px 0px var(--ink);
+            box-shadow: 8px 8px 0px var(--ink);
             width: 100%;
             max-width: 500px;
             max-height: 92vh;
             overflow-y: auto;
-            padding: 1.75rem;
+            overflow-x: hidden;
+            padding: 1.5rem;
             position: relative;
         }
 
@@ -829,37 +836,48 @@
 
         .edit-split-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1.25rem;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+            gap: 1.15rem;
             margin-top: 1rem;
+            width: 100%;
         }
 
         .edit-subcard {
             background: var(--white);
             border: var(--border);
-            padding: 1.15rem;
+            padding: 1.1rem;
             margin-bottom: 1rem;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .form-group {
             margin-bottom: 0.95rem;
+            width: 100%;
+            max-width: 100%;
+            min-width: 0;
         }
 
         .form-group label {
             display: block;
             font-weight: 800;
             margin-bottom: 0.3rem;
-            font-size: 0.86rem;
+            font-size: 0.85rem;
         }
 
         .form-control {
+            display: block;
             width: 100%;
-            padding: 0.65rem;
+            max-width: 100%;
+            min-width: 0;
+            padding: 0.62rem 0.7rem;
             border: var(--border);
             font-family: inherit;
             font-weight: 600;
-            font-size: 0.92rem;
+            font-size: 0.9rem;
             background: var(--white);
+            color: var(--ink);
         }
 
         .form-control:focus {
@@ -870,17 +888,144 @@
         .backup-box {
             background: var(--white);
             border: var(--border);
-            padding: 1.15rem;
+            padding: 1.1rem;
             margin-bottom: 1.1rem;
+            min-width: 0;
         }
 
-        footer {
-            text-align: center;
-            padding: 1.75rem;
+        /* FOOTER NEO-BRUTALISM */
+        .nb-footer {
             border-top: var(--border);
             background: var(--white);
-            font-weight: 800;
             margin-top: 4rem;
+            padding: 2.25rem 4% 1.5rem;
+        }
+
+        .footer-inner {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
+            gap: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 3px solid var(--ink);
+        }
+
+        .footer-col h3 {
+            font-size: 1rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .footer-links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.55rem;
+        }
+
+        .footer-chip-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            background: var(--bg-main);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            padding: 0.45rem 0.75rem;
+            font-size: 0.83rem;
+            font-weight: 800;
+            color: var(--ink);
+            text-decoration: none;
+            word-break: break-all;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .footer-chip-link:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 5px 5px 0px var(--ink);
+        }
+
+        .footer-bottom-bar {
+            padding-top: 1.15rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            font-weight: 800;
+            font-size: 0.82rem;
+        }
+
+        /* RESPONSIVE MEDIA QUERIES */
+        @media (max-width: 1060px) {
+            .nav-links,
+            .admin-controls {
+                display: none !important;
+            }
+            .mobile-menu-btn {
+                display: inline-flex;
+            }
+        }
+
+        @media (max-width: 680px) {
+            .nb-header {
+                padding: 0.65rem 3.5%;
+            }
+            .brand-logo {
+                font-size: 0.96rem;
+                padding: 0.38rem 0.68rem;
+            }
+            .container {
+                margin: 1.15rem auto;
+                padding: 0 0.85rem;
+            }
+            .hero-banner,
+            .anniversary-board,
+            .profile-card,
+            .nb-card,
+            .album-header-box,
+            .goal-card {
+                padding: 1.15rem;
+                box-shadow: 4px 4px 0px var(--ink);
+            }
+            .edit-split-grid {
+                grid-template-columns: 1fr;
+                gap: 0.85rem;
+            }
+            .modal-backdrop {
+                padding: 0.55rem;
+            }
+            .modal-box {
+                padding: 1.05rem;
+                box-shadow: 5px 5px 0px var(--ink);
+                max-height: 94vh;
+            }
+            .edit-subcard {
+                padding: 0.85rem;
+            }
+            #toastBox {
+                left: 0.85rem;
+                right: 0.85rem;
+                bottom: 0.85rem;
+                max-width: none;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .brand-logo {
+                font-size: 0.88rem;
+                padding: 0.35rem 0.55rem;
+            }
+            .mobile-menu-btn {
+                font-size: 0.82rem;
+                padding: 0.38rem 0.62rem;
+            }
+            .profile-avatar {
+                width: 88px;
+                height: 88px;
+                font-size: 1.7rem;
+            }
         }
     </style>
 </head>
@@ -897,7 +1042,7 @@
                 01. Tentang Kita
             </button>
             <button type="button" class="nav-item" data-nav="albums" onclick="switchPage('albums')">
-                02. 5 Album Foto
+                02. Album Foto
             </button>
             <button type="button" class="nav-item" data-nav="goals" onclick="switchPage('goals')">
                 03. Tujuan Pasangan
@@ -925,7 +1070,7 @@
                         01. Tentang Kita
                     </button>
                     <button type="button" class="nav-item" data-nav="albums" onclick="switchPage('albums'); closeMobileDrawer();">
-                        02. 5 Album Foto
+                        02. Album Foto
                     </button>
                     <button type="button" class="nav-item" data-nav="goals" onclick="switchPage('goals'); closeMobileDrawer();">
                         03. Tujuan Pasangan
@@ -942,17 +1087,12 @@
 
     <main class="container">
 
-        <div id="firebaseSyncBar" class="sync-banner" style="background: var(--yellow);">
-            <span id="firebaseSyncStatusText">⏳ Menghubungkan ke Firebase Realtime Database...</span>
-            <span id="cloudinaryStatusText" style="font-size:0.78rem;">☁️ Cloudinary HD Storage</span>
-        </div>
-
         <section id="page-about" class="page-section active">
             <div class="hero-banner">
-                <div style="max-width: 720px;">
+                <div style="max-width: 720px; min-width: 0;">
                     <span class="badge-tag" style="background: var(--yellow);">HALAMAN 01 // TENTANG KEDUA PASANGAN</span>
                     <h1 id="heroTitleDisplay">DUA KEPALA, SATU TUJUAN, BANYAK CERITA.</h1>
-                    <p id="heroSubtitleDisplay" style="font-weight: 700; font-size: 1.05rem;">
+                    <p id="heroSubtitleDisplay" style="font-weight: 700; font-size: 1.02rem;">
                         Selamat datang di arsip digital perjalanan kita. Tempat menyimpan memori terbaik, tawa paling lepas, dan rencana masa depan yang sedang kita bangun pelan-pelan.
                     </p>
                 </div>
@@ -961,7 +1101,7 @@
 
             <div class="anniversary-board">
                 <div class="anniv-header">
-                    <div>
+                    <div style="min-width:0;">
                         <span class="badge-tag" style="background: var(--white); margin-bottom:0.35rem;">📅 ANNIVERSARY TRACKER</span>
                         <h2 id="annivHeadingTitle">Tanggal Jadian: Memuat...</h2>
                     </div>
@@ -1002,9 +1142,9 @@
 
         <section id="page-albums" class="page-section">
             <div class="album-header-box" style="background: var(--mint);">
-                <div>
-                    <span class="badge-tag" style="background: var(--white);">HALAMAN 02 // KOLEKSI 5 ALBUM</span>
-                    <h1>5 ALBUM MEMORI KITA</h1>
+                <div style="min-width:0;">
+                    <span class="badge-tag" style="background: var(--white);" id="albumCountBadge">HALAMAN 02 // KOLEKSI ALBUM</span>
+                    <h1 id="albumMainHeading">ALBUM MEMORI KITA</h1>
                     <p style="font-weight:700;" id="photoCounterText">Klik salah satu card album di bawah untuk melihat foto-fotonya.</p>
                 </div>
                 <div id="albumBannerAction" style="display:flex; flex-wrap:wrap; gap:0.55rem;"></div>
@@ -1015,7 +1155,7 @@
 
         <section id="page-goals" class="page-section">
             <div class="hero-banner" style="background: var(--coral);">
-                <div style="max-width: 720px;">
+                <div style="max-width: 720px; min-width: 0;">
                     <span class="badge-tag" style="background: var(--white);">HALAMAN 03 // TUJUAN PASANGAN</span>
                     <h1>PETA MASA DEPAN & TARGET BERDUA</h1>
                     <p style="font-weight: 700;">
@@ -1032,10 +1172,63 @@
 
     <div id="toastBox"></div>
 
+    <!-- MODAL TAMBAH ALBUM BARU -->
+    <div id="addAlbumModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('addAlbumModal')">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                <h2>➕ TAMBAH ALBUM BARU</h2>
+                <button type="button" class="btn-nb btn-coral" onclick="closeModal('addAlbumModal')">X</button>
+            </div>
+            <form id="addAlbumForm">
+                <div class="form-group">
+                    <label>Nama Album Baru</label>
+                    <input type="text" id="newAlbumName" class="form-control" placeholder="Contoh: 06. Momen Wisuda & Keluarga" required>
+                </div>
+                <div class="form-group">
+                    <label>Warna Tema Card</label>
+                    <select id="newAlbumColor" class="form-control">
+                        <option value="#60A5FA">Biru Langit (#60A5FA)</option>
+                        <option value="#FFDE59">Kuning Cerah (#FFDE59)</option>
+                        <option value="#FF6B6B">Coral Merah (#FF6B6B)</option>
+                        <option value="#4ECDC4">Mint Tosca (#4ECDC4)</option>
+                        <option value="#C084FC">Ungu Pastel (#C084FC)</option>
+                        <option value="#FB923C">Oranye (#FB923C)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Deskripsi Album</label>
+                    <textarea id="newAlbumDesc" class="form-control" rows="3" placeholder="Ceritakan koleksi foto apa yang akan disimpan di album ini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
+                    💾 Simpan & Buat Album Baru
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT NAMA & DESKRIPSI SEMUA ALBUM -->
+    <div id="editAlbumsModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('editAlbumsModal')">
+        <div class="modal-box modal-wide">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                <h2>📂 KELOLA & EDIT ALBUM</h2>
+                <div style="display:flex; gap:0.45rem;">
+                    <button type="button" class="btn-nb btn-yellow" onclick="closeModal('editAlbumsModal'); openAddAlbumModal();">+ Tambah Album</button>
+                    <button type="button" class="btn-nb btn-coral" onclick="closeModal('editAlbumsModal')">X</button>
+                </div>
+            </div>
+            <form id="editAlbumsForm">
+                <div id="editAlbumsFieldsContainer"></div>
+                <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center; margin-top:0.5rem; font-size:0.95rem;">
+                    💾 Simpan Perubahan Semua Album
+                </button>
+            </form>
+        </div>
+    </div>
+
     <!-- MODAL EDIT JEJAK WAKTU -->
     <div id="editTimelineModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('editTimelineModal')">
         <div class="modal-box modal-wide">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>🕰️ EDIT JEJAK WAKTU KITA</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('editTimelineModal')">X</button>
             </div>
@@ -1056,7 +1249,7 @@
     <!-- MODAL UBAH JUDUL WEBSITE -->
     <div id="siteTitleModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('siteTitleModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>🏷️ UBAH JUDUL WEBSITE</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('siteTitleModal')">X</button>
             </div>
@@ -1067,22 +1260,6 @@
                 </div>
                 <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
                     💾 Simpan Judul Website
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- MODAL EDIT NAMA & DESKRIPSI 5 ALBUM -->
-    <div id="editAlbumsModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('editAlbumsModal')">
-        <div class="modal-box modal-wide">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <h2>📂 EDIT NAMA & DESKRIPSI 5 ALBUM</h2>
-                <button type="button" class="btn-nb btn-coral" onclick="closeModal('editAlbumsModal')">X</button>
-            </div>
-            <form id="editAlbumsForm">
-                <div id="editAlbumsFieldsContainer"></div>
-                <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center; margin-top:0.5rem; font-size:0.95rem;">
-                    💾 Simpan Perubahan Semua Album
                 </button>
             </form>
         </div>
@@ -1100,7 +1277,7 @@
     <!-- MODAL ATUR TANGGAL JADIAN -->
     <div id="annivModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('annivModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>📅 ATUR TANGGAL JADIAN</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('annivModal')">X</button>
             </div>
@@ -1123,7 +1300,7 @@
     <!-- MODAL ADMIN AUTH -->
     <div id="authModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('authModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2 id="authModalTitle">🔐 AKSES ADMIN</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('authModal')">X</button>
             </div>
@@ -1175,7 +1352,7 @@
     <!-- MODAL KELOLA AKUN ADMIN -->
     <div id="manageAdminModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('manageAdminModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>👤 KELOLA AKUN ADMIN</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('manageAdminModal')">X</button>
             </div>
@@ -1210,13 +1387,13 @@
     <!-- MODAL UPLOAD FOTO -->
     <div id="uploadModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('uploadModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>📸 INPUT FOTO KE ALBUM</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('uploadModal')">X</button>
             </div>
             <form id="uploadForm">
                 <div class="form-group">
-                    <label>Pilih Album Tujuan (1 - 5)</label>
+                    <label>Pilih Album Tujuan</label>
                     <select id="uploadAlbumId" class="form-control" required></select>
                 </div>
 
@@ -1248,11 +1425,11 @@
         </div>
     </div>
 
-    <!-- MODAL EDIT PROFIL -->
+    <!-- MODAL EDIT PROFIL, IG BERSAMA & EMAIL -->
     <div id="editProfileModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('editProfileModal')">
         <div class="modal-box modal-wide">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-                <h2>✏️ EDIT PROFIL & IDENTITAS WEB</h2>
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                <h2>✏️ EDIT PROFIL, IG & EMAIL</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('editProfileModal')">X</button>
             </div>
             <form id="editProfileForm">
@@ -1281,12 +1458,30 @@
                     </div>
                 </div>
 
+                <div class="edit-subcard" style="background: var(--yellow); margin-bottom: 1rem;">
+                    <span class="badge-tag" style="background: var(--white);">📸 SOSIAL MEDIA BERSAMA (TAMPIL DI FOOTER)</span>
+                    <div class="edit-split-grid" style="margin-top:0.25rem;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Username Instagram Bersama</label>
+                            <input type="text" id="editSharedIgHandle" class="form-control" placeholder="Contoh: @zaaline.id" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Link URL Instagram Bersama</label>
+                            <input type="url" id="editSharedIgUrl" class="form-control" placeholder="https://instagram.com/zaaline.id" required>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="edit-split-grid">
                     <div class="edit-subcard" style="border-top: 10px solid var(--mint); margin-bottom:0;">
                         <span class="badge-tag" style="background: var(--mint);">THE GUY // PLAYER 01</span>
                         <div class="form-group">
                             <label>Nama Lengkap / Panggilan</label>
                             <input type="text" id="himName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Cowo (Tampil di Footer)</label>
+                            <input type="email" id="himEmail" class="form-control" placeholder="nama.cowo@gmail.com" required>
                         </div>
                         <div class="form-group">
                             <label>Upload Foto Profil Cowo (Cloudinary)</label>
@@ -1324,6 +1519,10 @@
                             <input type="text" id="herName" class="form-control" required>
                         </div>
                         <div class="form-group">
+                            <label>Email Cewe (Tampil di Footer)</label>
+                            <input type="email" id="herEmail" class="form-control" placeholder="nama.cewe@gmail.com" required>
+                        </div>
+                        <div class="form-group">
                             <label>Upload Foto Profil Cewe (Cloudinary)</label>
                             <input type="file" id="herAvatarFile" class="form-control" accept="image/jpeg,image/png,image/webp">
                             <label style="font-size:0.78rem; margin-top:0.35rem; display:flex; align-items:center; gap:0.4rem; cursor:pointer;">
@@ -1354,7 +1553,7 @@
                 </div>
 
                 <button type="submit" id="saveProfileSubmitBtn" class="btn-nb btn-mint" style="width:100%; justify-content:center; margin-top:1.25rem; font-size:0.95rem;">
-                    💾 Simpan Perubahan Profil & Judul Web
+                    💾 Simpan Perubahan Profil, IG & Email
                 </button>
             </form>
         </div>
@@ -1363,7 +1562,7 @@
     <!-- MODAL TAMBAH TUJUAN -->
     <div id="addGoalModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('addGoalModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>🎯 TAMBAH TUJUAN BARU</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('addGoalModal')">X</button>
             </div>
@@ -1400,7 +1599,7 @@
     <!-- MODAL BACKUP JSON -->
     <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this) closeModal('backupModal')">
         <div class="modal-box">
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
                 <h2>💾 BACKUP & RESTORE JSON</h2>
                 <button type="button" class="btn-nb btn-coral" onclick="closeModal('backupModal')">X</button>
             </div>
@@ -1444,7 +1643,7 @@
     <div id="lightboxModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('lightboxModal')">
         <div class="modal-box" style="max-width: 680px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
-                <h3 id="lbTitle" style="flex:1; min-width:180px;">Judul Foto</h3>
+                <h3 id="lbTitle" style="flex:1; min-width:160px;">Judul Foto</h3>
                 <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
                     <button type="button" id="lbDownloadBtn" class="btn-nb btn-mint" onclick="downloadLightboxPhoto()">
                         ⬇️ Download HD
@@ -1459,9 +1658,7 @@
         </div>
     </div>
 
-    <footer id="footerTextDisplay">
-        DIBUAT DENGAN PENUH NIAT // KITA.LOG CLOUDINARY + FIREBASE ENGINE © 2026
-    </footer>
+    <footer class="nb-footer" id="siteFooter"></footer>
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -1477,7 +1674,7 @@
         } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
 
         /* =========================================================
-           1A. KONFIGURASI FIREBASE (SUDAH TERISI)
+           1A. KONFIGURASI FIREBASE
            ========================================================= */
         const FIREBASE_CONFIG = {
             apiKey: "AIzaSyCvxQTtVOpv2_AhSN04ik_xREhwhT-gFZQ",
@@ -1490,7 +1687,7 @@
         };
 
         /* =========================================================
-           1B. KONFIGURASI CLOUDINARY (SUDAH TERISI)
+           1B. KONFIGURASI CLOUDINARY
            ========================================================= */
         const CLOUDINARY_CONFIG = {
             cloudName: "xliystbf",
@@ -1671,6 +1868,8 @@
             heroSubtitle: 'Selamat datang di arsip digital perjalanan kita. Tempat menyimpan memori terbaik, tawa paling lepas, dan rencana masa depan yang sedang kita bangun pelan-pelan.',
             anniversaryDate: '2025-02-14',
             anniversaryLabel: 'Resmi Jadian & Memulai Cerita',
+            sharedIgHandle: '@zaaline.id',
+            sharedIgUrl: 'https://instagram.com/zaaline.id',
             timeline: [
                 { phase: 'FASE 01 — PERTEMUAN', text: 'Berawal dari obrolan singkat yang ternyata nyambung ke mana-mana.' },
                 { phase: 'FASE 02 — KOMITMEN', text: 'Memutuskan berjalan beriringan, saling mendukung kesibukan dan studi masing-masing.' },
@@ -1678,6 +1877,7 @@
             ],
             him: {
                 name: 'Raka Pratama',
+                email: 'raka@email.com',
                 avatar: '',
                 avatarPublicId: '',
                 bio: 'Tipe perencana yang kadang serius ngoding dan ngatur strategi, tapi selalu punya waktu buat dengerin cerita harian pasangannya.',
@@ -1688,6 +1888,7 @@
             },
             her: {
                 name: 'Nadia Azzahra',
+                email: 'nadia@email.com',
                 avatar: '',
                 avatarPublicId: '',
                 bio: 'Support system terbaik yang teliti dalam segala hal, perhatian sama detail kecil, dan selalu bikin suasana jadi lebih hidup.',
@@ -1727,7 +1928,7 @@
                 badge: 'TARGET 03 // BUCKET LIST',
                 badgeColor: '#C084FC',
                 title: 'Roadtrip & Liburan Impian Berdua',
-                description: 'Menjelajahi kota-kota impian, mencicipi kuliner lokal, dan mengisi penuh ke-5 album foto di website ini.',
+                description: 'Menjelajahi kota-kota impian, mencicipi kuliner lokal, dan mengisi penuh album foto di website ini.',
                 checklists: [
                     { id: 'g3_c1', text: 'Sunset ride & kulineran pantai berdua', done: true },
                     { id: 'g3_c2', text: 'Liburan luar kota minimal 3 hari 2 malam', done: false },
@@ -1749,7 +1950,7 @@
         ];
 
         /* =========================================================
-           4. REACTIVE STATE & SINKRONISASI FIREBASE NON-BLOCKING
+           4. REACTIVE STATE & SINKRONISASI FIREBASE DI LATAR BELAKANG
            ========================================================= */
         const state = {
             admins: {},
@@ -1765,7 +1966,6 @@
         let currentLightboxPhoto = null;
         let annivTickerInterval = null;
         let seedAttempted = false;
-        let firebaseConnectTimer = null;
 
         function encodeFirebaseKey(str) {
             return String(str).replace(/[.#$\[\]\/]/g, '_');
@@ -1828,46 +2028,17 @@
         }
 
         function startFirebaseRealtimeListeners() {
-            const syncBar = document.getElementById('firebaseSyncBar');
-            const syncText = document.getElementById('firebaseSyncStatusText');
-            const cloudText = document.getElementById('cloudinaryStatusText');
-
-            cloudText.textContent = isCloudinaryConfigured
-                ? `☁️ Cloudinary Ready (${CLOUDINARY_CONFIG.cloudName})`
-                : '⚠️ Cloudinary Belum Diisi';
-
-            if (!isFirebaseConfigured || !db) {
-                syncBar.style.background = 'var(--coral)';
-                syncText.textContent = '⚠️ FIREBASE BELUM DIKONFIGURASI — Buka kode index.html dan isi FIREBASE_CONFIG.';
-                return;
-            }
-
-            firebaseConnectTimer = setTimeout(() => {
-                if (syncText.textContent.includes('Menghubungkan')) {
-                    syncBar.style.background = 'var(--coral)';
-                    syncText.textContent = '⚠️ Firebase belum merespons. Pastikan Realtime Database sudah di-Enable & Rules sudah di-Publish.';
-                }
-            }, 8000);
+            if (!isFirebaseConfigured || !db) return;
 
             onValue(ref(db, '.info/connected'), (snap) => {
                 if (snap.val() === true) {
-                    if (firebaseConnectTimer) clearTimeout(firebaseConnectTimer);
-                    syncBar.style.background = isCloudinaryConfigured ? 'var(--mint)' : 'var(--yellow)';
-                    syncText.textContent = '🟢 LIVE SYNC AKTIF — Firebase Realtime DB Terhubung';
                     seedFirebaseIfEmpty();
-                } else {
-                    syncBar.style.background = 'var(--yellow)';
-                    syncText.textContent = '🟠 Menghubungkan ke server Firebase...';
                 }
             });
 
             onValue(ref(db, 'kitalog/admins'), (snap) => {
                 state.admins = snap.val() || {};
                 renderHeaderControls();
-            }, () => {
-                if (firebaseConnectTimer) clearTimeout(firebaseConnectTimer);
-                syncBar.style.background = 'var(--coral)';
-                syncText.textContent = '❌ Akses Firebase ditolak — Ubah Rules Realtime Database menjadi .read: true & .write: true.';
             });
 
             onValue(ref(db, 'kitalog/profiles'), (snap) => {
@@ -1886,15 +2057,24 @@
                 }
                 renderHeaderControls();
                 renderProfilePage();
+                renderFooter();
             });
 
             onValue(ref(db, 'kitalog/albums'), (snap) => {
                 const val = snap.val();
                 if (val) {
-                    state.albums = DEFAULT_ALBUMS.map(def => {
-                        const item = val[def.id] || val[String(def.id)];
-                        return item ? { ...def, ...item, id: def.id } : structuredClone(def);
-                    });
+                    const rawList = Array.isArray(val) ? val : Object.values(val);
+                    const cleaned = rawList
+                        .filter(item => item && item.id != null)
+                        .map(item => ({
+                            id: Number(item.id),
+                            nama: item.nama || `Album 0${item.id}`,
+                            deskripsi: item.deskripsi || '',
+                            color: item.color || '#FFDE59'
+                        }))
+                        .sort((a, b) => a.id - b.id);
+
+                    state.albums = cleaned.length > 0 ? cleaned : structuredClone(DEFAULT_ALBUMS);
                 } else {
                     state.albums = structuredClone(DEFAULT_ALBUMS);
                 }
@@ -1945,7 +2125,7 @@
         }
 
         /* =========================================================
-           5. SISTEM AKUN ADMIN & HEADER RESPONSIF
+           5. SISTEM AKUN ADMIN, HEADER & FOOTER DINAMIS
            ========================================================= */
         async function hashPassword(plainText) {
             const salted = 'KITALOG_SALT_2026::' + plainText;
@@ -1979,8 +2159,6 @@
 
             document.getElementById('headerBrandLogo').textContent = siteTitle;
             document.title = `${siteTitle} — Ruang Cerita & Album Berdua`;
-            document.getElementById('footerTextDisplay').textContent =
-                `DIBUAT DENGAN PENUH NIAT // ${siteTitle} CLOUDINARY + FIREBASE ENGINE`;
 
             const quickEditTitleBtn = document.getElementById('quickEditSiteTitleBtn');
             const desktopBox = document.getElementById('adminHeaderControls');
@@ -2001,7 +2179,8 @@
                                 👤 Login: ${currentUser}
                             </div>
                             <button type="button" class="btn-nb btn-mint" onclick="closeAdminDropdown(); openUploadModal();">📸 Input Foto ke Album</button>
-                            <button type="button" class="btn-nb btn-purple" onclick="closeAdminDropdown(); openEditProfileModal();">✏️ Profil & Identitas Web</button>
+                            <button type="button" class="btn-nb btn-yellow" onclick="closeAdminDropdown(); openAddAlbumModal();">➕ Tambah Album Baru</button>
+                            <button type="button" class="btn-nb btn-purple" onclick="closeAdminDropdown(); openEditProfileModal();">✏️ Profil, IG & Email</button>
                             <button type="button" class="btn-nb" onclick="closeAdminDropdown(); openSiteTitleModal();">🏷️ Ubah Judul Website</button>
                             <button type="button" class="btn-nb btn-yellow" onclick="closeAdminDropdown(); openManageAdminModal();">👥 Kelola Akun Admin</button>
                             <button type="button" class="btn-nb" onclick="closeAdminDropdown(); openModal('backupModal');">💾 Backup & Restore JSON</button>
@@ -2013,7 +2192,8 @@
 
                 mobileBox.innerHTML = `
                     <button type="button" class="btn-nb btn-mint" onclick="openUploadModal(); closeMobileDrawer();">+ Input Foto</button>
-                    <button type="button" class="btn-nb btn-purple" onclick="openEditProfileModal(); closeMobileDrawer();">✏️ Profil & Web</button>
+                    <button type="button" class="btn-nb btn-yellow" onclick="openAddAlbumModal(); closeMobileDrawer();">➕ Tambah Album Baru</button>
+                    <button type="button" class="btn-nb btn-purple" onclick="openEditProfileModal(); closeMobileDrawer();">✏️ Profil, IG & Email</button>
                     <button type="button" class="btn-nb" onclick="openSiteTitleModal(); closeMobileDrawer();">🏷️ Ubah Judul Web</button>
                     <button type="button" class="btn-nb btn-yellow" onclick="openManageAdminModal(); closeMobileDrawer();">👤 Akun (${currentUser})</button>
                     <button type="button" class="btn-nb" onclick="openModal('backupModal'); closeMobileDrawer();">💾 Backup JSON</button>
@@ -2029,6 +2209,74 @@
                 desktopBox.innerHTML = loginBtnHTML;
                 mobileBox.innerHTML = loginBtnHTML;
             }
+        }
+
+        function renderFooter() {
+            const p = state.profiles;
+            const siteTitle = p.siteTitle || DEFAULT_PROFILES.siteTitle;
+            const igHandle = p.sharedIgHandle || DEFAULT_PROFILES.sharedIgHandle;
+            const igUrl = p.sharedIgUrl || DEFAULT_PROFILES.sharedIgUrl;
+            const himName = p.him?.name || DEFAULT_PROFILES.him.name;
+            const himEmail = p.him?.email || DEFAULT_PROFILES.him.email;
+            const herName = p.her?.name || DEFAULT_PROFILES.her.name;
+            const herEmail = p.her?.email || DEFAULT_PROFILES.her.email;
+
+            const adminEditFooterBtn = isAdmin()
+                ? `<button type="button" class="btn-nb btn-yellow" style="font-size:0.78rem; padding:0.35rem 0.65rem;" onclick="openEditProfileModal()">✏️ Edit IG & Email</button>`
+                : '';
+
+            document.getElementById('siteFooter').innerHTML = `
+                <div class="footer-inner">
+                    <div class="footer-grid">
+                        <div class="footer-col">
+                            <span class="badge-tag" style="background: var(--yellow);">📸 INSTAGRAM BERSAMA</span>
+                            <h3>Ruang Publik Kita</h3>
+                            <p style="font-size:0.86rem; font-weight:600; margin-bottom:0.7rem;">
+                                Ikuti cerita singkat dan dokumentasi harian kami di Instagram bersama:
+                            </p>
+                            <div class="footer-links-list">
+                                <a href="${escapeHTML(igUrl)}" target="_blank" rel="noopener noreferrer" class="footer-chip-link" style="background: var(--purple);">
+                                    <span>📷 Instagram: ${escapeHTML(igHandle)}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="footer-col">
+                            <span class="badge-tag" style="background: var(--mint);">✉️ EMAIL KEDUA PASANGAN</span>
+                            <h3>Kontak Langsung</h3>
+                            <div class="footer-links-list">
+                                <a href="mailto:${escapeHTML(himEmail)}" class="footer-chip-link" style="background: #E8F8F5;">
+                                    <span>👦 ${escapeHTML(himName)}: ${escapeHTML(himEmail)}</span>
+                                </a>
+                                <a href="mailto:${escapeHTML(herEmail)}" class="footer-chip-link" style="background: #FFECEC;">
+                                    <span>👧 ${escapeHTML(herName)}: ${escapeHTML(herEmail)}</span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="footer-col">
+                            <span class="badge-tag" style="background: var(--coral);">🧭 NAVIGASI CEPAT</span>
+                            <h3>Jelajahi Halaman</h3>
+                            <div class="footer-links-list">
+                                <button type="button" class="footer-chip-link" style="cursor:pointer; text-align:left;" onclick="switchPage('about'); window.scrollTo({top:0, behavior:'smooth'});">
+                                    01. Tentang Kita & Anniversary
+                                </button>
+                                <button type="button" class="footer-chip-link" style="cursor:pointer; text-align:left;" onclick="switchPage('albums'); window.scrollTo({top:0, behavior:'smooth'});">
+                                    02. Koleksi Album Foto (${state.albums.length} Album)
+                                </button>
+                                <button type="button" class="footer-chip-link" style="cursor:pointer; text-align:left;" onclick="switchPage('goals'); window.scrollTo({top:0, behavior:'smooth'});">
+                                    03. Peta Tujuan Pasangan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="footer-bottom-bar">
+                        <span>DIBUAT DENGAN PENUH NIAT // ${escapeHTML(siteTitle)} © 2026</span>
+                        <div>${adminEditFooterBtn}</div>
+                    </div>
+                </div>
+            `;
         }
 
         function toggleAdminDropdown(event) {
@@ -2072,7 +2320,7 @@
 
             await update(ref(db, 'kitalog/profiles'), { siteTitle: newTitle });
             closeModal('siteTitleModal');
-            showToast('Judul website berhasil diperbarui & disinkronkan!', 'success');
+            showToast('Judul website berhasil diperbarui!', 'success');
         });
 
         function openAuthModal() {
@@ -2125,7 +2373,7 @@
             this.reset();
             closeModal('authModal');
             refreshAllViews();
-            showToast(`Akun admin "${username}" tersimpan di Firebase!`, 'success');
+            showToast(`Akun admin "${username}" berhasil dibuat!`, 'success');
         });
 
         document.getElementById('loginForm').addEventListener('submit', async function(e) {
@@ -2156,10 +2404,10 @@
             const currentUser = getLoggedAdminUser();
 
             document.getElementById('adminAccountsList').innerHTML = adminList.map(acc => `
-                <div style="display:flex; justify-content:space-between; align-items:center; background:var(--white); border:2px solid var(--ink); padding:0.45rem 0.7rem; font-weight:800; font-size:0.86rem;">
-                    <span>👤 ${escapeHTML(acc.username)} ${acc.username === currentUser ? '(Sedang Aktif)' : ''}</span>
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; background:var(--white); border:2px solid var(--ink); padding:0.45rem 0.7rem; font-weight:800; font-size:0.86rem;">
+                    <span style="word-break:break-word;">👤 ${escapeHTML(acc.username)} ${acc.username === currentUser ? '(Sedang Aktif)' : ''}</span>
                     ${adminList.length > 1 && acc.username !== currentUser
-                        ? `<button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.5rem; font-size:0.78rem;" onclick="deleteAdminAccount('${escapeHTML(acc.key || encodeFirebaseKey(acc.username))}', '${escapeHTML(acc.username)}')">Hapus</button>`
+                        ? `<button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.5rem; font-size:0.78rem; flex-shrink:0;" onclick="deleteAdminAccount('${escapeHTML(acc.key || encodeFirebaseKey(acc.username))}', '${escapeHTML(acc.username)}')">Hapus</button>`
                         : ''}
                 </div>
             `).join('');
@@ -2212,6 +2460,7 @@
             renderProfilePage();
             renderAlbumsPage();
             renderGoalsPage();
+            renderFooter();
             if (currentModalAlbumId !== null && document.getElementById('albumDetailModal').classList.contains('open')) {
                 renderAlbumModalContent(currentModalAlbumId, currentModalShowAll);
             }
@@ -2346,7 +2595,7 @@
             const adminLogged = isAdmin();
 
             document.getElementById('aboutAdminAction').innerHTML = adminLogged
-                ? `<button type="button" class="btn-nb btn-yellow" onclick="openEditProfileModal()">✏️ Edit Biodata & Profil</button>`
+                ? `<button type="button" class="btn-nb btn-yellow" onclick="openEditProfileModal()">✏️ Edit Biodata, IG & Email</button>`
                 : '';
 
             document.getElementById('annivAdminBtnBox').innerHTML = adminLogged
@@ -2382,7 +2631,7 @@
                             ${himAvatarHTML}
                             ${himUploadBtn}
                         </div>
-                        <div style="flex:1; min-width:160px;">
+                        <div style="flex:1; min-width:150px;">
                             <span class="badge-tag" style="background: var(--mint); margin-bottom:0.35rem;">THE GUY // PLAYER 01</span>
                             <h2>${escapeHTML(data.him.name)}</h2>
                         </div>
@@ -2402,7 +2651,7 @@
                             ${herAvatarHTML}
                             ${herUploadBtn}
                         </div>
-                        <div style="flex:1; min-width:160px;">
+                        <div style="flex:1; min-width:150px;">
                             <span class="badge-tag" style="background: var(--coral); margin-bottom:0.35rem;">THE GIRL // PLAYER 02</span>
                             <h2>${escapeHTML(data.her.name)}</h2>
                         </div>
@@ -2433,7 +2682,7 @@
         function createTimelineEditorCard(index, phaseVal = '', textVal = '') {
             return `
                 <div class="edit-subcard timeline-edit-row" style="border-left: 10px solid var(--yellow);">
-                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
                         <span class="badge-tag" style="margin-bottom:0;">TAHAP #${index + 1}</span>
                         <button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.55rem; font-size:0.78rem;" onclick="removeTimelineFieldRow(this)">Hapus Fase</button>
                     </div>
@@ -2498,7 +2747,7 @@
 
             await update(ref(db, 'kitalog/profiles'), { timeline: updatedTimeline });
             closeModal('editTimelineModal');
-            showToast('Jejak Waktu Kita berhasil diperbarui di Firebase!', 'success');
+            showToast('Jejak Waktu Kita berhasil diperbarui!', 'success');
         });
 
         function openAnnivModal() {
@@ -2517,7 +2766,7 @@
                 anniversaryLabel: document.getElementById('inputAnnivLabel').value.trim()
             });
             closeModal('annivModal');
-            showToast('Tanggal jadian berhasil diperbarui & tersinkron!', 'success');
+            showToast('Tanggal jadian berhasil diperbarui!', 'success');
         });
 
         async function handleQuickAvatarUpload(partnerKey, inputEl) {
@@ -2543,9 +2792,9 @@
                     avatarDeleteToken: uploaded.deleteToken
                 });
                 inputEl.value = '';
-                showToast(`Foto profil ${partnerKey === 'him' ? 'Cowo' : 'Cewe'} tersimpan di Cloudinary & Firebase!`, 'success');
+                showToast(`Foto profil ${partnerKey === 'him' ? 'Cowo' : 'Cewe'} tersimpan!`, 'success');
             } catch (err) {
-                showToast(err.message || 'Gagal mengunggah foto profil ke Cloudinary.', 'error');
+                showToast(err.message || 'Gagal mengunggah foto profil.', 'error');
             } finally {
                 if (btn) {
                     btn.disabled = false;
@@ -2563,8 +2812,11 @@
             document.getElementById('editHeroSubtitle').value = data.heroSubtitle;
             document.getElementById('editAnnivDateInProfile').value = data.anniversaryDate;
             document.getElementById('editAnnivLabelInProfile').value = data.anniversaryLabel;
+            document.getElementById('editSharedIgHandle').value = data.sharedIgHandle || DEFAULT_PROFILES.sharedIgHandle;
+            document.getElementById('editSharedIgUrl').value = data.sharedIgUrl || DEFAULT_PROFILES.sharedIgUrl;
 
             document.getElementById('himName').value = data.him.name;
+            document.getElementById('himEmail').value = data.him.email || DEFAULT_PROFILES.him.email;
             document.getElementById('himBio').value = data.him.bio;
             document.getElementById('himPersonality').value = data.him.personality;
             document.getElementById('himHobby').value = data.him.hobby;
@@ -2574,6 +2826,7 @@
             document.getElementById('himClearAvatar').checked = false;
 
             document.getElementById('herName').value = data.her.name;
+            document.getElementById('herEmail').value = data.her.email || DEFAULT_PROFILES.her.email;
             document.getElementById('herBio').value = data.her.bio;
             document.getElementById('herPersonality').value = data.her.personality;
             document.getElementById('herHobby').value = data.her.hobby;
@@ -2648,9 +2901,12 @@
                     heroSubtitle: document.getElementById('editHeroSubtitle').value.trim(),
                     anniversaryDate: document.getElementById('editAnnivDateInProfile').value,
                     anniversaryLabel: document.getElementById('editAnnivLabelInProfile').value.trim(),
+                    sharedIgHandle: document.getElementById('editSharedIgHandle').value.trim(),
+                    sharedIgUrl: document.getElementById('editSharedIgUrl').value.trim(),
                     timeline: current.timeline || structuredClone(DEFAULT_PROFILES.timeline),
                     him: {
                         name: document.getElementById('himName').value.trim(),
+                        email: document.getElementById('himEmail').value.trim(),
                         avatar: himAvatar,
                         avatarPublicId: himPublicId,
                         avatarDeleteToken: himDeleteToken,
@@ -2662,6 +2918,7 @@
                     },
                     her: {
                         name: document.getElementById('herName').value.trim(),
+                        email: document.getElementById('herEmail').value.trim(),
                         avatar: herAvatar,
                         avatarPublicId: herPublicId,
                         avatarDeleteToken: herDeleteToken,
@@ -2675,38 +2932,42 @@
 
                 await set(ref(db, 'kitalog/profiles'), updated);
                 closeModal('editProfileModal');
-                showToast('Profil pasangan & URL foto tersinkron ke semua perangkat!', 'success');
+                showToast('Profil, IG Bersama & Email berhasil diperbarui!', 'success');
             } catch (err) {
                 showToast(err.message || 'Gagal menyimpan profil.', 'error');
             } finally {
                 saveBtn.disabled = false;
-                saveBtn.textContent = '💾 Simpan Perubahan Profil & Judul Web';
+                saveBtn.textContent = '💾 Simpan Perubahan Profil, IG & Email';
             }
         });
 
         /* =========================================================
-           7. HALAMAN 2: 5 ALBUM CARDS + POP-UP GALERI + DOWNLOAD HD
+           7. HALAMAN 2: TAMBAH ALBUM, EDIT ALBUM & POP-UP GALERI
            ========================================================= */
         function renderAlbumsPage() {
             const albums = state.albums;
             const allPhotos = state.photos;
             const adminLogged = isAdmin();
 
+            document.getElementById('albumCountBadge').textContent = `HALAMAN 02 // KOLEKSI ${albums.length} ALBUM`;
+            document.getElementById('albumMainHeading').textContent = `${albums.length} ALBUM MEMORI KITA`;
             document.getElementById('photoCounterText').textContent =
-                `Total ${allPhotos.length} foto tersimpan HD di Cloudinary & tersinkron online di 5 album.`;
+                `Total ${allPhotos.length} foto tersimpan HD di ${albums.length} album. Klik card album untuk membuka foto.`;
 
             document.getElementById('albumBannerAction').innerHTML = adminLogged
                 ? `
-                    <button type="button" class="btn-nb btn-purple" onclick="openEditAlbumsModal()">✏️ Edit Nama & Deskripsi Album</button>
-                    <button type="button" class="btn-nb btn-yellow" onclick="openUploadModal()">📸 Upload Foto ke Album</button>
+                    <button type="button" class="btn-nb btn-yellow" onclick="openAddAlbumModal()">➕ Tambah Album</button>
+                    <button type="button" class="btn-nb btn-purple" onclick="openEditAlbumsModal()">✏️ Edit Album</button>
+                    <button type="button" class="btn-nb" onclick="openUploadModal()">📸 Upload Foto</button>
                   `
-                : `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Input Foto</button>`;
+                : `<button type="button" class="btn-nb" onclick="openAuthModal()">🔒 Login Admin untuk Kelola Album</button>`;
 
             const container = document.getElementById('albumCardsContainer');
-            container.innerHTML = albums.map(alb => {
+            container.innerHTML = albums.map((alb, index) => {
                 const albumPhotos = allPhotos.filter(p => Number(p.album_id) === Number(alb.id));
                 const coverPhoto = albumPhotos[0];
                 const coverUrl = coverPhoto ? (coverPhoto.image_url || coverPhoto.image_data) : '';
+                const albumNumLabel = String(index + 1).padStart(2, '0');
 
                 const coverHTML = coverUrl
                     ? `<img src="${coverUrl}" alt="${escapeHTML(alb.nama)}" loading="lazy">`
@@ -2723,7 +2984,7 @@
                         </div>
                         <div class="album-folder-body">
                             <div>
-                                <span class="badge-tag" style="background:${escapeHTML(alb.color)};">ALBUM 0${alb.id}</span>
+                                <span class="badge-tag" style="background:${escapeHTML(alb.color)};">ALBUM ${albumNumLabel}</span>
                                 <h3>${escapeHTML(alb.nama)}</h3>
                                 <p style="font-size:0.9rem; font-weight:600; margin-top:0.4rem;">
                                     ${escapeHTML(alb.deskripsi)}
@@ -2736,24 +2997,66 @@
                     </article>
                 `;
             }).join('');
+
+            renderFooter();
         }
+
+        function openAddAlbumModal() {
+            if (!isAdmin()) return openAuthModal();
+            const nextNum = String(state.albums.length + 1).padStart(2, '0');
+            document.getElementById('newAlbumName').value = `${nextNum}. `;
+            document.getElementById('newAlbumDesc').value = '';
+            openModal('addAlbumModal');
+        }
+
+        document.getElementById('addAlbumForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!isAdmin() || !ensureCloudServicesReady()) return;
+
+            const nama = document.getElementById('newAlbumName').value.trim();
+            const color = document.getElementById('newAlbumColor').value;
+            const deskripsi = document.getElementById('newAlbumDesc').value.trim();
+            if (!nama) return;
+
+            const maxId = state.albums.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0);
+            const newId = maxId + 1;
+
+            await set(ref(db, `kitalog/albums/${newId}`), {
+                id: newId,
+                nama: nama,
+                deskripsi: deskripsi,
+                color: color
+            });
+
+            this.reset();
+            closeModal('addAlbumModal');
+            showToast(`Album "${nama}" berhasil ditambahkan!`, 'success');
+        });
 
         function openEditAlbumsModal() {
             if (!isAdmin()) return openAuthModal();
             const albums = state.albums;
             const container = document.getElementById('editAlbumsFieldsContainer');
 
-            container.innerHTML = albums.map(alb => {
+            container.innerHTML = albums.map((alb, idx) => {
+                const numLabel = String(idx + 1).padStart(2, '0');
                 const optionsHTML = ALBUM_COLOR_OPTIONS.map(opt =>
                     `<option value="${opt.value}" ${alb.color === opt.value ? 'selected' : ''}>${opt.label}</option>`
                 ).join('');
 
+                const deleteBtn = albums.length > 1
+                    ? `<button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.55rem; font-size:0.76rem;" onclick="deleteAlbumById(${alb.id}, '${escapeHTML(alb.nama)}')">🗑️ Hapus Album</button>`
+                    : '';
+
                 return `
-                    <div class="edit-subcard" style="border-left: 12px solid ${escapeHTML(alb.color)};">
-                        <span class="badge-tag" style="background:${escapeHTML(alb.color)};">ALBUM 0${alb.id}</span>
-                        <div class="edit-split-grid" style="margin-top:0.25rem; gap:0.85rem;">
+                    <div class="edit-subcard album-edit-item" data-album-id="${alb.id}" style="border-left: 10px solid ${escapeHTML(alb.color)};">
+                        <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.55rem;">
+                            <span class="badge-tag" style="background:${escapeHTML(alb.color)}; margin-bottom:0;">ALBUM ${numLabel}</span>
+                            ${deleteBtn}
+                        </div>
+                        <div class="edit-split-grid" style="margin-top:0.25rem; gap:0.8rem;">
                             <div class="form-group" style="margin-bottom:0;">
-                                <label>Nama Album 0${alb.id}</label>
+                                <label>Nama Album ${numLabel}</label>
                                 <input type="text" id="albName_${alb.id}" class="form-control" value="${escapeHTML(alb.nama)}" required>
                             </div>
                             <div class="form-group" style="margin-bottom:0;">
@@ -2762,7 +3065,7 @@
                             </div>
                         </div>
                         <div class="form-group" style="margin-top:0.75rem; margin-bottom:0;">
-                            <label>Deskripsi Album 0${alb.id}</label>
+                            <label>Deskripsi Album ${numLabel}</label>
                             <textarea id="albDesc_${alb.id}" class="form-control" rows="2" required>${escapeHTML(alb.deskripsi)}</textarea>
                         </div>
                     </div>
@@ -2772,23 +3075,49 @@
             openModal('editAlbumsModal');
         }
 
+        async function deleteAlbumById(albumId, albumName) {
+            if (!isAdmin() || !ensureCloudServicesReady()) return;
+            if (state.albums.length <= 1) {
+                showToast('Minimal harus tersisa 1 album.', 'error');
+                return;
+            }
+            const photoCount = state.photos.filter(p => Number(p.album_id) === Number(albumId)).length;
+            const warnMsg = photoCount > 0
+                ? `Hapus album "${albumName}"? (${photoCount} foto di dalamnya tetap aman di database jika dipindahkan, atau tidak tampil sampai dipindah).`
+                : `Hapus album "${albumName}" secara permanen?`;
+
+            if (!confirm(warnMsg)) return;
+
+            await remove(ref(db, `kitalog/albums/${albumId}`));
+            if (currentModalAlbumId === Number(albumId)) {
+                closeModal('albumDetailModal');
+            }
+            openEditAlbumsModal();
+            showToast(`Album "${albumName}" dihapus.`, 'success');
+        }
+
         document.getElementById('editAlbumsForm').addEventListener('submit', async function(e) {
             e.preventDefault();
             if (!isAdmin() || !ensureCloudServicesReady()) return;
 
             const albumsObj = {};
-            for (let id = 1; id <= 5; id++) {
-                albumsObj[id] = {
-                    id: id,
-                    nama: document.getElementById(`albName_${id}`).value.trim(),
-                    deskripsi: document.getElementById(`albDesc_${id}`).value.trim(),
-                    color: document.getElementById(`albColor_${id}`).value
-                };
-            }
+            state.albums.forEach(alb => {
+                const nameEl = document.getElementById(`albName_${alb.id}`);
+                const descEl = document.getElementById(`albDesc_${alb.id}`);
+                const colorEl = document.getElementById(`albColor_${alb.id}`);
+                if (nameEl && descEl && colorEl) {
+                    albumsObj[alb.id] = {
+                        id: Number(alb.id),
+                        nama: nameEl.value.trim(),
+                        deskripsi: descEl.value.trim(),
+                        color: colorEl.value
+                    };
+                }
+            });
 
             await set(ref(db, 'kitalog/albums'), albumsObj);
             closeModal('editAlbumsModal');
-            showToast('Nama & deskripsi ke-5 album tersinkron!', 'success');
+            showToast('Perubahan semua album berhasil disimpan!', 'success');
         });
 
         function openAlbumModal(albumId) {
@@ -2806,19 +3135,23 @@
 
         function renderAlbumModalContent(albumId, showAll) {
             const albums = state.albums;
-            const alb = albums.find(a => Number(a.id) === Number(albumId)) || albums[0];
-            const albumPhotos = state.photos.filter(p => Number(p.album_id) === Number(albumId));
+            const albIndex = albums.findIndex(a => Number(a.id) === Number(albumId));
+            const alb = albIndex >= 0 ? albums[albIndex] : albums[0];
+            if (!alb) return;
+
+            const numLabel = String((albIndex >= 0 ? albIndex : 0) + 1).padStart(2, '0');
+            const albumPhotos = state.photos.filter(p => Number(p.album_id) === Number(alb.id));
             const adminLogged = isAdmin();
 
             document.getElementById('albumModalHeader').innerHTML = `
-                <div style="flex:1; min-width:240px;">
+                <div style="flex:1; min-width:220px;">
                     <span class="badge-tag" style="background:${escapeHTML(alb.color)}; margin-bottom:0.4rem;">
-                        ALBUM 0${alb.id} // ${albumPhotos.length} FOTO
+                        ALBUM ${numLabel} // ${albumPhotos.length} FOTO
                     </span>
                     <h2>${escapeHTML(alb.nama)}</h2>
                     <p style="font-size:0.92rem; font-weight:600; margin-top:0.25rem;">${escapeHTML(alb.deskripsi)}</p>
                 </div>
-                <div style="display:flex; flex-wrap:wrap; gap:0.55rem; align-items:center;">
+                <div style="display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center;">
                     ${adminLogged ? `<button type="button" class="btn-nb btn-purple" onclick="openEditAlbumsModal()">✏️ Edit Album</button>` : ''}
                     ${adminLogged ? `<button type="button" class="btn-nb btn-mint" onclick="openUploadModal(${alb.id})">+ Tambah Foto</button>` : ''}
                     <button type="button" class="btn-nb btn-coral" onclick="closeModal('albumDetailModal')">Tutup</button>
@@ -2829,7 +3162,7 @@
 
             if (albumPhotos.length === 0) {
                 bodyEl.innerHTML = `
-                    <div style="text-align:center; padding:2.5rem 1rem; background:var(--white); border:var(--border);">
+                    <div style="text-align:center; padding:2.25rem 1rem; background:var(--white); border:var(--border);">
                         <h3>BELUM ADA FOTO DI ALBUM INI</h3>
                         <p style="font-weight:600; margin:0.6rem 0 1.25rem;">
                             Admin dapat mengunggah satu atau banyak foto sekaligus ke Cloudinary untuk album ini.
@@ -2875,7 +3208,7 @@
                 if (!showAll) {
                     footerActionHTML = `
                         <div style="margin-top:1.5rem; text-align:center;">
-                            <button type="button" class="btn-nb btn-yellow" style="width:100%; justify-content:center; padding:0.85rem; font-size:0.95rem;" onclick="toggleShowAllAlbumPhotos()">
+                            <button type="button" class="btn-nb btn-yellow" style="width:100%; justify-content:center; padding:0.85rem; font-size:0.92rem;" onclick="toggleShowAllAlbumPhotos()">
                                 👇 Lihat Banyak Foto Lainnya (+${remainingCount} Foto di Album Ini)
                             </button>
                         </div>
@@ -2897,7 +3230,7 @@
         function openUploadModal(preselectAlbumId = null) {
             if (!isAdmin()) return openAuthModal();
             const albums = state.albums;
-            const targetId = Number(preselectAlbumId || currentModalAlbumId || 1);
+            const targetId = Number(preselectAlbumId || currentModalAlbumId || albums[0]?.id || 1);
             const select = document.getElementById('uploadAlbumId');
             select.innerHTML = albums.map(alb =>
                 `<option value="${alb.id}" ${targetId === Number(alb.id) ? 'selected' : ''}>${escapeHTML(alb.nama)}</option>`
@@ -2947,7 +3280,7 @@
                 closeModal('uploadModal');
                 switchPage('albums');
                 openAlbumModal(albumId);
-                showToast(`${files.length} foto HD berhasil diunggah ke Cloudinary & tersinkron!`, 'success');
+                showToast(`${files.length} foto HD berhasil diunggah!`, 'success');
             } catch (err) {
                 showToast(err.message || 'Gagal mengunggah foto ke Cloudinary.', 'error');
             } finally {
@@ -2977,7 +3310,7 @@
                 await remove(ref(db, `kitalog/photos/${id}`));
 
                 if (deletedFromCloud) {
-                    showToast('Foto berhasil dihapus dari album & file Cloudinary!', 'success');
+                    showToast('Foto berhasil dihapus dari album & Cloudinary!', 'success');
                 } else {
                     showToast('Foto dihapus dari album.', 'success');
                 }
@@ -3083,7 +3416,7 @@
                             <span>${escapeHTML(item.text)}</span>
                         </label>
                         ${adminLogged ? `
-                            <button type="button" class="btn-nb btn-coral" style="padding:0.15rem 0.45rem; font-size:0.75rem;" title="Hapus item" onclick="deleteGoalChecklistItem('${escapeHTML(goal.id)}', ${idx})">×</button>
+                            <button type="button" class="btn-nb btn-coral" style="padding:0.15rem 0.45rem; font-size:0.75rem; flex-shrink:0;" title="Hapus item" onclick="deleteGoalChecklistItem('${escapeHTML(goal.id)}', ${idx})">×</button>
                         ` : ''}
                     </div>
                 `).join('');
@@ -3091,12 +3424,12 @@
                 const addInputHTML = adminLogged ? `
                     <form class="add-check-row" onsubmit="addGoalChecklistItem(event, '${escapeHTML(goal.id)}')">
                         <input type="text" id="newCheckInput_${escapeHTML(goal.id)}" placeholder="+ Tambah item ceklis baru..." required>
-                        <button type="submit" class="btn-nb btn-mint" style="padding:0.45rem 0.75rem;">+</button>
+                        <button type="submit" class="btn-nb btn-mint" style="padding:0.45rem 0.75rem; flex-shrink:0;">+</button>
                     </form>
                 ` : '';
 
                 const deleteGoalBtn = adminLogged ? `
-                    <button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.55rem; font-size:0.75rem;" onclick="deleteGoal('${escapeHTML(goal.id)}')">Hapus</button>
+                    <button type="button" class="btn-nb btn-coral" style="padding:0.2rem 0.55rem; font-size:0.75rem; flex-shrink:0;" onclick="deleteGoal('${escapeHTML(goal.id)}')">Hapus</button>
                 ` : '';
 
                 return `
@@ -3162,7 +3495,7 @@
             });
 
             await update(ref(db, `kitalog/goals/${goalId}`), { checklists: updatedChecklists });
-            showToast('Item ceklis ditambahkan & tersinkron!', 'success');
+            showToast('Item ceklis ditambahkan!', 'success');
         }
 
         async function deleteGoalChecklistItem(goalId, itemIndex) {
@@ -3205,7 +3538,7 @@
 
             this.reset();
             closeModal('addGoalModal');
-            showToast('Tujuan baru tersinkron ke semua perangkat!', 'success');
+            showToast('Tujuan baru berhasil ditambahkan!', 'success');
         });
 
         async function deleteGoal(goalId) {
@@ -3223,7 +3556,7 @@
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.2-cloudinary-compact-admin',
+                version: '8.3-responsive-dynamic-albums',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
@@ -3318,7 +3651,7 @@
 
                     this.reset();
                     closeModal('backupModal');
-                    showToast(`Import selesai! ${importedPhotos} foto dipulihkan ke Firebase.`, 'success');
+                    showToast(`Import selesai! ${importedPhotos} foto dipulihkan.`, 'success');
                 } catch (err) {
                     showToast('File JSON rusak atau gagal diunggah.', 'error');
                 }
@@ -3346,7 +3679,7 @@
             alert.className = `alert-nb ${type === 'success' ? 'alert-success' : 'alert-error'}`;
             alert.innerHTML = `
                 <span>${escapeHTML(msg)}</span>
-                <button type="button" class="btn-nb" style="padding:0.15rem 0.5rem;" onclick="this.parentElement.remove()">X</button>
+                <button type="button" class="btn-nb" style="padding:0.15rem 0.5rem; flex-shrink:0;" onclick="this.parentElement.remove()">X</button>
             `;
             box.appendChild(alert);
             setTimeout(() => alert.remove(), 4200);
@@ -3379,7 +3712,9 @@
         window.openEditTimelineModal = openEditTimelineModal;
         window.addTimelineFieldRow = addTimelineFieldRow;
         window.removeTimelineFieldRow = removeTimelineFieldRow;
+        window.openAddAlbumModal = openAddAlbumModal;
         window.openEditAlbumsModal = openEditAlbumsModal;
+        window.deleteAlbumById = deleteAlbumById;
         window.openAlbumModal = openAlbumModal;
         window.toggleShowAllAlbumPhotos = toggleShowAllAlbumPhotos;
         window.openUploadModal = openUploadModal;
