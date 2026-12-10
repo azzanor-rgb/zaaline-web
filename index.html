@@ -56,7 +56,7 @@
         }
 
         /* =========================================================
-           ANIMASI NEO-BRUTALISM
+           ANIMASI NEO-BRUTALISM & INTERAKSI TAMBAHAN
            ========================================================= */
         @keyframes nbFloat {
             0%, 100% { transform: translateY(0px) rotate(-2deg); }
@@ -81,13 +81,29 @@
         }
 
         @keyframes popIn {
-            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            from { opacity: 0; transform: translateY(10px) scale(0.985); }
             to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         @keyframes slideLeft {
             from { transform: translateX(100%); }
             to { transform: translateX(0); }
+        }
+
+        @keyframes zlBurst {
+            0% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(0.6);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(1.28) rotate(var(--rot));
+            }
+        }
+
+        @keyframes zlBannerEntrance {
+            0% { opacity: 0; transform: translateY(-10px) scale(0.99); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .nb-reveal {
@@ -124,13 +140,22 @@
             z-index: 2;
         }
 
+        .zl-click-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 10000;
+            font-size: 14px;
+            font-weight: 800;
+            animation: zlBurst 0.65s ease-out forwards;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             .nb-reveal {
                 opacity: 1 !important;
                 transform: none !important;
                 transition: none !important;
             }
-            .pulse-beat, .hero-sticker, .music-disc, .eq-bars span {
+            .pulse-beat, .hero-sticker, .music-disc, .eq-bars span, .zl-click-particle {
                 animation: none !important;
             }
         }
@@ -171,7 +196,7 @@
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 100%;
-            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background 0.14s ease;
         }
 
         .brand-logo:hover {
@@ -216,7 +241,7 @@
             border: var(--border);
             box-shadow: var(--shadow-sm);
             white-space: nowrap;
-            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.14s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background 0.14s ease;
         }
 
         .nav-item:hover, .nav-item.active {
@@ -357,7 +382,7 @@
             box-shadow: var(--shadow-sm);
             color: var(--ink);
             background: var(--white);
-            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.12s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.12s ease;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -402,7 +427,7 @@
 
         .page-section.active {
             display: block;
-            animation: popIn 0.22s ease-out;
+            animation: popIn 0.25s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .nb-card {
@@ -425,7 +450,9 @@
             max-width: 100%;
         }
 
-        /* FLOATING MUSIC PLAYER DOCK (USER & ADMIN) */
+        /* =========================================================
+           FLOATING MUSIC PLAYER DOCK + FITUR HIDE / MINI TOGGLE
+           ========================================================= */
         .music-dock {
             position: fixed;
             bottom: 1.15rem;
@@ -438,8 +465,11 @@
             display: flex;
             align-items: center;
             gap: 0.65rem;
-            max-width: min(520px, calc(100vw - 2.3rem));
-            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.2s ease;
+            max-width: min(580px, calc(100vw - 2.3rem));
+            transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.2s ease,
+                        box-shadow 0.18s ease,
+                        background 0.2s ease;
         }
 
         .music-dock:hover {
@@ -449,6 +479,53 @@
 
         .music-dock.is-muted {
             background: var(--white);
+        }
+
+        .music-dock.zl-music-hidden {
+            opacity: 0;
+            transform: translateY(130%) scale(0.95);
+            pointer-events: none;
+        }
+
+        /* Tombol Mini saat Pemutar Musik di-Hide */
+        .zl-mini-player {
+            position: fixed;
+            bottom: 1.15rem;
+            left: 1.15rem;
+            z-index: 901;
+            background: var(--yellow);
+            color: var(--ink);
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 0.48rem 0.85rem;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 800;
+            font-size: 0.82rem;
+            display: none;
+            align-items: center;
+            gap: 0.45rem;
+            cursor: pointer;
+            transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease, background 0.15s ease;
+        }
+
+        .zl-mini-player:hover {
+            background: var(--mint);
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
+        }
+
+        .zl-mini-player:active {
+            transform: translate(2px, 2px);
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
+        .zl-mini-player.is-muted {
+            background: var(--white);
+        }
+
+        .zl-mini-player.show {
+            display: inline-flex;
+            animation: popIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .music-disc-box {
@@ -562,6 +639,12 @@
             box-shadow: var(--shadow-sm);
             padding: 0.75rem 0.85rem;
             margin-bottom: 0.65rem;
+            transition: transform 0.14s ease, box-shadow 0.14s ease;
+        }
+
+        .music-track-item:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
         }
 
         .music-track-item.active-track {
@@ -610,6 +693,7 @@
             align-items: flex-start;
             gap: 1.15rem;
             min-width: 0;
+            animation: zlBannerEntrance 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .hero-banner h1 {
@@ -680,11 +764,11 @@
             text-align: center;
             min-width: 62px;
             flex: 1 1 auto;
-            transition: transform 0.14s ease, background 0.14s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.14s ease;
         }
 
         .counter-pill:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px) scale(1.03);
             background: #FFF9DB;
         }
 
@@ -754,11 +838,11 @@
             font-size: 2rem;
             font-weight: 700;
             background: var(--bg-main);
-            transition: transform 0.2s ease;
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .profile-card:hover .profile-avatar {
-            transform: rotate(-2deg) scale(1.03);
+            transform: rotate(-3deg) scale(1.04);
         }
 
         .stat-list {
@@ -771,6 +855,11 @@
             border-bottom: 2px dashed #ccc;
             font-weight: 600;
             word-wrap: break-word;
+            transition: padding-left 0.15s ease;
+        }
+
+        .stat-list li:hover {
+            padding-left: 6px;
         }
 
         .timeline-header-row {
@@ -816,6 +905,7 @@
             align-items: center;
             gap: 1rem;
             min-width: 0;
+            animation: zlBannerEntrance 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .album-cards-grid {
@@ -832,7 +922,7 @@
             flex-direction: column;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+            transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.18s ease;
             min-width: 0;
         }
 
@@ -911,6 +1001,8 @@
             flex-direction: column;
             overflow: hidden;
             min-width: 0;
+            animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+            animation-delay: var(--photo-delay, 0ms);
             transition: transform 0.16s ease, box-shadow 0.16s ease;
         }
 
@@ -1028,7 +1120,7 @@
         }
 
         .checklist-item:hover {
-            transform: translateX(2px);
+            transform: translateX(3px);
         }
 
         .checklist-item.done {
@@ -1114,7 +1206,7 @@
             overflow-x: hidden;
             padding: 1.5rem;
             position: relative;
-            animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+            animation: popIn 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
 
         .modal-box.modal-wide {
@@ -1269,7 +1361,7 @@
             color: var(--ink);
             text-decoration: none;
             word-break: break-all;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
         }
 
         .footer-chip-link:hover {
@@ -1345,6 +1437,10 @@
                 max-width: none;
                 padding: 0.5rem 0.65rem;
                 box-shadow: 4px 4px 0px var(--ink);
+            }
+            .zl-mini-player {
+                left: 0.75rem;
+                bottom: 0.75rem;
             }
             .music-vol-slider {
                 display: none;
@@ -1553,8 +1649,17 @@
             <button type="button" id="musicAdminQuickBtn" class="btn-nb btn-purple" style="display:none;" onclick="openMusicModal()" title="Kelola & Ganti Musik (Admin)">
                 🎵 Musik
             </button>
+            <button type="button" id="zlHideMusicBtn" class="btn-nb btn-yellow" onclick="toggleMusicDockVisibility(true)" title="Sembunyikan Pemutar Musik">
+                ▼ Hide
+            </button>
         </div>
     </aside>
+
+    <!-- TOMBOL MINI SAAT PEMUTAR MUSIK DI-HIDE -->
+    <button type="button" id="zlMiniPlayerBtn" class="zl-mini-player" onclick="toggleMusicDockVisibility(false)" title="Tampilkan Pemutar Musik">
+        <span id="zlMiniDisc" class="music-disc" style="font-size:1.1rem;">💿</span>
+        <span>Musik</span>
+    </button>
 
     <div id="toastBox"></div>
 
@@ -2753,11 +2858,32 @@
         }
 
         /* =========================================================
-           4B. KONTROL PEMUTAR MUSIK & KELOLA MUSIK ADMIN
+           4B. KONTROL PEMUTAR MUSIK, FITUR HIDE & KELOLA MUSIK ADMIN
            ========================================================= */
         let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
+        let musicDockHidden = localStorage.getItem('zaaline_music_hidden') === '1';
         let currentLoadedAudioUrl = '';
         let gestureUnlockBound = false;
+
+        function toggleMusicDockVisibility(hide) {
+            musicDockHidden = Boolean(hide);
+            localStorage.setItem('zaaline_music_hidden', musicDockHidden ? '1' : '0');
+            applyMusicDockVisibilityState();
+        }
+
+        function applyMusicDockVisibilityState() {
+            const dock = document.getElementById('musicPlayerDock');
+            const miniBtn = document.getElementById('zlMiniPlayerBtn');
+            if (!dock || !miniBtn) return;
+
+            if (musicDockHidden) {
+                dock.classList.add('zl-music-hidden');
+                miniBtn.classList.add('show');
+            } else {
+                dock.classList.remove('zl-music-hidden');
+                miniBtn.classList.remove('show');
+            }
+        }
 
         function getSavedVolume() {
             const raw = parseFloat(localStorage.getItem('kitalog_music_volume'));
@@ -2788,6 +2914,8 @@
 
         function updateMusicDockUI(isActuallyPlaying, awaitingTap = false) {
             const dock = document.getElementById('musicPlayerDock');
+            const miniBtn = document.getElementById('zlMiniPlayerBtn');
+            const miniDisc = document.getElementById('zlMiniDisc');
             const disc = document.getElementById('musicDiscIcon');
             const eq = document.getElementById('musicEqBars');
             const titleEl = document.getElementById('musicTrackTitle');
@@ -2801,26 +2929,32 @@
 
             if (musicUserMuted) {
                 dock.classList.add('is-muted');
+                if (miniBtn) miniBtn.classList.add('is-muted');
                 disc.classList.remove('playing');
+                if (miniDisc) miniDisc.classList.remove('playing');
                 eq.classList.remove('playing');
                 toggleBtn.className = 'btn-nb btn-mint';
                 toggleBtn.innerHTML = '🔊 Nyalakan Musik';
                 subEl.textContent = `${track.artist} • Dimatikan`;
             } else {
                 dock.classList.remove('is-muted');
+                if (miniBtn) miniBtn.classList.remove('is-muted');
                 toggleBtn.className = 'btn-nb btn-coral';
                 toggleBtn.innerHTML = '🔇 Matikan Musik';
 
                 if (isActuallyPlaying) {
                     disc.classList.add('playing');
+                    if (miniDisc) miniDisc.classList.add('playing');
                     eq.classList.add('playing');
                     subEl.textContent = `${track.artist} • Sedang Diputar`;
                 } else if (awaitingTap) {
                     disc.classList.remove('playing');
+                    if (miniDisc) miniDisc.classList.remove('playing');
                     eq.classList.remove('playing');
                     subEl.textContent = 'Ketuk layar / klik untuk mulai suara';
                 } else {
                     disc.classList.remove('playing');
+                    if (miniDisc) miniDisc.classList.remove('playing');
                     eq.classList.remove('playing');
                     subEl.textContent = `${track.artist} • Siap Diputar`;
                 }
@@ -2829,6 +2963,7 @@
             const totalSwitchable = state.musicTracks.length + 1;
             nextBtn.style.display = state.musicTracks.length > 0 && totalSwitchable > 1 ? 'inline-flex' : 'none';
             adminBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+            applyMusicDockVisibilityState();
         }
 
         function bindFirstGestureUnlock() {
@@ -4139,14 +4274,14 @@
             const remainingCount = albumPhotos.length - ALBUM_PREVIEW_LIMIT;
 
             let gridHTML = '<div class="photo-grid">';
-            displayedPhotos.forEach(photo => {
+            displayedPhotos.forEach((photo, pIdx) => {
                 const imgSrc = photo.image_url || photo.image_data;
                 const formattedDate = new Date(photo.tanggal_momen).toLocaleDateString('id-ID', {
                     day: '2-digit', month: 'short', year: 'numeric'
                 });
 
                 gridHTML += `
-                    <article class="photo-card">
+                    <article class="photo-card" style="--photo-delay: ${(pIdx % 8) * 45}ms;">
                         <img src="${imgSrc}" alt="${escapeHTML(photo.judul)}" loading="lazy" onclick="openLightboxById('${escapeHTML(photo.id)}')">
                         <div class="photo-body">
                             <div>
@@ -4520,7 +4655,7 @@
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.5-animated-music-edition',
+                version: '8.6-hide-music-animated',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
@@ -4645,8 +4780,34 @@
         });
 
         /* =========================================================
-           10. UTILITIES & STARTUP
+           10. EFEK PARTIKEL KLIK, UTILITIES & STARTUP
            ========================================================= */
+        function initClickSparkleEffect() {
+            const symbols = ['✨', '💛', '💜', '⚡'];
+            document.addEventListener('click', (e) => {
+                const btn = e.target.closest('button, .album-folder-card');
+                if (!btn) return;
+                if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+                for (let i = 0; i < 4; i++) {
+                    const p = document.createElement('span');
+                    p.className = 'zl-click-particle';
+                    p.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                    p.style.left = `${e.clientX}px`;
+                    p.style.top = `${e.clientY}px`;
+
+                    const angle = (Math.PI * 2 * i) / 4 + Math.random() * 0.5;
+                    const dist = 28 + Math.random() * 24;
+                    p.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+                    p.style.setProperty('--ty', `${Math.sin(angle) * dist - 14}px`);
+                    p.style.setProperty('--rot', `${(Math.random() - 0.5) * 90}deg`);
+
+                    document.body.appendChild(p);
+                    setTimeout(() => p.remove(), 650);
+                }
+            });
+        }
+
         function openModal(id) {
             closeAdminDropdown();
             const el = document.getElementById(id);
@@ -4746,8 +4907,11 @@
         window.toggleMusicSourceInput = toggleMusicSourceInput;
         window.setActiveMusicTrack = setActiveMusicTrack;
         window.deleteMusicTrack = deleteMusicTrack;
+        window.toggleMusicDockVisibility = toggleMusicDockVisibility;
 
         initScrollRevealObserver();
+        initClickSparkleEffect();
+        applyMusicDockVisibilityState();
         refreshAllViews();
         startFirebaseRealtimeListeners();
         syncMusicPlayback(false);
