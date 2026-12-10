@@ -45,6 +45,7 @@
             min-height: 100vh;
             display: flex;
             flex-direction: column;
+            padding-bottom: 4.5rem;
         }
 
         h1, h2, h3, .brand-logo {
@@ -52,6 +53,86 @@
             text-transform: uppercase;
             letter-spacing: -0.02em;
             word-wrap: break-word;
+        }
+
+        /* =========================================================
+           ANIMASI NEO-BRUTALISM
+           ========================================================= */
+        @keyframes nbFloat {
+            0%, 100% { transform: translateY(0px) rotate(-2deg); }
+            50% { transform: translateY(-6px) rotate(2deg); }
+        }
+
+        @keyframes nbHeartbeat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.16); }
+            50% { transform: scale(1.03); }
+            75% { transform: scale(1.14); }
+        }
+
+        @keyframes nbSpinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @keyframes nbEqBar {
+            0%, 100% { height: 4px; }
+            50% { height: 15px; }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(8px) scale(0.99); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes slideLeft {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .nb-reveal {
+            opacity: 0;
+            transform: translateY(18px) scale(0.985);
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.16s ease;
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .nb-reveal.nb-revealed {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        .pulse-beat {
+            display: inline-block;
+            animation: nbHeartbeat 2.2s ease-in-out infinite;
+        }
+
+        .hero-sticker {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: var(--white);
+            border: 2px solid var(--ink);
+            box-shadow: 3px 3px 0px var(--ink);
+            padding: 0.2rem 0.55rem;
+            font-size: 0.88rem;
+            font-weight: 800;
+            pointer-events: none;
+            animation: nbFloat 3.4s ease-in-out infinite;
+            z-index: 2;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .nb-reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .pulse-beat, .hero-sticker, .music-disc, .eq-bars span {
+                animation: none !important;
+            }
         }
 
         /* HEADER DESKTOP & MOBILE SIDE DRAWER */
@@ -90,6 +171,13 @@
             overflow: hidden;
             text-overflow: ellipsis;
             max-width: 100%;
+            transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+        }
+
+        .brand-logo:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
+            background: #FFF9DB;
         }
 
         .btn-edit-brand {
@@ -102,10 +190,12 @@
             font-size: 0.82rem;
             color: var(--ink);
             flex-shrink: 0;
+            transition: transform 0.12s ease, background 0.12s ease;
         }
 
         .btn-edit-brand:hover {
             background: var(--mint);
+            transform: translate(-1px, -1px);
         }
 
         .nav-links {
@@ -126,7 +216,7 @@
             border: var(--border);
             box-shadow: var(--shadow-sm);
             white-space: nowrap;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
+            transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.14s ease, background 0.14s ease;
         }
 
         .nav-item:hover, .nav-item.active {
@@ -164,7 +254,7 @@
 
         .admin-dropdown-menu.open {
             display: flex;
-            animation: popIn 0.14s ease-out;
+            animation: popIn 0.15s ease-out;
         }
 
         .admin-dropdown-header {
@@ -233,11 +323,6 @@
             animation: slideLeft 0.2s ease-out;
         }
 
-        @keyframes slideLeft {
-            from { transform: translateX(100%); }
-            to { transform: translateX(0); }
-        }
-
         .drawer-section-title {
             font-size: 0.76rem;
             font-weight: 800;
@@ -272,7 +357,7 @@
             box-shadow: var(--shadow-sm);
             color: var(--ink);
             background: var(--white);
-            transition: all 0.1s ease;
+            transition: transform 0.12s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.12s ease, filter 0.12s ease;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -280,7 +365,12 @@
             max-width: 100%;
         }
 
-        .btn-nb:active {
+        .btn-nb:hover:not(:disabled) {
+            transform: translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--ink);
+        }
+
+        .btn-nb:active:not(:disabled) {
             transform: translate(3px, 3px);
             box-shadow: 1px 1px 0px var(--ink);
         }
@@ -312,12 +402,7 @@
 
         .page-section.active {
             display: block;
-            animation: popIn 0.18s ease-out;
-        }
-
-        @keyframes popIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
+            animation: popIn 0.22s ease-out;
         }
 
         .nb-card {
@@ -338,6 +423,150 @@
             background: var(--yellow);
             margin-bottom: 0.7rem;
             max-width: 100%;
+        }
+
+        /* FLOATING MUSIC PLAYER DOCK (USER & ADMIN) */
+        .music-dock {
+            position: fixed;
+            bottom: 1.15rem;
+            left: 1.15rem;
+            z-index: 900;
+            background: var(--yellow);
+            border: var(--border);
+            box-shadow: var(--shadow);
+            padding: 0.55rem 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            max-width: min(520px, calc(100vw - 2.3rem));
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, background 0.2s ease;
+        }
+
+        .music-dock:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: 8px 8px 0px var(--ink);
+        }
+
+        .music-dock.is-muted {
+            background: var(--white);
+        }
+
+        .music-disc-box {
+            width: 38px;
+            height: 38px;
+            border: 2px solid var(--ink);
+            background: var(--white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .music-disc {
+            font-size: 1.35rem;
+            line-height: 1;
+            display: inline-block;
+            animation: nbSpinSlow 5.5s linear infinite;
+            animation-play-state: paused;
+        }
+
+        .music-disc.playing {
+            animation-play-state: running;
+        }
+
+        .music-meta {
+            min-width: 0;
+            flex: 1;
+        }
+
+        .music-title-row {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            min-width: 0;
+        }
+
+        .music-track-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            text-transform: uppercase;
+        }
+
+        .music-track-sub {
+            font-size: 0.71rem;
+            font-weight: 800;
+            color: #333;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .eq-bars {
+            display: inline-flex;
+            align-items: flex-end;
+            gap: 2px;
+            height: 15px;
+            flex-shrink: 0;
+        }
+
+        .eq-bars span {
+            width: 3px;
+            height: 4px;
+            background: var(--ink);
+            display: block;
+            animation: nbEqBar 0.75s ease-in-out infinite;
+            animation-play-state: paused;
+        }
+
+        .eq-bars.playing span {
+            animation-play-state: running;
+        }
+
+        .eq-bars span:nth-child(2) { animation-delay: 0.18s; }
+        .eq-bars span:nth-child(3) { animation-delay: 0.36s; }
+        .eq-bars span:nth-child(4) { animation-delay: 0.12s; }
+
+        .music-dock-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            flex-shrink: 0;
+        }
+
+        .music-dock-actions .btn-nb {
+            padding: 0.36rem 0.62rem;
+            font-size: 0.76rem;
+            white-space: nowrap;
+        }
+
+        .music-vol-slider {
+            width: 58px;
+            accent-color: var(--ink);
+            cursor: pointer;
+        }
+
+        /* TRACK LIST IN ADMIN MUSIC MODAL */
+        .music-track-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.65rem;
+            background: var(--white);
+            border: var(--border);
+            box-shadow: var(--shadow-sm);
+            padding: 0.75rem 0.85rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .music-track-item.active-track {
+            background: #E8F8F5;
+            border-left: 10px solid var(--mint);
         }
 
         /* TOAST ALERT */
@@ -362,12 +591,14 @@
             justify-content: space-between;
             align-items: center;
             gap: 0.75rem;
+            animation: popIn 0.18s ease-out;
         }
         .alert-success { background: var(--mint); }
         .alert-error { background: var(--coral); }
 
         /* PAGE 1: COUPLE PROFILES & ANNIVERSARY COUNTER */
         .hero-banner {
+            position: relative;
             background: var(--purple);
             border: var(--border);
             box-shadow: var(--shadow);
@@ -419,6 +650,12 @@
             box-shadow: var(--shadow-sm);
             padding: 1.15rem;
             min-width: 0;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
+        }
+
+        .anniv-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px var(--ink);
         }
 
         .anniv-box-label {
@@ -443,6 +680,12 @@
             text-align: center;
             min-width: 62px;
             flex: 1 1 auto;
+            transition: transform 0.14s ease, background 0.14s ease;
+        }
+
+        .counter-pill:hover {
+            transform: translateY(-2px);
+            background: #FFF9DB;
         }
 
         .counter-pill strong {
@@ -471,6 +714,12 @@
             box-shadow: var(--shadow);
             padding: 1.65rem;
             min-width: 0;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+        }
+
+        .profile-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--ink);
         }
 
         .profile-card.him { border-top: 14px solid var(--mint); }
@@ -505,6 +754,11 @@
             font-size: 2rem;
             font-weight: 700;
             background: var(--bg-main);
+            transition: transform 0.2s ease;
+        }
+
+        .profile-card:hover .profile-avatar {
+            transform: rotate(-2deg) scale(1.03);
         }
 
         .stat-list {
@@ -540,10 +794,18 @@
             padding: 1.15rem;
             box-shadow: var(--shadow-sm);
             min-width: 0;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease, background 0.16s ease;
+        }
+
+        .timeline-box:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px var(--ink);
+            background: #FFF9DB;
         }
 
         /* PAGE 2: ALBUM CARDS & POP-UP GALLERY */
         .album-header-box {
+            position: relative;
             border: var(--border);
             box-shadow: var(--shadow);
             padding: 1.5rem;
@@ -570,7 +832,7 @@
             flex-direction: column;
             overflow: hidden;
             cursor: pointer;
-            transition: transform 0.14s ease, box-shadow 0.14s ease;
+            transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.16s ease;
             min-width: 0;
         }
 
@@ -593,6 +855,11 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .album-folder-card:hover .album-cover-wrap img {
+            transform: scale(1.06);
         }
 
         .album-empty-cover {
@@ -644,6 +911,12 @@
             flex-direction: column;
             overflow: hidden;
             min-width: 0;
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .photo-card:hover {
+            transform: translate(-3px, -3px);
+            box-shadow: 7px 7px 0px var(--ink);
         }
 
         .photo-card img {
@@ -653,6 +926,11 @@
             border-bottom: var(--border);
             cursor: pointer;
             background: #111;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover img {
+            transform: scale(1.04);
         }
 
         .photo-body {
@@ -686,6 +964,12 @@
             flex-direction: column;
             justify-content: space-between;
             min-width: 0;
+            transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+        }
+
+        .goal-card:hover {
+            transform: translate(-4px, -4px);
+            box-shadow: 10px 10px 0px var(--ink);
         }
 
         .goal-top-row {
@@ -708,7 +992,7 @@
             height: 100%;
             background: var(--mint);
             border-right: 2px solid var(--ink);
-            transition: width 0.25s ease;
+            transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .goal-stats-row {
@@ -740,6 +1024,11 @@
             font-weight: 700;
             font-size: 0.86rem;
             min-width: 0;
+            transition: transform 0.12s ease, background 0.18s ease;
+        }
+
+        .checklist-item:hover {
+            transform: translateX(2px);
         }
 
         .checklist-item.done {
@@ -794,7 +1083,7 @@
             background: #FFF9DB;
         }
 
-        /* MODALS (PERBAIKAN RESPONSIF MOBILE) */
+        /* MODALS */
         .modal-backdrop {
             display: none;
             position: fixed;
@@ -825,6 +1114,7 @@
             overflow-x: hidden;
             padding: 1.5rem;
             position: relative;
+            animation: popIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);
         }
 
         .modal-box.modal-wide {
@@ -939,7 +1229,7 @@
             border-top: var(--border);
             background: var(--white);
             margin-top: 4rem;
-            padding: 2.25rem 4% 1.5rem;
+            padding: 2.25rem 4% 2.5rem;
         }
 
         .footer-inner {
@@ -1010,6 +1300,9 @@
         }
 
         @media (max-width: 680px) {
+            body {
+                padding-bottom: 5.5rem;
+            }
             .nb-header {
                 padding: 0.65rem 3.5%;
             }
@@ -1045,10 +1338,21 @@
             .edit-subcard {
                 padding: 0.85rem;
             }
+            .music-dock {
+                left: 0.75rem;
+                right: 0.75rem;
+                bottom: 0.75rem;
+                max-width: none;
+                padding: 0.5rem 0.65rem;
+                box-shadow: 4px 4px 0px var(--ink);
+            }
+            .music-vol-slider {
+                display: none;
+            }
             #toastBox {
                 left: 0.85rem;
                 right: 0.85rem;
-                bottom: 0.85rem;
+                bottom: 5.35rem;
                 max-width: none;
             }
         }
@@ -1066,6 +1370,14 @@
                 width: 88px;
                 height: 88px;
                 font-size: 1.7rem;
+            }
+            .music-disc-box {
+                width: 32px;
+                height: 32px;
+            }
+            .music-dock-actions .btn-nb {
+                padding: 0.32rem 0.5rem;
+                font-size: 0.72rem;
             }
         }
     </style>
@@ -1130,6 +1442,7 @@
 
         <section id="page-about" class="page-section active">
             <div class="hero-banner">
+                <span class="hero-sticker" aria-hidden="true">✨ OUR SPACE</span>
                 <div style="max-width: 720px; min-width: 0;">
                     <span class="badge-tag" style="background: var(--yellow);">HALAMAN 01 // TENTANG KEDUA PASANGAN</span>
                     <h1 id="heroTitleDisplay">DUA KEPALA, SATU TUJUAN, BANYAK CERITA.</h1>
@@ -1140,10 +1453,10 @@
                 <div id="aboutAdminAction"></div>
             </div>
 
-            <div class="anniversary-board">
+            <div class="anniversary-board nb-reveal">
                 <div class="anniv-header">
                     <div style="min-width:0;">
-                        <span class="badge-tag" style="background: var(--white); margin-bottom:0.35rem;">📅 ANNIVERSARY TRACKER</span>
+                        <span class="badge-tag" style="background: var(--white); margin-bottom:0.35rem;"><span class="pulse-beat">❤️</span> ANNIVERSARY TRACKER</span>
                         <h2 id="annivHeadingTitle">Tanggal Jadian: Memuat...</h2>
                     </div>
                     <div id="annivAdminBtnBox"></div>
@@ -1169,7 +1482,7 @@
 
             <div class="couple-grid" id="coupleCardsContainer"></div>
 
-            <div class="nb-card">
+            <div class="nb-card nb-reveal">
                 <div class="timeline-header-row">
                     <div>
                         <span class="badge-tag">JEJAK WAKTU KITA</span>
@@ -1183,6 +1496,7 @@
 
         <section id="page-albums" class="page-section">
             <div class="album-header-box" style="background: var(--mint);">
+                <span class="hero-sticker" aria-hidden="true">📸 MEMORIES</span>
                 <div style="min-width:0;">
                     <span class="badge-tag" style="background: var(--white);" id="albumCountBadge">HALAMAN 02 // KOLEKSI ALBUM</span>
                     <h1 id="albumMainHeading">ALBUM MEMORI KITA</h1>
@@ -1196,6 +1510,7 @@
 
         <section id="page-goals" class="page-section">
             <div class="hero-banner" style="background: var(--coral);">
+                <span class="hero-sticker" aria-hidden="true">🎯 DREAM LIST</span>
                 <div style="max-width: 720px; min-width: 0;">
                     <span class="badge-tag" style="background: var(--white);">HALAMAN 03 // TUJUAN PASANGAN</span>
                     <h1>PETA MASA DEPAN & TARGET BERDUA</h1>
@@ -1211,7 +1526,98 @@
 
     </main>
 
+    <!-- AUDIO ELEMENT & FLOATING MUSIC PLAYER DOCK -->
+    <audio id="bgAudioPlayer" loop preload="auto" playsinline></audio>
+
+    <aside id="musicPlayerDock" class="music-dock" aria-label="Pemutar Musik Website">
+        <div class="music-disc-box">
+            <span id="musicDiscIcon" class="music-disc">💿</span>
+        </div>
+        <div class="music-meta">
+            <div class="music-title-row">
+                <div id="musicEqBars" class="eq-bars" aria-hidden="true">
+                    <span></span><span></span><span></span><span></span>
+                </div>
+                <div id="musicTrackTitle" class="music-track-title">Kotak Musik Romantis</div>
+            </div>
+            <div id="musicTrackSub" class="music-track-sub">Musik Latar • Otomatis Aktif</div>
+        </div>
+        <div class="music-dock-actions">
+            <button type="button" id="musicToggleBtn" class="btn-nb btn-coral" onclick="toggleUserMusic()" title="Matikan atau Nyalakan Musik">
+                🔇 Matikan Musik
+            </button>
+            <button type="button" id="musicNextBtn" class="btn-nb" style="display:none;" onclick="nextMusicTrack()" title="Ganti Lagu Berikutnya">
+                ⏭️
+            </button>
+            <input type="range" id="musicVolumeRange" class="music-vol-slider" min="0" max="1" step="0.05" value="0.45" oninput="setMusicVolume(this.value)" title="Atur Volume Musik">
+            <button type="button" id="musicAdminQuickBtn" class="btn-nb btn-purple" style="display:none;" onclick="openMusicModal()" title="Kelola & Ganti Musik (Admin)">
+                🎵 Musik
+            </button>
+        </div>
+    </aside>
+
     <div id="toastBox"></div>
+
+    <!-- MODAL KELOLA & GANTI MUSIK (ADMIN) -->
+    <div id="musicModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('musicModal')">
+        <div class="modal-box modal-wide">
+            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:1rem;">
+                <h2>🎵 KELOLA & GANTI MUSIK WEB</h2>
+                <button type="button" class="btn-nb btn-coral" onclick="closeModal('musicModal')">X</button>
+            </div>
+
+            <div class="edit-subcard" style="background: var(--yellow);">
+                <span class="badge-tag" style="background: var(--white);">➕ TAMBAH MUSIK BARU</span>
+                <form id="addMusicForm">
+                    <div class="edit-split-grid" style="margin-top:0.25rem; gap:0.8rem;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Judul Lagu</label>
+                            <input type="text" id="newMusicTitle" class="form-control" placeholder="Contoh: Sampai Jadi Debu" required>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Nama Penyanyi / Artis (Opsional)</label>
+                            <input type="text" id="newMusicArtist" class="form-control" placeholder="Contoh: Banda Neira">
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top:0.8rem;">
+                        <label>Pilih Cara Input Lagu</label>
+                        <select id="newMusicSourceType" class="form-control" onchange="toggleMusicSourceInput()">
+                            <option value="file">📁 Upload File Audio dari Perangkat (MP3, M4A, WAV, OGG → Cloudinary)</option>
+                            <option value="url">🔗 Tempel Link URL File Audio Langsung (.mp3 / .ogg / .m4a)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group" id="musicFileInputGroup">
+                        <label>Pilih File Musik (MP3 / M4A / OGG / WAV)</label>
+                        <input type="file" id="newMusicFile" class="form-control" accept="audio/*,.mp3,.m4a,.ogg,.wav">
+                        <small style="font-weight:700; color:#333;">☁️ File audio diunggah ke Cloudinary & disimpan permanen di Firebase.</small>
+                    </div>
+
+                    <div class="form-group" id="musicUrlInputGroup" style="display:none;">
+                        <label>Link URL Audio Langsung</label>
+                        <input type="url" id="newMusicUrl" class="form-control" placeholder="https://contoh.com/lagu-kita.mp3">
+                    </div>
+
+                    <label style="font-size:0.84rem; font-weight:800; margin-bottom:0.85rem; display:flex; align-items:center; gap:0.45rem; cursor:pointer;">
+                        <input type="checkbox" id="newMusicSetActive" checked> Langsung jadikan lagu utama yang diputar saat web dibuka
+                    </label>
+
+                    <button type="submit" id="addMusicSubmitBtn" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
+                        💾 Simpan & Tambahkan Musik
+                    </button>
+                </form>
+            </div>
+
+            <div class="edit-subcard" style="margin-bottom:0;">
+                <span class="badge-tag" style="background: var(--mint);">🎶 DAFTAR LAGU & PILIH LAGU AKTIF</span>
+                <p style="font-size:0.84rem; font-weight:600; margin-bottom:0.85rem;">
+                    Pilih lagu mana yang otomatis terdengar saat pengunjung membuka website:
+                </p>
+                <div id="musicTracksListContainer"></div>
+            </div>
+        </div>
+    </div>
 
     <!-- MODAL TAMBAH ALBUM BARU -->
     <div id="addAlbumModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('addAlbumModal')">
@@ -1660,7 +2066,7 @@
             <div class="backup-box" style="background: var(--yellow);">
                 <h3>1. Export Data Cloud ke JSON</h3>
                 <p style="font-size:0.86rem; font-weight:600; margin:0.4rem 0 0.85rem;">
-                    Unduh seluruh data profil, tujuan, dan URL foto dari Firebase ke file cadangan <code>.json</code>.
+                    Unduh seluruh data profil, tujuan, musik, dan URL foto dari Firebase ke file cadangan <code>.json</code>.
                 </p>
                 <button type="button" class="btn-nb" style="width:100%; justify-content:center;" onclick="exportBackupJSON()">
                     ⬇️ Download File Backup (.json)
@@ -1850,15 +2256,46 @@
             };
         }
 
-        async function deleteImageFromCloudinary(photo) {
-            if (!isCloudinaryConfigured || !photo) return false;
+        async function uploadAudioToCloudinary(file) {
+            if (!isCloudinaryConfigured) {
+                throw new Error('CLOUDINARY_CONFIG belum diisi di index.html!');
+            }
+
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('upload_preset', CLOUDINARY_CONFIG.uploadPreset);
+            if (CLOUDINARY_CONFIG.folder) {
+                formData.append('folder', `${CLOUDINARY_CONFIG.folder}/music`);
+            }
+
+            const endpoint = `https://api.cloudinary.com/v1_1/${encodeURIComponent(CLOUDINARY_CONFIG.cloudName)}/auto/upload`;
+            const response = await fetch(endpoint, {
+                method: 'POST',
+                body: formData
+            });
+
+            const result = await response.json();
+            if (!response.ok || !result.secure_url) {
+                const errMsg = result?.error?.message || 'Gagal mengunggah audio ke Cloudinary. Pastikan ukuran file sesuai batas preset.';
+                throw new Error(errMsg);
+            }
+
+            return {
+                secureUrl: result.secure_url,
+                publicId: result.public_id || '',
+                deleteToken: result.delete_token || ''
+            };
+        }
+
+        async function deleteImageFromCloudinary(mediaItem, resourceType = 'image') {
+            if (!isCloudinaryConfigured || !mediaItem) return false;
             const cloudName = encodeURIComponent(CLOUDINARY_CONFIG.cloudName);
 
-            if (photo.delete_token) {
+            if (mediaItem.delete_token) {
                 try {
                     const tokenForm = new FormData();
-                    tokenForm.append('token', photo.delete_token);
-                    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/delete_by_token`, {
+                    tokenForm.append('token', mediaItem.delete_token);
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/delete_by_token`, {
                         method: 'POST',
                         body: tokenForm
                     });
@@ -1868,19 +2305,19 @@
 
             const apiKey = (CLOUDINARY_CONFIG.apiKey || '').trim();
             const apiSecret = (CLOUDINARY_CONFIG.apiSecret || '').trim();
-            if (photo.public_id && apiKey && apiSecret && !apiKey.includes('GANTI_DENGAN')) {
+            if (mediaItem.public_id && apiKey && apiSecret && !apiKey.includes('GANTI_DENGAN')) {
                 try {
                     const timestamp = Math.floor(Date.now() / 1000);
-                    const stringToSign = `public_id=${photo.public_id}&timestamp=${timestamp}${apiSecret}`;
+                    const stringToSign = `public_id=${mediaItem.public_id}&timestamp=${timestamp}${apiSecret}`;
                     const signature = await sha1Hex(stringToSign);
 
                     const destroyForm = new FormData();
-                    destroyForm.append('public_id', photo.public_id);
+                    destroyForm.append('public_id', mediaItem.public_id);
                     destroyForm.append('api_key', apiKey);
                     destroyForm.append('timestamp', String(timestamp));
                     destroyForm.append('signature', signature);
 
-                    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/image/destroy`, {
+                    const res = await fetch(`https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/destroy`, {
                         method: 'POST',
                         body: destroyForm
                     });
@@ -1894,6 +2331,96 @@
 
             return false;
         }
+
+        /* =========================================================
+           2B. SISTEM MUSIK LATAR (BUILT-IN MUSIC BOX + CUSTOM MP3)
+           ========================================================= */
+        const BuiltInMusicBox = (() => {
+            let ctx = null;
+            let loopTimer = null;
+            let activeNodes = [];
+            let isPlaying = false;
+            let volume = 0.45;
+
+            const MELODY_SEQUENCE = [
+                { freq: 523.25, t: 0.0, d: 0.7 }, // C5
+                { freq: 659.25, t: 0.4, d: 0.7 }, // E5
+                { freq: 783.99, t: 0.8, d: 0.9 }, // G5
+                { freq: 987.77, t: 1.2, d: 1.1 }, // B5
+                { freq: 440.00, t: 1.8, d: 0.7 }, // A4
+                { freq: 523.25, t: 2.2, d: 0.7 }, // C5
+                { freq: 659.25, t: 2.6, d: 0.9 }, // E5
+                { freq: 783.99, t: 3.0, d: 1.1 }, // G5
+                { freq: 349.23, t: 3.6, d: 0.7 }, // F4
+                { freq: 440.00, t: 4.0, d: 0.7 }, // A4
+                { freq: 523.25, t: 4.4, d: 0.9 }, // C5
+                { freq: 659.25, t: 4.8, d: 1.1 }, // E5
+                { freq: 392.00, t: 5.4, d: 0.7 }, // G4
+                { freq: 493.88, t: 5.8, d: 0.7 }, // B4
+                { freq: 587.33, t: 6.2, d: 1.2 }  // D5
+            ];
+            const LOOP_DURATION_MS = 7200;
+
+            function scheduleBar() {
+                if (!ctx || !isPlaying) return;
+                const now = ctx.currentTime + 0.05;
+                MELODY_SEQUENCE.forEach(note => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(note.freq, now + note.t);
+
+                    const peak = Math.max(0.0001, volume * 0.16);
+                    gain.gain.setValueAtTime(0.0001, now + note.t);
+                    gain.gain.exponentialRampToValueAtTime(peak, now + note.t + 0.04);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + note.t + note.d);
+
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + note.t);
+                    osc.stop(now + note.t + note.d + 0.05);
+                    activeNodes.push(osc);
+                });
+            }
+
+            async function start() {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return false;
+                if (!ctx) ctx = new AudioCtx();
+                if (ctx.state === 'suspended') {
+                    try {
+                        await ctx.resume();
+                    } catch (_) {
+                        return false;
+                    }
+                }
+                if (ctx.state !== 'running') return false;
+                if (isPlaying) return true;
+
+                isPlaying = true;
+                scheduleBar();
+                loopTimer = setInterval(scheduleBar, LOOP_DURATION_MS);
+                return true;
+            }
+
+            function stop() {
+                isPlaying = false;
+                if (loopTimer) {
+                    clearInterval(loopTimer);
+                    loopTimer = null;
+                }
+                activeNodes.forEach(osc => {
+                    try { osc.stop(); } catch (_) {}
+                });
+                activeNodes = [];
+            }
+
+            function setVol(v) {
+                volume = Math.max(0, Math.min(1, Number(v) || 0));
+            }
+
+            return { start, stop, setVol, get running() { return isPlaying; } };
+        })();
 
         /* =========================================================
            3. DATA MASTER DEFAULT
@@ -2010,7 +2537,9 @@
             profiles: structuredClone(DEFAULT_PROFILES),
             albums: structuredClone(DEFAULT_ALBUMS),
             photos: [],
-            goals: structuredClone(DEFAULT_GOALS).map((g, i) => ({ ...g, id: 'default_' + i }))
+            goals: structuredClone(DEFAULT_GOALS).map((g, i) => ({ ...g, id: 'default_' + i })),
+            musicTracks: [],
+            activeTrackId: 'builtin'
         };
 
         const ALBUM_PREVIEW_LIMIT = 4;
@@ -2019,6 +2548,29 @@
         let currentLightboxPhoto = null;
         let annivTickerInterval = null;
         let seedAttempted = false;
+        let revealObserver = null;
+
+        function initScrollRevealObserver() {
+            if (!('IntersectionObserver' in window)) return;
+            if (revealObserver) revealObserver.disconnect();
+            revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('nb-revealed');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+        }
+
+        function observeAnimatedElements() {
+            const targets = document.querySelectorAll('.nb-reveal:not(.nb-revealed)');
+            if (!revealObserver) {
+                targets.forEach(el => el.classList.add('nb-revealed'));
+                return;
+            }
+            targets.forEach(el => revealObserver.observe(el));
+        }
 
         function encodeFirebaseKey(str) {
             return String(str).replace(/[.#$\[\]\/]/g, '_');
@@ -2163,6 +2715,29 @@
                 }
                 renderGoalsPage();
             });
+
+            onValue(ref(db, 'kitalog/music'), (snap) => {
+                const val = snap.val() || {};
+                const tracksObj = val.tracks || {};
+                state.musicTracks = Object.entries(tracksObj).map(([key, item]) => ({
+                    ...item,
+                    id: key
+                }));
+
+                const savedActive = val.activeTrackId;
+                if (savedActive && (savedActive === 'builtin' || state.musicTracks.some(t => t.id === savedActive))) {
+                    state.activeTrackId = savedActive;
+                } else if (state.musicTracks.length > 0) {
+                    state.activeTrackId = state.musicTracks[0].id;
+                } else {
+                    state.activeTrackId = 'builtin';
+                }
+
+                syncMusicPlayback(false);
+                if (document.getElementById('musicModal').classList.contains('open')) {
+                    renderMusicModalList();
+                }
+            });
         }
 
         function ensureCloudServicesReady(requireCloudinary = false) {
@@ -2175,6 +2750,328 @@
                 return false;
             }
             return true;
+        }
+
+        /* =========================================================
+           4B. KONTROL PEMUTAR MUSIK & KELOLA MUSIK ADMIN
+           ========================================================= */
+        let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
+        let currentLoadedAudioUrl = '';
+        let gestureUnlockBound = false;
+
+        function getSavedVolume() {
+            const raw = parseFloat(localStorage.getItem('kitalog_music_volume'));
+            return Number.isFinite(raw) ? Math.max(0, Math.min(1, raw)) : 0.45;
+        }
+
+        function getActiveMusicInfo() {
+            if (state.activeTrackId && state.activeTrackId !== 'builtin') {
+                const found = state.musicTracks.find(t => t.id === state.activeTrackId);
+                if (found && found.audio_url) {
+                    return {
+                        id: found.id,
+                        title: found.title || 'Lagu Kita',
+                        artist: found.artist || 'Musik Pilihan',
+                        url: found.audio_url,
+                        isBuiltin: false
+                    };
+                }
+            }
+            return {
+                id: 'builtin',
+                title: 'Kotak Musik Romantis',
+                artist: 'Musik Bawaan',
+                url: '',
+                isBuiltin: true
+            };
+        }
+
+        function updateMusicDockUI(isActuallyPlaying, awaitingTap = false) {
+            const dock = document.getElementById('musicPlayerDock');
+            const disc = document.getElementById('musicDiscIcon');
+            const eq = document.getElementById('musicEqBars');
+            const titleEl = document.getElementById('musicTrackTitle');
+            const subEl = document.getElementById('musicTrackSub');
+            const toggleBtn = document.getElementById('musicToggleBtn');
+            const nextBtn = document.getElementById('musicNextBtn');
+            const adminBtn = document.getElementById('musicAdminQuickBtn');
+
+            const track = getActiveMusicInfo();
+            titleEl.textContent = track.title;
+
+            if (musicUserMuted) {
+                dock.classList.add('is-muted');
+                disc.classList.remove('playing');
+                eq.classList.remove('playing');
+                toggleBtn.className = 'btn-nb btn-mint';
+                toggleBtn.innerHTML = '🔊 Nyalakan Musik';
+                subEl.textContent = `${track.artist} • Dimatikan`;
+            } else {
+                dock.classList.remove('is-muted');
+                toggleBtn.className = 'btn-nb btn-coral';
+                toggleBtn.innerHTML = '🔇 Matikan Musik';
+
+                if (isActuallyPlaying) {
+                    disc.classList.add('playing');
+                    eq.classList.add('playing');
+                    subEl.textContent = `${track.artist} • Sedang Diputar`;
+                } else if (awaitingTap) {
+                    disc.classList.remove('playing');
+                    eq.classList.remove('playing');
+                    subEl.textContent = 'Ketuk layar / klik untuk mulai suara';
+                } else {
+                    disc.classList.remove('playing');
+                    eq.classList.remove('playing');
+                    subEl.textContent = `${track.artist} • Siap Diputar`;
+                }
+            }
+
+            const totalSwitchable = state.musicTracks.length + 1;
+            nextBtn.style.display = state.musicTracks.length > 0 && totalSwitchable > 1 ? 'inline-flex' : 'none';
+            adminBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+        }
+
+        function bindFirstGestureUnlock() {
+            if (gestureUnlockBound) return;
+            gestureUnlockBound = true;
+
+            const unlockHandler = () => {
+                gestureUnlockBound = false;
+                document.removeEventListener('pointerdown', unlockHandler, true);
+                document.removeEventListener('touchstart', unlockHandler, true);
+                document.removeEventListener('keydown', unlockHandler, true);
+                if (!musicUserMuted) {
+                    syncMusicPlayback(true);
+                }
+            };
+
+            document.addEventListener('pointerdown', unlockHandler, { capture: true, once: true });
+            document.addEventListener('touchstart', unlockHandler, { capture: true, once: true });
+            document.addEventListener('keydown', unlockHandler, { capture: true, once: true });
+        }
+
+        async function syncMusicPlayback(fromUserGesture = false) {
+            const audioEl = document.getElementById('bgAudioPlayer');
+            const vol = getSavedVolume();
+            audioEl.volume = vol;
+            BuiltInMusicBox.setVol(vol);
+
+            const volSlider = document.getElementById('musicVolumeRange');
+            if (volSlider) volSlider.value = String(vol);
+
+            if (musicUserMuted) {
+                audioEl.pause();
+                BuiltInMusicBox.stop();
+                updateMusicDockUI(false, false);
+                return;
+            }
+
+            const track = getActiveMusicInfo();
+
+            if (track.isBuiltin) {
+                audioEl.pause();
+                currentLoadedAudioUrl = '';
+                const started = await BuiltInMusicBox.start();
+                if (started) {
+                    updateMusicDockUI(true, false);
+                } else {
+                    updateMusicDockUI(false, true);
+                    if (!fromUserGesture) bindFirstGestureUnlock();
+                }
+            } else {
+                BuiltInMusicBox.stop();
+                if (currentLoadedAudioUrl !== track.url) {
+                    currentLoadedAudioUrl = track.url;
+                    audioEl.src = track.url;
+                    audioEl.load();
+                }
+                try {
+                    await audioEl.play();
+                    updateMusicDockUI(true, false);
+                } catch (_) {
+                    updateMusicDockUI(false, true);
+                    if (!fromUserGesture) bindFirstGestureUnlock();
+                }
+            }
+        }
+
+        function toggleUserMusic() {
+            musicUserMuted = !musicUserMuted;
+            sessionStorage.setItem('kitalog_music_muted', musicUserMuted ? 'true' : 'false');
+            syncMusicPlayback(true);
+            showToast(musicUserMuted ? 'Musik dimatikan.' : 'Musik dinyalakan 🎶', 'success');
+        }
+
+        function setMusicVolume(val) {
+            const num = Math.max(0, Math.min(1, parseFloat(val) || 0));
+            localStorage.setItem('kitalog_music_volume', String(num));
+            const audioEl = document.getElementById('bgAudioPlayer');
+            audioEl.volume = num;
+            BuiltInMusicBox.setVol(num);
+        }
+
+        function nextMusicTrack() {
+            const allIds = ['builtin', ...state.musicTracks.map(t => t.id)];
+            if (allIds.length <= 1) return;
+            const idx = allIds.indexOf(state.activeTrackId);
+            const nextId = allIds[(idx + 1) % allIds.length];
+            state.activeTrackId = nextId;
+            musicUserMuted = false;
+            sessionStorage.setItem('kitalog_music_muted', 'false');
+            syncMusicPlayback(true);
+            const info = getActiveMusicInfo();
+            showToast(`Memutar: ${info.title}`, 'success');
+        }
+
+        function openMusicModal() {
+            if (!isAdmin()) return openAuthModal();
+            toggleMusicSourceInput();
+            renderMusicModalList();
+            openModal('musicModal');
+        }
+
+        function toggleMusicSourceInput() {
+            const type = document.getElementById('newMusicSourceType').value;
+            document.getElementById('musicFileInputGroup').style.display = type === 'file' ? 'block' : 'none';
+            document.getElementById('musicUrlInputGroup').style.display = type === 'url' ? 'block' : 'none';
+            document.getElementById('newMusicFile').required = type === 'file';
+            document.getElementById('newMusicUrl').required = type === 'url';
+        }
+
+        function renderMusicModalList() {
+            const container = document.getElementById('musicTracksListContainer');
+            if (!container) return;
+
+            const isBuiltinActive = state.activeTrackId === 'builtin';
+            let html = `
+                <div class="music-track-item ${isBuiltinActive ? 'active-track' : ''}">
+                    <div style="min-width:0; flex:1;">
+                        <strong>🎹 Kotak Musik Romantis (Musik Bawaan)</strong>
+                        <div style="font-size:0.8rem; font-weight:600; color:#444;">Melodi instrumental bawaan tanpa perlu file eksternal</div>
+                    </div>
+                    <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                        ${isBuiltinActive
+                            ? `<span class="badge-tag" style="background:var(--mint); margin-bottom:0;">✅ SEDANG AKTIF</span>`
+                            : `<button type="button" class="btn-nb btn-yellow" style="padding:0.35rem 0.65rem; font-size:0.78rem;" onclick="setActiveMusicTrack('builtin')">▶️ Jadikan Utama</button>`
+                        }
+                    </div>
+                </div>
+            `;
+
+            state.musicTracks.forEach(track => {
+                const isActive = state.activeTrackId === track.id;
+                html += `
+                    <div class="music-track-item ${isActive ? 'active-track' : ''}">
+                        <div style="min-width:0; flex:1;">
+                            <strong>🎵 ${escapeHTML(track.title)}</strong>
+                            <div style="font-size:0.8rem; font-weight:600; color:#444;">${escapeHTML(track.artist || 'Musik Pilihan')}</div>
+                        </div>
+                        <div style="display:flex; flex-wrap:wrap; gap:0.4rem;">
+                            ${isActive
+                                ? `<span class="badge-tag" style="background:var(--mint); margin-bottom:0;">✅ SEDANG AKTIF</span>`
+                                : `<button type="button" class="btn-nb btn-yellow" style="padding:0.35rem 0.65rem; font-size:0.78rem;" onclick="setActiveMusicTrack('${escapeHTML(track.id)}')">▶️ Ganti ke Lagu Ini</button>`
+                            }
+                            <button type="button" class="btn-nb btn-coral" style="padding:0.35rem 0.6rem; font-size:0.78rem;" onclick="deleteMusicTrack('${escapeHTML(track.id)}')">🗑️ Hapus</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        document.getElementById('addMusicForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            if (!isAdmin() || !ensureCloudServicesReady()) return;
+
+            const title = document.getElementById('newMusicTitle').value.trim();
+            const artist = document.getElementById('newMusicArtist').value.trim();
+            const sourceType = document.getElementById('newMusicSourceType').value;
+            const setActive = document.getElementById('newMusicSetActive').checked;
+
+            if (!title) return;
+
+            const btn = document.getElementById('addMusicSubmitBtn');
+            btn.disabled = true;
+            btn.textContent = sourceType === 'file' ? '☁️ Mengunggah Audio ke Cloudinary...' : '⏳ Menyimpan Link Audio...';
+
+            try {
+                let audioUrl = '';
+                let publicId = '';
+                let deleteToken = '';
+
+                if (sourceType === 'file') {
+                    if (!ensureCloudServicesReady(true)) return;
+                    const fileInput = document.getElementById('newMusicFile');
+                    if (!fileInput.files || !fileInput.files[0]) {
+                        showToast('Pilih file audio terlebih dahulu.', 'error');
+                        return;
+                    }
+                    const uploaded = await uploadAudioToCloudinary(fileInput.files[0]);
+                    audioUrl = uploaded.secureUrl;
+                    publicId = uploaded.publicId;
+                    deleteToken = uploaded.deleteToken;
+                } else {
+                    audioUrl = document.getElementById('newMusicUrl').value.trim();
+                    if (!audioUrl) {
+                        showToast('Masukkan link URL audio yang valid.', 'error');
+                        return;
+                    }
+                }
+
+                const newTrackRef = await push(ref(db, 'kitalog/music/tracks'), {
+                    title: title,
+                    artist: artist || 'Musik Pilihan',
+                    audio_url: audioUrl,
+                    public_id: publicId,
+                    delete_token: deleteToken,
+                    createdAt: new Date().toISOString()
+                });
+
+                if (setActive && newTrackRef.key) {
+                    await set(ref(db, 'kitalog/music/activeTrackId'), newTrackRef.key);
+                    musicUserMuted = false;
+                    sessionStorage.setItem('kitalog_music_muted', 'false');
+                }
+
+                this.reset();
+                document.getElementById('newMusicSetActive').checked = true;
+                toggleMusicSourceInput();
+                showToast(`Lagu "${title}" berhasil ditambahkan!`, 'success');
+            } catch (err) {
+                showToast(err.message || 'Gagal menambahkan musik.', 'error');
+            } finally {
+                btn.disabled = false;
+                btn.textContent = '💾 Simpan & Tambahkan Musik';
+            }
+        });
+
+        async function setActiveMusicTrack(trackId) {
+            if (!isAdmin() || !ensureCloudServicesReady()) return;
+            await set(ref(db, 'kitalog/music/activeTrackId'), trackId);
+            musicUserMuted = false;
+            sessionStorage.setItem('kitalog_music_muted', 'false');
+            syncMusicPlayback(true);
+            showToast('Lagu utama website berhasil diganti!', 'success');
+        }
+
+        async function deleteMusicTrack(trackId) {
+            if (!isAdmin() || !ensureCloudServicesReady()) return;
+            const track = state.musicTracks.find(t => t.id === trackId);
+            if (!track) return;
+            if (!confirm(`Hapus lagu "${track.title}" secara permanen?`)) return;
+
+            if (track.public_id || track.delete_token) {
+                await deleteImageFromCloudinary(track, 'video');
+            }
+
+            await remove(ref(db, `kitalog/music/tracks/${trackId}`));
+            if (state.activeTrackId === trackId) {
+                const remaining = state.musicTracks.filter(t => t.id !== trackId);
+                const fallbackId = remaining.length > 0 ? remaining[0].id : 'builtin';
+                await set(ref(db, 'kitalog/music/activeTrackId'), fallbackId);
+            }
+            showToast(`Lagu "${track.title}" dihapus.`, 'success');
         }
 
         /* =========================================================
@@ -2233,6 +3130,7 @@
                             </div>
                             <button type="button" class="btn-nb btn-mint" onclick="closeAdminDropdown(); openUploadModal();">📸 Input Foto ke Album</button>
                             <button type="button" class="btn-nb btn-yellow" onclick="closeAdminDropdown(); openAddAlbumModal();">➕ Tambah Album Baru</button>
+                            <button type="button" class="btn-nb btn-purple" onclick="closeAdminDropdown(); openMusicModal();">🎵 Kelola & Ganti Musik</button>
                             <button type="button" class="btn-nb btn-purple" onclick="closeAdminDropdown(); openEditProfileModal();">✏️ Profil, IG & Email</button>
                             <button type="button" class="btn-nb" onclick="closeAdminDropdown(); openSiteTitleModal();">🏷️ Ubah Judul Website</button>
                             <button type="button" class="btn-nb btn-yellow" onclick="closeAdminDropdown(); openManageAdminModal();">👥 Kelola Akun Admin</button>
@@ -2246,6 +3144,7 @@
                 mobileBox.innerHTML = `
                     <button type="button" class="btn-nb btn-mint" onclick="openUploadModal(); closeMobileDrawer();">+ Input Foto</button>
                     <button type="button" class="btn-nb btn-yellow" onclick="openAddAlbumModal(); closeMobileDrawer();">➕ Tambah Album Baru</button>
+                    <button type="button" class="btn-nb btn-purple" onclick="openMusicModal(); closeMobileDrawer();">🎵 Kelola & Ganti Musik</button>
                     <button type="button" class="btn-nb btn-purple" onclick="openEditProfileModal(); closeMobileDrawer();">✏️ Profil, IG & Email</button>
                     <button type="button" class="btn-nb" onclick="openSiteTitleModal(); closeMobileDrawer();">🏷️ Ubah Judul Web</button>
                     <button type="button" class="btn-nb btn-yellow" onclick="openManageAdminModal(); closeMobileDrawer();">👤 Akun (${currentUser})</button>
@@ -2262,6 +3161,8 @@
                 desktopBox.innerHTML = loginBtnHTML;
                 mobileBox.innerHTML = loginBtnHTML;
             }
+
+            updateMusicDockUI(!document.getElementById('bgAudioPlayer').paused || BuiltInMusicBox.running, false);
         }
 
         function renderFooter() {
@@ -2325,7 +3226,7 @@
                     </div>
 
                     <div class="footer-bottom-bar">
-                        <span>DIBUAT OLEH AZZA NOR FAKRUDIN// ${escapeHTML(siteTitle)} © 2026</span>
+                        <span>DIBUAT AZZA NOR FAKRUDIN // ${escapeHTML(siteTitle)} © 2026</span>
                         <div>${adminEditFooterBtn}</div>
                     </div>
                 </div>
@@ -2517,6 +3418,7 @@
             renderAlbumsPage();
             renderGoalsPage();
             renderFooter();
+            observeAnimatedElements();
             if (currentModalAlbumId !== null && document.getElementById('albumDetailModal').classList.contains('open')) {
                 renderAlbumModalContent(currentModalAlbumId, currentModalShowAll);
             }
@@ -2535,6 +3437,7 @@
             if (pageName === 'about') renderProfilePage();
             if (pageName === 'albums') renderAlbumsPage();
             if (pageName === 'goals') renderGoalsPage();
+            observeAnimatedElements();
         }
 
         /* =========================================================
@@ -2681,7 +3584,7 @@
                 : '';
 
             document.getElementById('coupleCardsContainer').innerHTML = `
-                <article class="profile-card him">
+                <article class="profile-card him nb-reveal" style="--reveal-delay: 40ms;">
                     <div class="profile-top">
                         <div class="avatar-wrapper">
                             ${himAvatarHTML}
@@ -2701,7 +3604,7 @@
                     </ul>
                 </article>
 
-                <article class="profile-card her">
+                <article class="profile-card her nb-reveal" style="--reveal-delay: 120ms;">
                     <div class="profile-top">
                         <div class="avatar-wrapper">
                             ${herAvatarHTML}
@@ -2727,12 +3630,14 @@
                 : '';
 
             const timelineList = Array.isArray(data.timeline) ? data.timeline : DEFAULT_PROFILES.timeline;
-            document.getElementById('timelineGridContainer').innerHTML = timelineList.map(item => `
-                <div class="timeline-box">
+            document.getElementById('timelineGridContainer').innerHTML = timelineList.map((item, idx) => `
+                <div class="timeline-box nb-reveal" style="--reveal-delay: ${idx * 70}ms;">
                     <strong>${escapeHTML(item.phase)}</strong>
                     <p style="font-size:0.92rem; margin-top:0.4rem;">${escapeHTML(item.text)}</p>
                 </div>
             `).join('');
+
+            observeAnimatedElements();
         }
 
         function createTimelineEditorCard(index, phaseVal = '', textVal = '') {
@@ -3033,7 +3938,7 @@
                        </div>`;
 
                 return `
-                    <article class="album-folder-card" onclick="openAlbumModal(${alb.id})">
+                    <article class="album-folder-card nb-reveal" style="--reveal-delay: ${(index % 6) * 60}ms;" onclick="openAlbumModal(${alb.id})">
                         <div class="album-cover-wrap" style="background:${escapeHTML(alb.color)};">
                             ${coverHTML}
                             <span class="album-count-pill">🖼️ ${albumPhotos.length} Foto</span>
@@ -3055,6 +3960,7 @@
             }).join('');
 
             renderFooter();
+            observeAnimatedElements();
         }
 
         function openAddAlbumModal() {
@@ -3456,7 +4362,7 @@
                 return;
             }
 
-            container.innerHTML = goals.map(goal => {
+            container.innerHTML = goals.map((goal, gIdx) => {
                 const items = Array.isArray(goal.checklists) ? goal.checklists : [];
                 const total = items.length;
                 const doneCount = items.filter(c => c.done).length;
@@ -3489,7 +4395,7 @@
                 ` : '';
 
                 return `
-                    <article class="goal-card">
+                    <article class="goal-card nb-reveal" style="--reveal-delay: ${(gIdx % 4) * 70}ms;">
                         <div>
                             <div class="goal-top-row">
                                 <span class="badge-tag" style="background: ${escapeHTML(goal.badgeColor || '#4ECDC4')};">
@@ -3519,6 +4425,8 @@
                     </article>
                 `;
             }).join('');
+
+            observeAnimatedElements();
         }
 
         async function toggleGoalChecklist(goalId, itemIndex) {
@@ -3612,12 +4520,16 @@
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.3-responsive-dynamic-albums',
+                version: '8.5-animated-music-edition',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
                 photos: state.photos,
-                goals: state.goals
+                goals: state.goals,
+                music: {
+                    activeTrackId: state.activeTrackId,
+                    tracks: state.musicTracks
+                }
             };
 
             const jsonStr = JSON.stringify(backupPayload, null, 2);
@@ -3633,7 +4545,7 @@
             document.body.removeChild(a);
             URL.revokeObjectURL(url);
 
-            showToast(`Backup JSON diunduh (${state.photos.length} URL foto & profil).`, 'success');
+            showToast(`Backup JSON diunduh (${state.photos.length} URL foto, profil & musik).`, 'success');
         }
 
         document.getElementById('importBackupForm').addEventListener('submit', function(e) {
@@ -3701,6 +4613,23 @@
                                 title: String(g.title),
                                 description: String(g.description || ''),
                                 checklists: Array.isArray(g.checklists) ? g.checklists : []
+                            });
+                        }
+                    }
+
+                    if (parsed.music && Array.isArray(parsed.music.tracks)) {
+                        if (mode === 'replace') {
+                            await set(ref(db, 'kitalog/music/tracks'), null);
+                        }
+                        for (const tr of parsed.music.tracks) {
+                            if (!tr.title || !tr.audio_url) continue;
+                            await push(ref(db, 'kitalog/music/tracks'), {
+                                title: String(tr.title),
+                                artist: String(tr.artist || 'Musik Pilihan'),
+                                audio_url: String(tr.audio_url),
+                                public_id: tr.public_id || '',
+                                delete_token: tr.delete_token || '',
+                                createdAt: tr.createdAt || new Date().toISOString()
                             });
                         }
                     }
@@ -3810,9 +4739,18 @@
         window.deleteGoalChecklistItem = deleteGoalChecklistItem;
         window.deleteGoal = deleteGoal;
         window.exportBackupJSON = exportBackupJSON;
+        window.toggleUserMusic = toggleUserMusic;
+        window.setMusicVolume = setMusicVolume;
+        window.nextMusicTrack = nextMusicTrack;
+        window.openMusicModal = openMusicModal;
+        window.toggleMusicSourceInput = toggleMusicSourceInput;
+        window.setActiveMusicTrack = setActiveMusicTrack;
+        window.deleteMusicTrack = deleteMusicTrack;
 
+        initScrollRevealObserver();
         refreshAllViews();
         startFirebaseRealtimeListeners();
+        syncMusicPlayback(false);
     </script>
 </body>
 </html>
