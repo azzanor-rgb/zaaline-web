@@ -886,6 +886,46 @@
             background: #FFF9DB;
         }
 
+        .password-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            width: 100%;
+        }
+
+        .password-wrap .form-control {
+            padding-right: 3.15rem;
+        }
+
+        .btn-toggle-pass {
+            position: absolute;
+            right: 6px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: var(--yellow);
+            border: 2px solid var(--ink);
+            box-shadow: 2px 2px 0px var(--ink);
+            padding: 0.24rem 0.5rem;
+            font-size: 0.86rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--ink);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.1s ease;
+        }
+
+        .btn-toggle-pass:hover {
+            background: var(--mint);
+        }
+
+        .btn-toggle-pass:active {
+            transform: translateY(calc(-50% + 1px));
+            box-shadow: 1px 1px 0px var(--ink);
+        }
+
         .backup-box {
             background: var(--white);
             border: var(--border);
@@ -1317,11 +1357,17 @@
                     </div>
                     <div class="form-group">
                         <label>Password Admin Baru</label>
-                        <input type="password" id="regAdminPass" class="form-control" minlength="4" placeholder="Minimal 4 karakter..." required>
+                        <div class="password-wrap">
+                            <input type="password" id="regAdminPass" class="form-control" data-password-field minlength="4" placeholder="Minimal 4 karakter..." required>
+                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regAdminPass', this)" title="Tampilkan Password" aria-label="Tampilkan Password">👁️</button>
+                        </div>
                     </div>
                     <div class="form-group">
                         <label>Konfirmasi Password</label>
-                        <input type="password" id="regAdminPassConfirm" class="form-control" minlength="4" placeholder="Ulangi password..." required>
+                        <div class="password-wrap">
+                            <input type="password" id="regAdminPassConfirm" class="form-control" data-password-field minlength="4" placeholder="Ulangi password..." required>
+                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('regAdminPassConfirm', this)" title="Tampilkan Password" aria-label="Tampilkan Password">👁️</button>
+                        </div>
                     </div>
                     <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
                         ✅ Simpan Akun & Masuk sebagai Admin
@@ -1340,7 +1386,10 @@
                     </div>
                     <div class="form-group">
                         <label>Password</label>
-                        <input type="password" id="loginPass" class="form-control" placeholder="••••••••" required>
+                        <div class="password-wrap">
+                            <input type="password" id="loginPass" class="form-control" data-password-field placeholder="••••••••" required>
+                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('loginPass', this)" title="Tampilkan Password" aria-label="Tampilkan Password">👁️</button>
+                        </div>
                     </div>
                     <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
                         Masuk ke Dashboard Admin
@@ -1375,7 +1424,10 @@
                     </div>
                     <div class="form-group">
                         <label>Password Baru</label>
-                        <input type="password" id="extraAdminPass" class="form-control" minlength="4" placeholder="Password baru..." required>
+                        <div class="password-wrap">
+                            <input type="password" id="extraAdminPass" class="form-control" data-password-field minlength="4" placeholder="Password baru..." required>
+                            <button type="button" class="btn-toggle-pass" onclick="togglePasswordVisibility('extraAdminPass', this)" title="Tampilkan Password" aria-label="Tampilkan Password">👁️</button>
+                        </div>
                     </div>
                     <button type="submit" class="btn-nb btn-mint" style="width:100%; justify-content:center;">
                         + Tambahkan Akun Admin
@@ -2372,6 +2424,7 @@
 
             sessionStorage.setItem('kitalog_admin_user', username);
             this.reset();
+            resetPasswordFields(this);
             closeModal('authModal');
             refreshAllViews();
             showToast(`Akun admin "${username}" berhasil dibuat!`, 'success');
@@ -2391,6 +2444,7 @@
             if (matched) {
                 sessionStorage.setItem('kitalog_admin_user', matched.username);
                 this.reset();
+                resetPasswordFields(this);
                 closeModal('authModal');
                 refreshAllViews();
                 showToast(`Selamat datang kembali, ${matched.username}!`, 'success');
@@ -2438,6 +2492,7 @@
             });
 
             this.reset();
+            resetPasswordFields(this);
             openManageAdminModal();
             showToast(`Akun admin "${username}" berhasil ditambahkan!`, 'success');
         });
@@ -3669,9 +3724,36 @@
             if (el) el.classList.add('open');
         }
 
+        function togglePasswordVisibility(inputId, btnEl) {
+            const input = document.getElementById(inputId);
+            if (!input) return;
+            const isHidden = input.type === 'password';
+            input.type = isHidden ? 'text' : 'password';
+            if (btnEl) {
+                btnEl.textContent = isHidden ? '🙈' : '👁️';
+                btnEl.title = isHidden ? 'Sembunyikan Password' : 'Tampilkan Password';
+                btnEl.setAttribute('aria-label', isHidden ? 'Sembunyikan Password' : 'Tampilkan Password');
+            }
+        }
+
+        function resetPasswordFields(containerEl) {
+            if (!containerEl) return;
+            containerEl.querySelectorAll('input[data-password-field]').forEach(inp => {
+                inp.type = 'password';
+            });
+            containerEl.querySelectorAll('.btn-toggle-pass').forEach(btn => {
+                btn.textContent = '👁️';
+                btn.title = 'Tampilkan Password';
+                btn.setAttribute('aria-label', 'Tampilkan Password');
+            });
+        }
+
         function closeModal(id) {
             const el = document.getElementById(id);
-            if (el) el.classList.remove('open');
+            if (el) {
+                el.classList.remove('open');
+                resetPasswordFields(el);
+            }
         }
 
         function showToast(msg, type = 'success') {
@@ -3702,6 +3784,7 @@
         window.closeMobileDrawer = closeMobileDrawer;
         window.openModal = openModal;
         window.closeModal = closeModal;
+        window.togglePasswordVisibility = togglePasswordVisibility;
         window.openAuthModal = openAuthModal;
         window.openManageAdminModal = openManageAdminModal;
         window.deleteAdminAccount = deleteAdminAccount;
