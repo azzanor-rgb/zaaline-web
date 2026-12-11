@@ -4449,6 +4449,12 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
             const photo = state.photos.find(p => String(p.id) === String(id));
             if (!photo) return;
             currentLightboxPhoto = photo;
+
+            const dlBtn = document.getElementById('lbDownloadBtn');
+            if (dlBtn) {
+                dlBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
+            }
+
             document.getElementById('lbImg').src = photo.image_url || photo.image_data;
             document.getElementById('lbTitle').textContent = photo.judul;
             document.getElementById('lbDesc').textContent = photo.cerita || '';
@@ -4456,7 +4462,7 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
         }
 
         async function downloadLightboxPhoto() {
-            if (!currentLightboxPhoto) return;
+            if (!isAdmin() || !currentLightboxPhoto) return;
             const imgUrl = currentLightboxPhoto.image_url || currentLightboxPhoto.image_data;
             if (!imgUrl) return;
 
