@@ -2860,10 +2860,11 @@
         /* =========================================================
            4B. KONTROL PEMUTAR MUSIK, FITUR HIDE & KELOLA MUSIK ADMIN
            ========================================================= */
-        let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
+let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
         let musicDockHidden = localStorage.getItem('zaaline_music_hidden') === '1';
         let currentLoadedAudioUrl = '';
         let gestureUnlockBound = false;
+        let isAwaitingAudioUnlock = false;
 
         function toggleMusicDockVisibility(hide) {
             musicDockHidden = Boolean(hide);
@@ -2913,6 +2914,8 @@
         }
 
         function updateMusicDockUI(isActuallyPlaying, awaitingTap = false) {
+            isAwaitingAudioUnlock = awaitingTap;
+
             const dock = document.getElementById('musicPlayerDock');
             const miniBtn = document.getElementById('zlMiniPlayerBtn');
             const miniDisc = document.getElementById('zlMiniDisc');
@@ -2936,6 +2939,16 @@
                 toggleBtn.className = 'btn-nb btn-mint';
                 toggleBtn.innerHTML = '🔊 Nyalakan Musik';
                 subEl.textContent = `${track.artist} • Dimatikan`;
+            } else if (awaitingTap && !isActuallyPlaying) {
+                // Jika HP memblokir autoplay, tombol otomatis berubah jadi "Putar Musik" (1x klik langsung jalan)
+                dock.classList.remove('is-muted');
+                if (miniBtn) miniBtn.classList.remove('is-muted');
+                disc.classList.remove('playing');
+                if (miniDisc) miniDisc.classList.remove('playing');
+                eq.classList.remove('playing');
+                toggleBtn.className = 'btn-nb btn-mint';
+                toggleBtn.innerHTML = '▶️ Putar Musik';
+                subEl.textContent = 'Ketuk layar mana saja untuk mulai musik';
             } else {
                 dock.classList.remove('is-muted');
                 if (miniBtn) miniBtn.classList.remove('is-muted');
@@ -2947,14 +2960,9 @@
                     if (miniDisc) miniDisc.classList.add('playing');
                     eq.classList.add('playing');
                     subEl.textContent = `${track.artist} • Sedang Diputar`;
-                } else if (awaitingTap) {
-                    disc.classList.remove('playing');
-                    if (miniDisc) miniDisc.classList.remove('playing');
-                    eq.classList.remove('playing');
-                    subEl.textContent = 'Ketuk layar / klik untuk mulai suara';
                 } else {
                     disc.classList.remove('playing');
-                    if (miniDisc) miniDisc.classList.remove('playing');
+                    if (miniDisc) miniDisc.remove('playing');
                     eq.classList.remove('playing');
                     subEl.textContent = `${track.artist} • Siap Diputar`;
                 }
@@ -2970,19 +2978,29 @@
             if (gestureUnlockBound) return;
             gestureUnlockBound = true;
 
-            const unlockHandler = () => {
+            const cleanup = () => {
                 gestureUnlockBound = false;
-                document.removeEventListener('pointerdown', unlockHandler, true);
-                document.removeEventListener('touchstart', unlockHandler, true);
+                document.removeEventListener('click', unlockHandler, true);
+                document.removeEventListener('touchend', unlockHandler, true);
                 document.removeEventListener('keydown', unlockHandler, true);
-                if (!musicUserMuted) {
-                    syncMusicPlayback(true);
+            };
+
+            const unlockHandler = async () => {
+                if (musicUserMuted) {
+                    cleanup();
+                    return;
+                }
+                const success = await syncMusicPlayback(true);
+                // Hanya lepas listener jika audio benar-benar sudah berhasil berbunyi
+                if (success) {
+                    cleanup();
                 }
             };
 
-            document.addEventListener('pointerdown', unlockHandler, { capture: true, once: true });
-            document.addEventListener('touchstart', unlockHandler, { capture: true, once: true });
-            document.addEventListener('keydown', unlockHandler, { capture: true, once: true });
+            // Gunakan 'click' & 'touchend' karena mobile browser mengizinkan audio di event ini
+            document.addEventListener('click', unlockHandler, true);
+            document.addEventListener('touchend', unlockHandler, true);
+            document.addEventListener('keydown', unlockHandler, true);
         }
 
         async function syncMusicPlayback(fromUserGesture = false) {
@@ -2998,7 +3016,7 @@
                 audioEl.pause();
                 BuiltInMusicBox.stop();
                 updateMusicDockUI(false, false);
-                return;
+                return false;
             }
 
             const track = getActiveMusicInfo();
@@ -3009,9 +3027,11 @@
                 const started = await BuiltInMusicBox.start();
                 if (started) {
                     updateMusicDockUI(true, false);
+                    return true;
                 } else {
                     updateMusicDockUI(false, true);
                     if (!fromUserGesture) bindFirstGestureUnlock();
+                    return false;
                 }
             } else {
                 BuiltInMusicBox.stop();
@@ -3023,14 +3043,23 @@
                 try {
                     await audioEl.play();
                     updateMusicDockUI(true, false);
+                    return true;
                 } catch (_) {
                     updateMusicDockUI(false, true);
                     if (!fromUserGesture) bindFirstGestureUnlock();
+                    return false;
                 }
             }
         }
 
         function toggleUserMusic() {
+            // Jika musik tertahan kebijakan autoplay HP, klik pertama langsung memutarnya (bukan mematikannya)
+            if (!musicUserMuted && isAwaitingAudioUnlock) {
+                syncMusicPlayback(true);
+                showToast('Musik dinyalakan 🎶', 'success');
+                return;
+            }
+
             musicUserMuted = !musicUserMuted;
             sessionStorage.setItem('kitalog_music_muted', musicUserMuted ? 'true' : 'false');
             syncMusicPlayback(true);
