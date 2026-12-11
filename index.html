@@ -1316,6 +1316,13 @@
             min-width: 0;
         }
 
+        /* LIGHTBOX IMAGE PROTECTION */
+        #lbImg {
+            -webkit-user-select: none;
+            user-select: none;
+            -webkit-touch-callout: none;
+        }
+
         /* FOOTER NEO-BRUTALISM */
         .nb-footer {
             border-top: var(--border);
@@ -2203,21 +2210,19 @@
         </div>
     </div>
 
-    <!-- MODAL LIGHTBOX PREVIEW + DOWNLOAD HD -->
+    <!-- MODAL LIGHTBOX PREVIEW + DOWNLOAD HD (OPSI 1: ADMIN ONLY SLOT) -->
     <div id="lightboxModal" class="modal-backdrop modal-top" onclick="if(event.target===this) closeModal('lightboxModal')">
         <div class="modal-box" style="max-width: 680px;">
             <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:0.5rem; margin-bottom:0.75rem;">
                 <h3 id="lbTitle" style="flex:1; min-width:160px;">Judul Foto</h3>
                 <div style="display:flex; flex-wrap:wrap; gap:0.45rem;">
-                    <button type="button" id="lbDownloadBtn" class="btn-nb btn-mint" onclick="downloadLightboxPhoto()">
-                        ⬇️ Download HD
-                    </button>
+                    <span id="lbDownloadSlot"></span>
                     <button type="button" class="btn-nb btn-coral" onclick="closeModal('lightboxModal')">
                         Tutup
                     </button>
                 </div>
             </div>
-            <img id="lbImg" src="" alt="" style="width:100%; max-height:65vh; object-fit:contain; border:3px solid #111; background:#111;">
+            <img id="lbImg" src="" alt="" draggable="false" oncontextmenu="return false;" style="width:100%; max-height:65vh; object-fit:contain; border:3px solid #111; background:#111;">
             <p id="lbDesc" style="margin-top:0.75rem; font-weight:600;"></p>
         </div>
     </div>
@@ -2860,7 +2865,7 @@
         /* =========================================================
            4B. KONTROL PEMUTAR MUSIK, FITUR HIDE & KELOLA MUSIK ADMIN
            ========================================================= */
-let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
+        let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
         let musicDockHidden = localStorage.getItem('zaaline_music_hidden') === '1';
         let currentLoadedAudioUrl = '';
         let gestureUnlockBound = false;
@@ -2944,7 +2949,7 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
                 dock.classList.remove('is-muted');
                 if (miniBtn) miniBtn.classList.remove('is-muted');
                 disc.classList.remove('playing');
-                if (miniDisc) miniDisc.classList.remove('playing');
+                if (miniDisc) miniDisc.remove('playing');
                 eq.classList.remove('playing');
                 toggleBtn.className = 'btn-nb btn-mint';
                 toggleBtn.innerHTML = '▶️ Putar Musik';
@@ -3582,6 +3587,7 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
             renderAlbumsPage();
             renderGoalsPage();
             renderFooter();
+            syncLightboxDownloadButton();
             observeAnimatedElements();
             if (currentModalAlbumId !== null && document.getElementById('albumDetailModal').classList.contains('open')) {
                 renderAlbumModalContent(currentModalAlbumId, currentModalShowAll);
@@ -4445,31 +4451,53 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
             }
         }
 
+        /* =========================================================
+           OPSI 1: PROTEKSI TOMBOL DOWNLOAD HD (ADMIN ONLY SLOT)
+           ========================================================= */
+        function syncLightboxDownloadButton() {
+            const slot = document.getElementById('lbDownloadSlot');
+            if (!slot) return;
+
+            if (isAdmin() && currentLightboxPhoto) {
+                slot.innerHTML = `
+                    <button type="button" id="lbDownloadBtn" class="btn-nb btn-mint" onclick="downloadLightboxPhoto()">
+                        ⬇️ Download HD
+                    </button>
+                `;
+            } else {
+                slot.innerHTML = '';
+            }
+        }
+
         function openLightboxById(id) {
             const photo = state.photos.find(p => String(p.id) === String(id));
             if (!photo) return;
             currentLightboxPhoto = photo;
 
-            const dlBtn = document.getElementById('lbDownloadBtn');
-            if (dlBtn) {
-                dlBtn.style.display = isAdmin() ? 'inline-flex' : 'none';
-            }
+            syncLightboxDownloadButton();
 
-            document.getElementById('lbImg').src = photo.image_url || photo.image_data;
+            const lbImg = document.getElementById('lbImg');
+            lbImg.src = photo.image_url || photo.image_data;
+            lbImg.alt = photo.judul || 'Foto Kenangan';
             document.getElementById('lbTitle').textContent = photo.judul;
             document.getElementById('lbDesc').textContent = photo.cerita || '';
             openModal('lightboxModal');
         }
 
         async function downloadLightboxPhoto() {
-            if (!isAdmin() || !currentLightboxPhoto) return;
+            if (!isAdmin() || !currentLightboxPhoto) {
+                syncLightboxDownloadButton();
+                return;
+            }
             const imgUrl = currentLightboxPhoto.image_url || currentLightboxPhoto.image_data;
             if (!imgUrl) return;
 
             const dlBtn = document.getElementById('lbDownloadBtn');
-            const originalLabel = dlBtn.textContent;
-            dlBtn.disabled = true;
-            dlBtn.textContent = '⏳ Mengunduh HD...';
+            const originalLabel = dlBtn ? dlBtn.textContent : '⬇️ Download HD';
+            if (dlBtn) {
+                dlBtn.disabled = true;
+                dlBtn.textContent = '⏳ Mengunduh HD...';
+            }
 
             const safeName = (currentLightboxPhoto.judul || 'KITALOG_FOTO')
                 .replace(/[^a-zA-Z0-9_-]+/g, '_')
@@ -4506,8 +4534,11 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
                 document.body.removeChild(fallbackLink);
                 showToast('Mengunduh foto HD...', 'success');
             } finally {
-                dlBtn.disabled = false;
-                dlBtn.textContent = originalLabel;
+                if (dlBtn && document.body.contains(dlBtn)) {
+                    dlBtn.disabled = false;
+                    dlBtn.textContent = originalLabel;
+                }
+                syncLightboxDownloadButton();
             }
         }
 
@@ -4690,7 +4721,7 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
 
             const backupPayload = {
                 app: 'KITA.LOG',
-                version: '8.6-hide-music-animated',
+                version: '8.7-admin-only-hd-download',
                 exported_at: new Date().toISOString(),
                 profiles: state.profiles,
                 albums: state.albums,
@@ -4879,6 +4910,12 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
                 el.classList.remove('open');
                 resetPasswordFields(el);
             }
+            if (id === 'lightboxModal') {
+                currentLightboxPhoto = null;
+                syncLightboxDownloadButton();
+                const lbImg = document.getElementById('lbImg');
+                if (lbImg) lbImg.src = '';
+            }
         }
 
         function showToast(msg, type = 'success') {
@@ -4928,6 +4965,7 @@ let musicUserMuted = sessionStorage.getItem('kitalog_music_muted') === 'true';
         window.toggleShowAllAlbumPhotos = toggleShowAllAlbumPhotos;
         window.openUploadModal = openUploadModal;
         window.deletePhoto = deletePhoto;
+        window.syncLightboxDownloadButton = syncLightboxDownloadButton;
         window.openLightboxById = openLightboxById;
         window.downloadLightboxPhoto = downloadLightboxPhoto;
         window.toggleGoalChecklist = toggleGoalChecklist;
