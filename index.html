@@ -418,6 +418,8 @@ body{padding-bottom:9rem}
 .zl-party>:first-child{margin-top:auto}.zl-party>:last-child{margin-bottom:auto}
 .zl-party-card{width:min(100%,380px);flex-shrink:0}
 .zl-party-icon{font-size:3rem}
+.zl-greet{width:min(92vw,460px);border:0;border-radius:1rem;padding:1.25rem;color:#3F3163}
+.zl-greet::backdrop{background:rgba(36,28,60,.55)}
 </style>
 </head>
 <body>
@@ -1932,6 +1934,33 @@ body{padding-bottom:9rem}
         document.body.appendChild(partyBox);
         const closedParty = new Set();
         let partySig = '';
+        // Ucapan yang bisa diedit admin
+        const GREET_DEFAULT = {
+            anniv: 'Happy anniversary ke-{ke}! Semoga langgeng selalu.',
+            him: 'Selamat ulang tahun ke-{umur}, {nama}!',
+            her: 'Selamat ulang tahun ke-{umur}, {nama}!'
+        };
+        const greetText = key => state.profiles.greetings?.[key] || GREET_DEFAULT[key];
+        const greet = (key, vars) => greetText(key).replace(/\{(nama|umur|ke)\}/g, (m, v) => vars[v] ?? m);
+        const greetDialog = document.createElement('dialog');
+        greetDialog.className = 'zl-greet';
+        greetDialog.innerHTML = `<h2 class="h5 fw-bold">Edit Ucapan</h2><p class="small">{nama} = nama, {umur} = usia, {ke} = tahun jadian</p>` +
+            [['anniv', 'Ulang tahun jadian'], ['him', 'Ulang tahun cowo'], ['her', 'Ulang tahun cewe']].map(([k, label]) =>
+                `<label class="form-label d-block">${label}<textarea class="form-control mt-1" rows="3" maxlength="500" data-greet="${k}"></textarea></label>`).join('') +
+            `<div class="d-flex justify-content-end gap-2"><button type="button" class="btn-glass" data-greet-cancel>Batal</button><button type="button" class="btn-glass btn-aurora" data-greet-save>Simpan</button></div>`;
+        document.body.appendChild(greetDialog);
+        document.addEventListener('click', async e => {
+            if (e.target.closest('[data-greet-cancel]')) return greetDialog.close();
+            const open = e.target.closest('[data-edit-greet]'), save = e.target.closest('[data-greet-save]');
+            if ((!open && !save) || !isAdmin()) return;
+            const fields = [...greetDialog.querySelectorAll('[data-greet]')];
+            if (open) { fields.forEach(f => f.value = greetText(f.dataset.greet)); return greetDialog.showModal(); }
+            try {
+                await update(ref(db, 'kitalog/profiles/greetings'), Object.fromEntries(fields.map(f => [f.dataset.greet, f.value.trim()])));
+                greetDialog.close(); showToast('Ucapan tersimpan.', 'success');
+            } catch (_) { showToast('Gagal menyimpan. Cek rules Firebase.', 'error'); }
+        });
+
         function checkCelebrations() {
             const now = new Date(), day = now.toDateString();
             const isToday = date => {
@@ -1941,18 +1970,18 @@ body{padding-bottom:9rem}
             const items = [], data = state.profiles;
             if (data.anniversaryDate && isToday(data.anniversaryDate)) {
                 const ke = now.getFullYear() - parseLocalDate(data.anniversaryDate).getFullYear();
-                items.push(ke > 0 ? `Happy anniversary ke-${ke}! Semoga langgeng selalu.` : 'Hari ini resmi jadian! Selamat!');
+                items.push(greet('anniv', { ke }));
             }
             ['him', 'her'].forEach(key => {
                 const date = birthdayOf(key);
                 if (!date || !isToday(date)) return;
                 const age = now.getFullYear() - parseLocalDate(date).getFullYear();
-                items.push(`Selamat ulang tahun${age > 0 ? ' ke-' + age : ''}, ${data[key].name}!`);
+                items.push(greet(key, { nama: data[key].name, umur: age }));
             });
             const shown = items.filter(text => !closedParty.has(day + text));
             if (shown.join('|') === partySig) return;
             partySig = shown.join('|');
-            partyBox.innerHTML = shown.map(text => `<div class="glass-card zl-party-card p-4 text-center" style="background:#fff"><div class="zl-party-icon" aria-hidden="true">🎉</div><strong class="d-block fs-5 mb-3">${escapeHTML(text)}</strong><button type="button" class="btn-glass btn-aurora px-4" data-party="${escapeHTML(text)}">Tutup</button></div>`).join('');
+            partyBox.innerHTML = shown.map(text => `<div class="glass-card zl-party-card p-4 text-center" style="background:#fff"><div class="zl-party-icon" aria-hidden="true">🎉</div><strong class="d-block fs-5 mb-3" style="white-space:pre-line">${escapeHTML(text)}</strong><button type="button" class="btn-glass btn-aurora px-4" data-party="${escapeHTML(text)}">Tutup</button></div>`).join('');
         }
         partyBox.addEventListener('click', e => {
             const btn = e.target.closest('[data-party]');
@@ -2067,7 +2096,7 @@ body{padding-bottom:9rem}
                 renderPartnerCard('him', 'COWO', true, 40) + renderPartnerCard('her', 'CEWE', false, 120);
             tickBirthdays();
 
-            document.getElementById('timelineAdminAction').innerHTML = adminLogged ? '<button type="button" class="btn-glass btn-aurora" onclick="openEditTimelineModal()">Edit Jejak Waktu</button>' : '';
+            document.getElementById('timelineAdminAction').innerHTML = adminLogged ? '<button type="button" class="btn-glass btn-aurora" onclick="openEditTimelineModal()">Edit Jejak Waktu</button> <button type="button" class="btn-glass" data-edit-greet>Edit Ucapan</button>' : '';
             const tl = Array.isArray(data.timeline) ? data.timeline : DEFAULT_PROFILES.timeline;
             document.getElementById('timelineGridContainer').innerHTML = tl.map((item, idx) => `
                 <div class="col-12 col-md-6 col-lg-4">
@@ -2210,6 +2239,7 @@ body{padding-bottom:9rem}
                     sharedIgUrl: document.getElementById('editSharedIgUrl').value.trim(),
                     timeline: current.timeline || structuredClone(DEFAULT_PROFILES.timeline),
                     places: current.places || null,
+                    greetings: current.greetings || null,
                     him: await buildPartner('him', himFile),
                     her: await buildPartner('her', herFile)
                 });
