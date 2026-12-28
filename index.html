@@ -412,6 +412,13 @@ body{padding-bottom:9rem}
 .profile-card .stat-list li{min-height:3.4em}
 }
 </style>
+<style>
+.zl-party{position:fixed;inset:0;z-index:2000;display:flex;flex-direction:column;align-items:center;gap:12px;overflow-y:auto;padding:20px;background:rgba(36,28,60,.55)}
+.zl-party:empty{display:none}
+.zl-party>:first-child{margin-top:auto}.zl-party>:last-child{margin-bottom:auto}
+.zl-party-card{width:min(100%,380px);flex-shrink:0}
+.zl-party-icon{font-size:3rem}
+</style>
 </head>
 <body>
 <div id="show" hidden role="dialog" aria-label="Slideshow"><img id="showImg" alt=""><div id="showText"></div><div class="d-flex gap-2"><button type="button" class="btn-glass" id="showPause">Jeda</button><button type="button" class="btn-glass" id="showClose">Tutup</button></div></div>
@@ -1919,8 +1926,8 @@ body{padding-bottom:9rem}
 
         // Notifikasi ulang tahun pacaran & ulang tahun pasangan
         const partyBox = document.createElement('div');
-        partyBox.className = 'position-fixed start-50 translate-middle-x d-grid gap-2';
-        partyBox.style.cssText = 'top:calc(env(safe-area-inset-top, 0px) + 12px);z-index:2000;width:min(92vw,420px)';
+        partyBox.className = 'zl-party';
+        
         partyBox.setAttribute('role', 'status');
         document.body.appendChild(partyBox);
         const closedParty = new Set();
@@ -1945,7 +1952,7 @@ body{padding-bottom:9rem}
             const shown = items.filter(text => !closedParty.has(day + text));
             if (shown.join('|') === partySig) return;
             partySig = shown.join('|');
-            partyBox.innerHTML = shown.map(text => `<div class="glass-card p-3 d-flex justify-content-between align-items-center gap-3" style="background:#fff"><strong>${escapeHTML(text)}</strong><button type="button" class="btn-glass py-1 px-2 small" data-party="${escapeHTML(text)}">Tutup</button></div>`).join('');
+            partyBox.innerHTML = shown.map(text => `<div class="glass-card zl-party-card p-4 text-center" style="background:#fff"><div class="zl-party-icon" aria-hidden="true">🎉</div><strong class="d-block fs-5 mb-3">${escapeHTML(text)}</strong><button type="button" class="btn-glass btn-aurora px-4" data-party="${escapeHTML(text)}">Tutup</button></div>`).join('');
         }
         partyBox.addEventListener('click', e => {
             const btn = e.target.closest('[data-party]');
