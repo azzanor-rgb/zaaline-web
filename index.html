@@ -382,6 +382,35 @@ body::before, body::after{filter:none!important;opacity:.35}
 .hero-sticker,.pulse-beat{animation:none!important}
 }
 </style>
+<style>
+/* PERBAIKAN RESPONSIF */
+body{padding-bottom:6.5rem;overflow-x:hidden}
+#pinMap{height:clamp(260px,48vh,420px)}
+#placeList>div{padding:.3rem 0;border-bottom:1px solid rgba(94,75,139,.12)}
+#placeList>div>button{min-width:0;max-width:100%;text-align:left}
+#placeList>div>span{align-items:center;margin-left:auto;font-size:.85rem}
+@media (min-width:576px) and (max-width:991.98px){
+#timelineGridContainer>:last-child:nth-child(odd){width:100%}
+}
+@media (max-width:480px){
+body{padding-bottom:9rem}
+.music-dock{flex-wrap:wrap;row-gap:.35rem!important}
+.music-dock>.min-w-0{flex-basis:100%}
+.music-dock>.flex-shrink-0:last-child{width:100%;justify-content:flex-end;flex-wrap:wrap}
+#toastBox{bottom:8.5rem}
+}
+/* KARTU PROFIL SEJAJAR */
+.profile-card{display:flex;flex-direction:column}
+.profile-card>.birth-box{margin-top:auto!important}
+@media (max-width:1199.98px){
+.profile-card>.d-flex:first-child{flex-direction:column;align-items:flex-start!important}
+.profile-card>.d-flex:first-child>.flex-grow-1{flex-grow:0!important}
+}
+@media (min-width:768px) and (max-width:991.98px){
+.profile-card>p{min-height:6em}
+.profile-card .stat-list li{min-height:3.4em}
+}
+</style>
 </head>
 <body>
 <div id="show" hidden role="dialog" aria-label="Slideshow"><img id="showImg" alt=""><div id="showText"></div><div class="d-flex gap-2"><button type="button" class="btn-glass" id="showPause">Jeda</button><button type="button" class="btn-glass" id="showClose">Tutup</button></div></div>
