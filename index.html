@@ -482,7 +482,7 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
                 <div class="row g-3" id="timelineGridContainer"></div>
             </div>
         
-<div class="mt-4"><div class="glass-card p-3 p-md-4 mb-4"><h2 class="h4">Peta kenangan</h2><div id="pinMap"></div><div id="placeList" class="mt-2"></div><form id="placeForm" class="admin-only d-grid gap-2 mt-3" hidden><small>Ketik nama tempat atau alamat, tekan Cari, lalu cek titik di peta (ketuk peta untuk membetulkan titik) sebelum simpan.</small><div class="d-flex gap-2"><input type="text" id="placeQuery" class="form-control" placeholder="Cari lokasi" aria-label="Cari lokasi" required><button type="button" id="placeSearch" class="btn-glass btn-sky">Cari</button></div><input type="text" id="placeName" class="form-control" placeholder="Nama tempat" aria-label="Nama tempat" required><input type="text" id="placeNote" class="form-control" placeholder="Cerita singkat" aria-label="Cerita singkat" ><select id="placePhoto" class="form-select" aria-label="Foto tempat"></select><button class="btn-glass btn-blush justify-content-center">Simpan tempat</button></form></div></div>
+<div class="mt-4"><div class="glass-card p-3 p-md-4 mb-4"><h2 class="h4">Peta kenangan</h2><div id="pinMap"></div><div id="placeList" class="mt-2"></div><form id="placeForm" class="admin-only d-grid gap-2 mt-3" hidden><small>Ketik nama tempat atau alamat, tekan Cari, lalu cek titik di peta (ketuk peta untuk membetulkan titik) sebelum simpan.</small><div class="d-flex gap-2"><input type="text" id="placeQuery" class="form-control" placeholder="Cari lokasi" aria-label="Cari lokasi"><button type="button" id="placeSearch" class="btn-glass btn-sky">Cari</button></div><input type="text" id="placeName" class="form-control" placeholder="Nama tempat" aria-label="Nama tempat" required><input type="text" id="placeNote" class="form-control" placeholder="Cerita singkat" aria-label="Cerita singkat" ><select id="placePhoto" class="form-select" aria-label="Foto tempat"></select><button class="btn-glass btn-blush justify-content-center">Simpan tempat</button></form></div></div>
 </section>
 
         <!-- HALAMAN 02: ALBUM FOTO -->
@@ -1776,7 +1776,7 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
             });
         }
         onSave('placeForm', async () => {
-            if (!picked) { showToast('Titik belum ada. Ketuk peta atas di lokasinya.', 'error'); return false; }
+            if (!picked) { showToast('Titik belum ada. Ketuk peta di lokasinya.', 'error'); return false; }
             await push(ref(db, 'kitalog/profiles/places'), { name: val('placeName'), query: val('placeQuery'), lat: picked.lat, lng: picked.lng, note: val('placeNote'), photo: val('placePhoto') });
             setPick(null);
             renderExtras();
@@ -1788,10 +1788,10 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
             try {
                 const res = await fetch('https://nominatim.openstreetmap.org/search?format=json&limit=1&q=' + encodeURIComponent(query));
                 const [hit] = await res.json();
-                if (!hit) return showToast('Titik tidak ditemukan otomatis. Ketuk peta atas di lokasinya.', 'error');
+                if (!hit) return showToast('Titik tidak ditemukan otomatis. Ketuk peta di lokasinya.', 'error');
                 setPick({ lat: Number(hit.lat), lng: Number(hit.lon) });
                 map?.setView(picked, 16);
-            } catch (_) { showToast('Ketuk peta atas untuk menandai titiknya.', 'error'); }
+            } catch (_) { showToast('Ketuk peta untuk menandai titiknya.', 'error'); }
         }
         document.getElementById('placeSearch').onclick = searchPlace;
         document.getElementById('placeQuery').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); searchPlace(); } });
