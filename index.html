@@ -372,7 +372,8 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
-<style>#pinMap{height:340px;border-radius:12px;position:relative;z-index:0}</style>
+<style>#pinMap{height:340px;border-radius:12px;position:relative;z-index:0}
+.pin-photo img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}</style>
 </head>
 <body>
 <div id="show" hidden role="dialog" aria-label="Slideshow"><img id="showImg" alt=""><div id="showText"></div><div class="d-flex gap-2"><button type="button" class="btn-glass" id="showPause">Jeda</button><button type="button" class="btn-glass" id="showClose">Tutup</button></div></div>
@@ -1748,7 +1749,9 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
             if (sig === pinSig) return;
             pinSig = sig;
             pins.clearLayers();
-            marked.forEach(p => L.circleMarker([p.lat, p.lng], { radius: 9, color: '#F4845F', fillOpacity: .8 })
+            marked.forEach(p => (p.photo
+                ? L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'pin-photo', html: `<img src="${escapeHTML(p.photo)}" alt="${escapeHTML(p.name)}">`, iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -28] }) })
+                : L.circleMarker([p.lat, p.lng], { radius: 9, color: '#F4845F', fillOpacity: .8 }))
                 .bindPopup(`<strong>${escapeHTML(p.name)}</strong><br>${escapeHTML(p.note || '')}${p.photo ? `<img src="${escapeHTML(p.photo)}" alt="" style="width:140px;display:block">` : ''}`).addTo(pins));
             if (marked.length && map.getSize().x) map.fitBounds(marked.map(p => [p.lat, p.lng]), { padding: [30, 30], maxZoom: 15 });
         }
