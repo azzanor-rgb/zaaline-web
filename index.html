@@ -374,6 +374,14 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>#pinMap{height:340px;border-radius:12px;position:relative;z-index:0}
 .pin-photo img{width:52px;height:52px;object-fit:cover;border-radius:50%;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35)}</style>
+<style>
+@media (max-width:991px),(pointer:coarse){
+*,*::before,*::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.glass-surface,.glass-card:not(.glass-sky):not(.glass-blush):not(.glass-aurora),.glass-header,.glass-footer,.glass-modal,.glass-offcanvas,.glass-dropdown{background-color:rgba(255,255,255,.92)!important}
+body::before, body::after{filter:none!important;opacity:.35}
+.hero-sticker,.pulse-beat{animation:none!important}
+}
+</style>
 </head>
 <body>
 <div id="show" hidden role="dialog" aria-label="Slideshow"><img id="showImg" alt=""><div id="showText"></div><div class="d-flex gap-2"><button type="button" class="btn-glass" id="showPause">Jeda</button><button type="button" class="btn-glass" id="showClose">Tutup</button></div></div>
@@ -1750,9 +1758,9 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
             pinSig = sig;
             pins.clearLayers();
             marked.forEach(p => (p.photo
-                ? L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'pin-photo', html: `<img src="${escapeHTML(p.photo)}" alt="${escapeHTML(p.name)}">`, iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -28] }) })
+                ? L.marker([p.lat, p.lng], { icon: L.divIcon({ className: 'pin-photo', html: `<img src="${escapeHTML(thumb(p.photo, 150))}" alt="${escapeHTML(p.name)}">`, iconSize: [52, 52], iconAnchor: [26, 26], popupAnchor: [0, -28] }) })
                 : L.circleMarker([p.lat, p.lng], { radius: 9, color: '#F4845F', fillOpacity: .8 }))
-                .bindPopup(`<strong>${escapeHTML(p.name)}</strong><br>${escapeHTML(p.note || '')}${p.photo ? `<img src="${escapeHTML(p.photo)}" alt="" style="width:140px;display:block">` : ''}`).addTo(pins));
+                .bindPopup(`<strong>${escapeHTML(p.name)}</strong><br>${escapeHTML(p.note || '')}${p.photo ? `<img src="${escapeHTML(thumb(p.photo, 300))}" alt="" style="width:140px;display:block">` : ''}`).addTo(pins));
             if (marked.length && map.getSize().x) map.fitBounds(marked.map(p => [p.lat, p.lng]), { padding: [30, 30], maxZoom: 15 });
         }
         function renderExtras() {
@@ -1834,6 +1842,11 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
         pauseBtn.onclick = () => play(!timer);
         document.getElementById('showClose').onclick = () => { play(false); showBox.hidden = true; };
 
+        // Versi foto kecil khusus HP
+        function thumb(url, width) {
+            if (!url || !window.matchMedia('(max-width:991px), (pointer:coarse)').matches || !url.includes('res.cloudinary.com')) return url;
+            return url.replace('/image/upload/', `/image/upload/f_auto,q_auto,c_limit,w_${width}/`);
+        }
         const birthdayOf = key => state.profiles?.[key]?.birthDate || dates.find(d => d.id === 'birthday_' + key)?.date || '';
         function tickBirthdays() {
             const pill = (v, t) => `<div class="counter-pill"><strong>${v}</strong><span>${t}</span></div>`;
@@ -1991,7 +2004,7 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
                 const accentCls = isSky ? 'profile-accent-sky' : 'profile-accent-blush', inputId = key === 'him' ? 'quickHimAvatarInput' : 'quickHerAvatarInput';
                 const btnId = key === 'him' ? 'quickHimAvatarBtn' : 'quickHerAvatarBtn';
                 const avatar = p.avatar
-                    ? `<img src="${p.avatar}" alt="${escapeHTML(p.name)}" class="profile-avatar">`
+                    ? `<img src="${thumb(p.avatar, 300)}" alt="${escapeHTML(p.name)}" class="profile-avatar">`
                     : `<div class="profile-avatar ${glassCls}">${escapeHTML(getInitials(p.name))}</div>`;
                 const upBtn = adminLogged ? `<button type="button" id="${btnId}" class="btn-glass ${btnCls} py-1 px-2 small" onclick="document.getElementById('${inputId}').click()">Upload Foto</button>` : '';
                 return `<div class="col-12 col-md-6"><article class="glass-card profile-card hover-lift ${accentCls} p-3 p-md-4 h-100 dg-reveal" style="--reveal-delay:${delay}ms;">
@@ -2185,7 +2198,7 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
                 const coverUrl = photos[0] ? (photos[0].image_url || photos[0].image_data) : '';
                 const num = String(idx + 1).padStart(2, '0'), color = resolveThemeColor(alb.color);
                 const coverHTML = coverUrl
-                    ? `<img src="${coverUrl}" alt="${escapeHTML(alb.nama)}" loading="lazy">`
+                    ? `<img src="${thumb(coverUrl, 700)}" alt="${escapeHTML(alb.nama)}" loading="lazy">`
                     : `<div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-center p-3" style="background:linear-gradient(135deg, ${tintBg(color, 0.52)}, rgba(255,255,255,0.65));"><span class="fw-bold small">BELUM ADA FOTO</span></div>`;
                 return `<div class="col-12 col-md-6 col-lg-4">
                     <article class="glass-card album-folder-card hover-lift h-100 d-flex flex-column dg-reveal" style="cursor:pointer; --reveal-delay:${(idx % 6) * 60}ms;" onclick="openAlbumModal(${alb.id})">
@@ -2289,7 +2302,7 @@ body::after{background:radial-gradient(circle,rgba(94,75,139,.5),rgba(244,132,95
             const gridHTML = '<div class="row g-3">' + shown.map(p => {
                 const dateStr = new Date(p.tanggal_momen).toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
                 return `<div class="col-6 col-md-4 col-lg-3"><article class="glass-subcard p-0 photo-card hover-lift h-100 d-flex flex-column">
-                    <img src="${p.image_url || p.image_data}" alt="${escapeHTML(p.judul)}" loading="lazy" onclick="openLightboxById('${escapeHTML(p.id)}')">
+                    <img src="${thumb(p.image_url || p.image_data, 500)}" alt="${escapeHTML(p.judul)}" loading="lazy" onclick="openLightboxById('${escapeHTML(p.id)}')">
                     <div class="p-3 d-flex flex-column justify-content-between flex-grow-1">
                         <div><div class="small fw-bold text-muted-dg mb-1">${dateStr}</div><h3 class="h6 fw-bold mb-1">${escapeHTML(p.judul)}</h3>${p.cerita ? `<p class="small text-muted-dg mb-0">${escapeHTML(p.cerita)}</p>` : ''}</div>
                         ${adminLogged ? `<button type="button" id="delPhotoBtn_${escapeHTML(p.id)}" class="btn-glass btn-blush w-100 justify-content-center py-1 small mt-2" onclick="deletePhoto('${escapeHTML(p.id)}')">Hapus Foto</button>` : ''}
