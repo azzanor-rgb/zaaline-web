@@ -2039,7 +2039,7 @@ body{padding-bottom:9rem}
             if (now.getMonth() === start.getMonth() && now.getDate() === start.getDate() && now.getFullYear() >= start.getFullYear()) {
                 const ke = now.getFullYear() - start.getFullYear();
                 cdLabel.innerHTML = 'HARI INI ANNIVERSARY KITA!';
-                countdownBox.innerHTML = `<div class="counter-pill glass-aurora w-100"><strong>HAPPY ${ke > 0 ? 'ANNIVERSARY KE-' + ke : 'FIRST DAY'}!</strong><span>Semoga langgeng & bahagia selalu</span></div>`;
+                countdownBox.innerHTML = `<div class="counter-pill glass-aurora w-100"><strong>HAPPY ANNIVERSARY${ke > 0 ? ' KE-' + ke : ''}!</strong><span>Semoga langgeng & bahagia selalu</span></div>`;
                 nextText.textContent = `Dirayakan hari ini (${fmtFull}).`;
             } else {
                 let nextYear = now.getFullYear();
