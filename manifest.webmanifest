@@ -1,0 +1,21 @@
+{
+  "name": "KITA.LOG",
+  "short_name": "KITA.LOG",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF1E6",
+  "theme_color": "#FFD9C2",
+  "icons": [
+    {
+      "src": "https://res.cloudinary.com/xliystbf/image/upload/c_fill,w_192,h_192,f_png/xfoeuu1qkv7gvud0zeos.jpg",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://res.cloudinary.com/xliystbf/image/upload/c_fill,w_512,h_512,f_png/xfoeuu1qkv7gvud0zeos.jpg",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
